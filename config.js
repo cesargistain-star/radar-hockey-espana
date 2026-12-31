@@ -8,7 +8,11 @@ window.RADAR_CONFIG = {
   sitePath: "/sites/HockeyEspanaAR-Datos",
   listName: "RadarObservacion",       // nombre interno de la lista «Radar · Observación»
   scopes: ["Sites.ReadWrite.All"],    // permiso delegado: cada uno escribe lo que SharePoint le permita
-  enviarNombres: true,                // false = solo ID de deportista en la lista
+  listNamePruebas: "RadarObservacionPruebas", // «Radar · Observación · PRUEBAS»: adonde escribe el modo de pruebas
+  listaNotas: "RadarNotas",                   // «Radar · Notas»: notas rápidas
+  listaNotasPruebas: "RadarNotasPruebas",     // «Radar · Notas · PRUEBAS»
+  listaDeportistas: "Deportistas",            // lista maestra: ID RFEH (HE-D-00001), usuario de Kitman, federación
+  enviarNombres: true,                // el nombre solo viaja si el deportista no tiene ID RFEH; false = nunca
   // Archivo para Kitman: columna clave, sufijo de las columnas y roles que entran en la media
-  kitman: { clave: "KUserName", sufijo: " - Import", roles: ["Seleccionador", "Asistente"] }
+  kitman: { clave: "KUserName", sufijo: " - Import", roles: ["Seleccionador/a", "Asistente"] }
 };

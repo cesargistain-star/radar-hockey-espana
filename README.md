@@ -123,3 +123,21 @@ En **Ajustes › Área de Alto Rendimiento › Preparar archivo para Kitman**. G
 
 - Variante de porteros y porteras: comparten escala y Mindset, pero sus ítems de técnico y táctico son propios y esa guía aún no está escrita.
 - Lectura de la lista desde «Preparar archivo para Kitman»: escrita pero sin probar contra SharePoint hasta que llegue el consentimiento de administrador en Entra.
+
+
+## Versión 7 (31/12/2026) — sin publicar todavía
+
+Cambios hechos sobre la v6. La v6 está guardada en `../_versiones/radar-v6`.
+
+- **ID RFEH como clave.** Cada deportista se identifica por su ID RFEH (`HE-D-00001`: correlativo, sin significado, no se reutiliza). El usuario de Kitman y la federación territorial pasan a ser atributos. La columna `DeportistaId` guarda el ID RFEH; `UsuarioKitman` y `FederacionTerritorial` son columnas nuevas.
+- **Lista maestra «Deportistas»** en el sitio de datos. En *Actividad › Preparar una actividad › Cargar desde la lista de deportistas* se lee la lista, se filtra por categoría, género y año de nacimiento, y se marca la convocatoria. Solo la lee quien prepara la actividad: el código que se reparte ya lleva los tres identificadores. SUPUESTO: la temporada cambia el 1 de septiembre (la 2026/27 se define con el año 2027).
+- **El nombre ya no viaja** a la lista de observación cuando hay ID RFEH: está en «Deportistas». Sin ID RFEH se sigue enviando.
+- **Género** como desplegable; el grupo de trabajo se rellena solo. Columna `Genero`.
+- **Código del plan de temporada**, opcional, al preparar la actividad. Columna `CodigoPlan`.
+- **Nota rápida**: una observación suelta, sin situar niveles, desde el grupo o desde la ficha. Va a la lista «Radar · Notas» (`RadarNotas`), no a la del Radar.
+- **Modo de pruebas** (Ajustes, o `?pruebas=1`): los envíos van a «Radar · Observación · PRUEBAS» y «Radar · Notas · PRUEBAS».
+- **Ítem en curso bien visible**: número en rojo, nombre grande y cabecera fija mientras se elige el nivel; al situar un nivel se ve la marca y, tras una pausa corta, se abre el siguiente ítem con un destello.
+- **Archivo para Kitman**: la primera columna sale de `UsuarioKitman`. Quien no lo tenga queda fuera del archivo y se avisa.
+- **Lenguaje inclusivo** en la interfaz. Roles: «Seleccionador/a», «Asistente», «Técnico/a de apoyo» (los guardados con el nombre anterior se leen igual). Especializaciones por acción: «Tiro de PC», «Saque de PC», «Parada de PC».
+
+Pendiente: los textos de `items.json` (rúbrica de la Guía) no se han tocado.

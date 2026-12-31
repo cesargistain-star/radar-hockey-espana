@@ -225,6 +225,26 @@ table.cat tr.actual td,table.cat tr.actual th{background:var(--carta);box-shadow
 .pie-in .btn{flex:1}
 .sync{font-size:11px;color:var(--tinta-suave);text-align:center;padding:10px 0 0}
 .oculto{display:none}
+/* v7 · ítem en curso: se ve cuál es y se nota el paso al siguiente */
+.item{scroll-margin-top:calc(var(--alto-top,96px) + 8px)}
+.item.abierto{box-shadow:inset 4px 0 0 var(--rojo)}
+.item.abierto .item-head{position:sticky;top:var(--alto-top,96px);z-index:5;background:var(--carta);
+  border-bottom:1px solid var(--linea);padding-top:14px;padding-bottom:14px}
+.item.abierto .item-n{background:var(--rojo);color:#fff;border-radius:6px;padding:4px 7px;font-weight:800;font-size:13px}
+.item.abierto .item-nom{font-size:18px;font-weight:800;line-height:1.2}
+.item.abierto .item-body{border-top:0}
+.paso{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rojo);margin:12px 0 0}
+.item.entra .item-head{animation:entra .9s ease-out}
+@keyframes entra{0%{background:var(--rojo);color:#fff}100%{background:var(--carta)}}
+.item.recien .chip{animation:pulso .6s ease-out}
+@keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
+.niv.elegido{border-color:var(--rojo);box-shadow:inset 0 0 0 2px var(--rojo)}
+@media(prefers-reduced-motion:reduce){.item.entra .item-head,.item.recien .chip{animation:none}}
+/* v7 · nota rápida y modo de pruebas */
+.nota-fila{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--linea);font-size:14px}
+.nota-fila span{flex:1;min-width:0}
+.nota-fila small{display:block;color:var(--tinta-suave);font-size:12px}
+.pill.pruebas{background:var(--aviso);color:#1a1a1a;border-color:var(--aviso);font-weight:800}
 </style>
 </head>
 <body>
@@ -259,10 +279,16 @@ const EJES = [
   {id:"TÁCTICO-DECISIONAL", corto:"Táctico-decisional"},
   {id:"MINDSET", corto:"Mindset"}
 ];
-const ESPECIALIDADES = ["Tirador de PC","Sacador de PC","Parador de PC","Defensa de PC","Stroke","Shoot-out","Polivalencia"];
+/* Se nombra la acción, no a quien la hace: vale igual para todas y todos. */
+const ESPECIALIDADES = ["Tiro de PC","Saque de PC","Parada de PC","Defensa de PC","Stroke","Shoot-out","Polivalencia"];
 const CLAVE = "radar-he-v1";
-const SIN_DATOS = {observador:"", rol:"", actividades:{}, actual:null, val:{}, demo:true};
-const ROLES = ["Seleccionador", "Asistente", "Técnico de apoyo"];
+const SIN_DATOS = {observador:"", rol:"", actividades:{}, actual:null, val:{}, notas:{}, demo:true};
+const ROLES = ["Seleccionador/a", "Asistente", "Técnico/a de apoyo"];
+/* los roles guardados antes de la v7 se leen con su nombre nuevo */
+function rolNorm(r){ return r==="Seleccionador" ? "Seleccionador/a" : r==="Técnico de apoyo" ? "Técnico/a de apoyo" : (r||""); }
+/* ID RFEH: HE-D-00001. Correlativo, sin significado, no se reutiliza. Es la clave de cada deportista. */
+function esIdRFEH(s){ return /^HE-D-\d{5}$/i.test(String(s||"").trim()); }
+let tSalto = null;
 
 let ITEMS = [];
 let S = cargar();
@@ -273,7 +299,7 @@ let idActividadPendiente = null;
 function cargar(){
   try{
     const raw = localStorage.getItem(CLAVE);
-    if(raw) return Object.assign({}, SIN_DATOS, JSON.parse(raw));
+    if(raw){ const d = Object.assign({}, SIN_DATOS, JSON.parse(raw)); d.rol = rolNorm(d.rol); d.notas = d.notas || {}; return d; }
   }catch(e){}
   return JSON.parse(JSON.stringify(SIN_DATOS));
 }
@@ -285,8 +311,8 @@ function uuid(){ return "e"+Math.random().toString(36).slice(2,8)+Date.now().toS
 /* ---------- datos de ejemplo ---------- */
 function actividadEjemplo(){
   return {
-    id:"EJEMPLO", nombre:"Ejemplo · Stage de prueba", fecha:new Date().toISOString().slice(0,10),
-    grupo:"Sub-16 Masculino", categoria:"sub16", ejemplo:true,
+    id:"EJEMPLO", nombre:"Ejemplo · Concentración de prueba", fecha:new Date().toISOString().slice(0,10),
+    grupo:"Sub-16 Femenino", categoria:"sub16", genero:"Femenino", ejemplo:true,
     deportistas:[1,2,3,4,5,6].map(i=>({id:"EJ-"+i, nombre:"Deportista de ejemplo "+i}))
   };
 }
@@ -310,6 +336,12 @@ function hechos(depId){
   return Object.values(v.items).filter(x=>x>=1&&x<=4).length;
 }
 function itemsDe(eje){ return ITEMS.filter(i=>i.eje===eje); }
+function notasDe(a){ S.notas = S.notas || {}; if(!S.notas[a.id]) S.notas[a.id] = []; return S.notas[a.id]; }
+function irAItem(n){
+  if(!n) return;
+  const nd = document.querySelector('[data-art="'+n+'"]');
+  if(nd) nd.scrollIntoView({block:"start", behavior:"smooth"});
+}
 function item(n){ return ITEMS.find(i=>i.n===n); }
 
 /* ---------- utilidades ---------- */
@@ -325,6 +357,7 @@ function chipNivel(v){
 /* ---------- cabecera ---------- */
 function pintarBarra(){
   const b = document.getElementById("barra-act"); b.textContent="";
+  if(PRUEBAS) b.append(el("span","pill pruebas","MODO DE PRUEBAS"));
   const a = act();
   if(!a){ b.append(Object.assign(el("span","pill"),{textContent:"Sin actividad cargada"})); return; }
   const p1 = el("span","pill"); p1.append(el("b",null,a.grupo)); b.append(p1);
@@ -366,6 +399,13 @@ function vistaGrupo(app){
   });
   s.append(lista); app.append(s);
 
+  if(!a.ejemplo){
+    const sn = el("section","seccion");
+    const pend = notasDe(a).filter(x=>!x.enviada).length;
+    sn.append(el("h2",null,"Nota rápida"+(pend ? " · "+pend+" sin enviar" : "")));
+    sn.append(cajaNota(a, null)); app.append(sn);
+  }
+
   const s2 = el("section","seccion");
   s2.append(el("h2",null,"Cuando termines"));
   const c2 = el("div","carta campo");
@@ -385,8 +425,9 @@ function vistaGrupo(app){
       b3.disabled = true; est.style.color="var(--tinta-suave)";
       try{
         if(!cuentaMS){ est.textContent="Abriendo el inicio de sesión de Microsoft…"; await entrarMS(); return; }
-        const n = await enviarSharePoint((hecho,total)=>{ est.textContent = "Enviando… "+hecho+" de "+total; });
-        est.textContent = "Enviados "+n+" deportistas. Ya está en la lista del Área de Alto Rendimiento.";
+        const r = await enviarSharePoint((hecho,total)=>{ est.textContent = "Enviando… "+hecho+" de "+total; });
+        est.textContent = "Enviado: observación de "+r.deportistas+(r.deportistas===1?" deportista y ":" deportistas y ")+r.notas+(r.notas===1?" nota":" notas")+". "+
+                          (PRUEBAS ? "Ha ido a las listas de PRUEBAS." : "Ya está en la lista del Área de Alto Rendimiento.");
         est.style.color = "var(--ok)";
       }catch(e){
         est.textContent = e.message || "No se ha podido enviar.";
@@ -396,6 +437,61 @@ function vistaGrupo(app){
     sep.append(b3, est); c2.append(sep);
   }
   s2.append(c2); app.append(s2);
+}
+
+/* ---------- nota rápida ----------
+   Una observación suelta, sin situar niveles. Va a su propia lista, no a la del Radar. */
+function cajaNota(a, depFijo){
+  const c = el("div","carta campo");
+  let selD = null;
+  if(!depFijo){
+    const l0 = el("label",null,"Deportista"); l0.setAttribute("for","nr-dep"); c.append(l0);
+    selD = el("select"); selD.id="nr-dep";
+    const o0 = el("option",null,"Elige…"); o0.value=""; selD.append(o0);
+    a.deportistas.forEach(d=>{ const o = el("option",null,d.nombre); o.value=d.id; selD.append(o); });
+    c.append(selD);
+  }
+  const l1 = el("label",null,"Eje"); l1.setAttribute("for","nr-eje"); if(!depFijo) l1.style.marginTop="14px"; c.append(l1);
+  const selE = el("select"); selE.id="nr-eje";
+  const oe = el("option",null,"Sin eje"); oe.value=""; selE.append(oe);
+  EJES.forEach(e=>{ const o = el("option",null,e.corto); o.value=e.id; selE.append(o); });
+  c.append(selE);
+  const l2 = el("label",null,"Nota"); l2.setAttribute("for","nr-txt"); l2.style.marginTop="14px"; c.append(l2);
+  c.append(el("p","ayuda","Lo que has visto, concreto y entrenable. Sin comparaciones con el grupo ni juicios sobre su futuro."));
+  const ta = el("textarea"); ta.id="nr-txt"; ta.style.minHeight="70px"; c.append(ta);
+  const f = el("div","fila"); f.style.marginTop="10px";
+  const b = el("button","btn","Guardar nota"); b.type="button";
+  const msg = el("span","nota","");
+  b.addEventListener("click", ()=>{
+    const dep = depFijo || selD.value, texto = ta.value.trim();
+    if(!dep || !texto){ msg.textContent = dep ? "Escribe la nota." : "Elige deportista."; msg.style.color="var(--aviso)"; return; }
+    notasDe(a).push({id:uuid(), dep, eje:selE.value, texto, t:new Date().toISOString(), enviada:false});
+    guardar();
+    if(depFijo){ pintar(); return; }
+    ta.value=""; msg.style.color="var(--ok)";
+    msg.textContent = "Guardada. Se envía junto con lo demás.";
+  });
+  f.append(b,msg); c.append(f);
+  return c;
+}
+function listaNotasDe(a, depId){
+  const ns = notasDe(a).filter(x=>x.dep===depId);
+  if(!ns.length) return null;
+  const c = el("div","carta"); c.style.marginTop="10px";
+  ns.forEach(x=>{
+    const fila = el("div","nota-fila");
+    const sp = el("span"); sp.append(document.createTextNode(x.texto));
+    const eje = EJES.find(e=>e.id===x.eje);
+    sp.append(el("small",null,[String(x.t).slice(0,16).replace("T"," "), eje?eje.corto:"Sin eje", x.enviada?"Enviada":"Sin enviar"].join(" · ")));
+    fila.append(sp);
+    if(!x.enviada){
+      const q = el("button","enlace gris","Quitar"); q.type="button";
+      q.addEventListener("click", ()=>{ const todas = notasDe(a); const i = todas.findIndex(y=>y.id===x.id); if(i>=0) todas.splice(i,1); guardar(); pintar(); });
+      fila.append(q);
+    }
+    c.append(fila);
+  });
+  return c;
 }
 
 /* ---------- vista: ficha de un deportista ---------- */
@@ -438,13 +534,22 @@ function vistaFicha(app){
     cc.append(ta); app.append(cc);
   });
 
+  /* notas rápidas de esta persona */
+  if(!a.ejemplo){
+    const sn = el("section","seccion");
+    sn.append(el("h2",null,"Notas rápidas"));
+    sn.append(cajaNota(a, d.id));
+    const ln = listaNotasDe(a, d.id); if(ln) sn.append(ln);
+    app.append(sn);
+  }
+
   /* rasgo diferencial + especialización */
   const s = el("section","seccion");
   s.append(el("h2",null,"Además del Radar"));
   const c = el("div","carta");
   const c1 = el("div","campo");
   const l1 = el("label",null,"Rasgo diferencial"); l1.setAttribute("for","rasgo"); c1.append(l1);
-  c1.append(el("p","ayuda","La característica determinante de este deportista, en una frase. No lleva nivel."));
+  c1.append(el("p","ayuda","Su característica determinante, en una frase. No lleva nivel."));
   const inp = el("input"); inp.type="text"; inp.id="rasgo"; inp.value = v.rasgo||"";
   inp.placeholder = "Ej.: velocidad de ejecución en espacios cortos";
   inp.addEventListener("input", ()=>{ v.rasgo=inp.value; guardarYSync(d.id); });
@@ -486,24 +591,27 @@ function vistaFicha(app){
 }
 
 function filaItem(it, v, d){
-  const art = el("article","item");
+  const abierto = vista.abierto===it.n;
+  const art = el("article","item"+(abierto?" abierto":"")+(vista.entra===it.n?" entra":"")+(vista.recien===it.n?" recien":""));
+  art.setAttribute("data-art", it.n);
   const head = el("button","item-head"); head.type="button";
   head.setAttribute("aria-expanded", vista.abierto===it.n ? "true":"false");
   head.append(el("span","item-n", String(it.n).padStart(2,"0")));
   head.append(el("span","item-nom", it.nombre));
   head.append(chipNivel(v.items[it.n]));
   head.addEventListener("click", ()=>{
+    clearTimeout(tSalto);
     vista.abierto = (vista.abierto===it.n) ? null : it.n;
+    vista.entra = vista.abierto; vista.recien = null;
     pintar();
-    if(vista.abierto===it.n){
-      const n = document.querySelector('[data-item="'+it.n+'"]');
-      if(n) n.scrollIntoView({block:"center", behavior:"smooth"});
-    }
+    if(vista.abierto===it.n) irAItem(it.n);
   });
   art.append(head);
   if(vista.abierto!==it.n) return art;
 
   const body = el("div","item-body"); body.setAttribute("data-item", it.n);
+  const ejeIt = EJES.find(e=>e.id===it.eje);
+  body.append(el("p","paso","Ítem "+it.n+" de "+ITEMS.length+" · "+(ejeIt?ejeIt.corto:it.eje)));
   body.append(el("p","mira", it.mira));
 
   const dec = el("div","decide");
@@ -520,16 +628,22 @@ function filaItem(it, v, d){
     txt.append(el("strong",null,N.nombre), el("em",null,N.cad));
     b.append(txt);
     b.addEventListener("click", ()=>{
-      v.items[it.n] = (v.items[it.n]===N.n) ? undefined : N.n;
-      if(v.items[it.n]===undefined) delete v.items[it.n];
+      clearTimeout(tSalto);
+      const quita = v.items[it.n]===N.n;
+      if(quita) delete v.items[it.n]; else v.items[it.n] = N.n;
       guardarYSync(d.id);
-      const sig = siguienteItem(it.n, v);
-      vista.abierto = v.items[it.n] ? sig : it.n;
+      /* 1.º se ve el nivel marcado en ESTE ítem; 2.º, tras una pausa corta, se abre el siguiente */
+      vista.abierto = it.n; vista.entra = null; vista.recien = quita ? null : it.n;
       pintar();
-      if(vista.abierto){
-        const nd = document.querySelector('[data-item="'+vista.abierto+'"]');
-        if(nd) nd.scrollIntoView({block:"center", behavior:"smooth"});
-      }
+      if(quita) return;
+      const marcado = document.querySelector('[data-art="'+it.n+'"] .niv.v'+N.n);
+      if(marcado) marcado.classList.add("elegido");
+      const sig = siguienteItem(it.n, v);
+      tSalto = setTimeout(()=>{
+        if(vista.n!=="ficha" || vista.dep!==d.id || vista.abierto!==it.n) return;
+        vista.abierto = sig; vista.entra = sig; vista.recien = it.n;
+        pintar(); irAItem(sig || it.n);
+      }, 700);
     });
     nivs.append(b);
   });
@@ -541,7 +655,7 @@ function filaItem(it, v, d){
   pie.append(g);
   if(v.items[it.n]){
     const s = el("button","enlace gris","Dejar sin situar"); s.type="button";
-    s.addEventListener("click", ()=>{ delete v.items[it.n]; guardarYSync(d.id); pintar(); });
+    s.addEventListener("click", ()=>{ clearTimeout(tSalto); delete v.items[it.n]; vista.recien=null; guardarYSync(d.id); pintar(); });
     pie.append(s);
   }
   body.append(pie);
@@ -630,7 +744,7 @@ function abrirHoja(n, nivelActual){
    ["Mínimo de observación: sitúa un ítem solo si lo has visto en al menos dos sesiones, una de ellas con oposición real."],
    ["Un ítem, una conducta. Cada ítem se lee por lo que define, no por la impresión general."],
    ["La categoría cambia la exigencia, no la conducta: la misma acción puede ser Competente en Sub-15 y A mejorar en Sub-16."],
-   ["El nivel compara al deportista con lo que se espera de su categoría, nunca con el resto del grupo. No hay cupos."]
+   ["El nivel compara a cada deportista con lo que se espera de su categoría, nunca con el resto del grupo. No hay cupos."]
   ].forEach(([t])=>ur.append(el("li",null,t)));
   /* Sub-18 y Sub-21: no se pondera por posición (decisión del Área de AR, 23/11/2026) */
   if(cat==="sub18" || cat==="sub21") ur.append(el("li",null,"No se pondera por posición. Si su posición apenas le pide este ítem, déjalo sin situar y explícalo en el comentario del eje: no es un nivel bajo."));
@@ -666,7 +780,7 @@ function vistaPreparar(app){
       const a = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim()))));
       if(!a.id || !Array.isArray(a.deportistas)) throw new Error("formato");
       S.actividades[a.id]=a; S.actual=a.id; S.demo=false;
-      if(a.rol && !S.rol) S.rol = a.rol;
+      if(a.rol && !S.rol) S.rol = rolNorm(a.rol);
       delete S.actividades["EJEMPLO"];
       guardar(); vista={n:"grupo"}; pintar(); window.scrollTo(0,0);
     }catch(e){ msg1.textContent="Ese código no se entiende. Pídelo otra vez al Área de Alto Rendimiento."; msg1.style.color="var(--aviso)"; }
@@ -679,8 +793,9 @@ function vistaPreparar(app){
   const c2 = el("div","carta campo");
   const g = el("div","fila-2");
   const campos = {};
-  [["nombre","Actividad","Ej.: Stage Sub-16 Masculino · diciembre"],["fecha","Fecha",""],
-   ["grupo","Grupo de trabajo","Ej.: Sub-16 Masculino"]].forEach(([k,lab,ph])=>{
+  [["nombre","Actividad","Ej.: Concentración Sub-16 Femenina · diciembre"],["fecha","Fecha",""],
+   ["grupo","Grupo de trabajo","Se rellena al elegir categoría y género"],
+   ["plan","Código en el plan de temporada","Opcional"]].forEach(([k,lab,ph])=>{
     const d = el("div");
     const l = el("label",null,lab); l.setAttribute("for","c-"+k); d.append(l);
     const i = el("input"); i.id="c-"+k; i.type = k==="fecha" ? "date":"text"; if(ph) i.placeholder=ph;
@@ -697,14 +812,37 @@ function vistaPreparar(app){
   const sel = el("select"); sel.id="c-cat";
   CATEGORIAS.forEach(([v,t])=>{ const o=el("option",null,t); o.value=v; sel.append(o); });
   sel.value = "sub16";
-  campos.categoria = sel; dcat.append(sel); g.append(dcat); g.append(drol);
+  campos.categoria = sel; dcat.append(sel); g.append(dcat);
+  /* género del grupo: se elige, no se escribe, y viaja con la actividad */
+  const dgen = el("div");
+  const lgen = el("label",null,"Género"); lgen.setAttribute("for","c-gen"); dgen.append(lgen);
+  const selG = el("select"); selG.id="c-gen";
+  [["","Elige…"],["Femenino","Femenino"],["Masculino","Masculino"]].forEach(([v,t])=>{ const o=el("option",null,t); o.value=v; selG.append(o); });
+  campos.genero = selG; dgen.append(selG); g.append(dgen); g.append(drol);
+  /* el grupo de trabajo se rellena solo con categoría y género, salvo que se escriba a mano */
+  let grupoAMano = false;
+  campos.grupo.addEventListener("input", ()=>{ grupoAMano = campos.grupo.value.trim()!==""; });
+  const grupoAuto = ()=>{
+    if(grupoAMano || !selG.value) return;
+    campos.grupo.value = CATEGORIAS.find(c=>c[0]===sel.value)[1]+" "+selG.value;
+  };
+  sel.addEventListener("change", grupoAuto); selG.addEventListener("change", grupoAuto);
   c2.append(g);
-  c2.append(el("p","ayuda","Genera un código por rol: el del seleccionador y el de su asistente son distintos, y así cada archivo llega firmado."));
+  c2.append(el("p","ayuda","Genera un código por rol: el de quien dirige la selección y el de su asistente son distintos, y así cada archivo llega con firma."));
 
   const l2 = el("label",null,"Deportistas"); l2.style.marginTop="14px"; l2.setAttribute("for","c-deps"); c2.append(l2);
-  c2.append(el("p","ayuda","Una por línea: usuario de Kitman y nombre, separados por coma o tabulador. El usuario de Kitman (la columna KUserName del archivo de importación) es lo que permite llevar después los niveles a Kitman sin cruzar nada a mano."));
-  const tad = el("textarea"); tad.id="c-deps"; tad.placeholder="nombreusuario, Nombre Apellido\notrousuario, Nombre Apellido";
+  c2.append(el("p","ayuda","Una por línea, separado por comas. Con la lista de deportistas: ID RFEH, usuario de Kitman, nombre y federación territorial. Sin ella, como hasta ahora: usuario de Kitman y nombre."));
+  const tad = el("textarea"); tad.id="c-deps"; tad.placeholder="HE-D-00001, nombreusuario, Nombre Apellido, Federación\nHE-D-00002, -, Nombre Apellido, Federación";
   c2.append(tad);
+  if(spConfigurado()){
+    const bMae = el("button","btn","Cargar desde la lista de deportistas"); bMae.type="button"; bMae.style.marginTop="10px";
+    const panelM = el("div","kpanel oculto");
+    bMae.addEventListener("click", ()=>{
+      panelM.classList.remove("oculto");
+      panelMaestra(panelM, tad, {categoria:sel.value, genero:selG.value, fecha:campos.fecha.value});
+    });
+    c2.append(bMae, panelM);
+  }
   const bPeg = el("button","btn sec","Pegar la lista copiada de Kitman"); bPeg.type="button"; bPeg.style.marginTop="10px";
   const panelK = el("div","kpanel oculto");
   bPeg.addEventListener("click", ()=>{
@@ -724,18 +862,34 @@ function vistaPreparar(app){
   b2.addEventListener("click", ()=>{
     const deps = tad.value.split("\n").map(l=>l.trim()).filter(Boolean).map((l,i)=>{
       const p = l.split(/[\t,;]+/).map(x=>x.trim()).filter(Boolean);
-      if(p.length>=2) return {id:p[0], nombre:p.slice(1).join(" ")};
+      if(esIdRFEH(p[0])){   // ID RFEH, usuario de Kitman (o un guion), nombre, federación territorial
+        const d = {id:p[0].toUpperCase(), nombre:p[2]||""};
+        if(p[1] && p[1]!=="-") d.kitman = p[1];
+        if(p[3]) d.fftt = p.slice(3).join(" ");
+        return d;
+      }
+      if(p.length>=2) return {id:p[0], kitman:p[0], nombre:p.slice(1).join(" ")};
       return {id:"D"+String(i+1).padStart(2,"0"), nombre:p[0]};
     });
+    if(deps.some(d=>!d.nombre)){
+      msg2.textContent="Hay una línea con ID RFEH y sin nombre. El orden es: ID RFEH, usuario de Kitman (o un guion), nombre, federación."; msg2.style.color="var(--aviso)"; return;
+    }
+    if(new Set(deps.map(d=>d.id)).size !== deps.length){
+      msg2.textContent="Hay un identificador repetido en la lista de deportistas."; msg2.style.color="var(--aviso)"; return;
+    }
     if(!campos.nombre.value.trim() || !campos.grupo.value.trim() || deps.length===0){
       msg2.textContent="Faltan la actividad, el grupo o la lista de deportistas."; msg2.style.color="var(--aviso)"; return;
+    }
+    if(!campos.genero.value){
+      msg2.textContent="Falta elegir el género del grupo."; msg2.style.color="var(--aviso)"; return;
     }
     creada = {
       id: campos.grupo.value.trim().replace(/[^A-Za-z0-9]+/g,"-").toUpperCase()+"-"+campos.fecha.value,
       nombre: campos.nombre.value.trim(), fecha: campos.fecha.value,
-      grupo: campos.grupo.value.trim(), categoria: campos.categoria.value,
+      grupo: campos.grupo.value.trim(), categoria: campos.categoria.value, genero: campos.genero.value,
       rol: campos.rol.value, deportistas: deps
     };
+    if(campos.plan.value.trim()) creada.plan = campos.plan.value.trim();
     salida.value = btoa(unescape(encodeURIComponent(JSON.stringify(creada))));
     salida.classList.remove("oculto"); f3.classList.remove("oculto");
     msg2.textContent = deps.length+" deportistas · "+creada.rol+". Envía el código por el canal interno."; msg2.style.color="var(--tinta-suave)";
@@ -768,6 +922,80 @@ function vistaPreparar(app){
     });
     s3.append(c3); app.append(s3);
   }
+}
+
+/* ---------- lista maestra «Deportistas» (sitio de datos) ----------
+   Solo la lee quien prepara la actividad. El código que se reparte lleva ya el ID RFEH, el usuario
+   de Kitman y la federación de cada deportista, así que el resto del cuerpo técnico no necesita verla. */
+const EDAD_CAT = {sub15:15, sub16:16, sub18:18, sub21:21};
+function anioTemporada(fecha){
+  /* SUPUESTO: la temporada cambia el 1 de septiembre. La 2026/27 se define con el año 2027. */
+  const d = new Date((fecha || new Date().toISOString().slice(0,10))+"T12:00:00");
+  return d.getMonth()>=8 ? d.getFullYear()+1 : d.getFullYear();
+}
+async function leerMaestra(){
+  const ids = await resolverLista(CFG.listaDeportistas || "Deportistas");
+  const campos = ["Title","Nombre","Apellidos","AnioNacimiento","Genero","FederacionTerritorial","UsuarioKitman","Estado"];
+  let url = "/sites/"+ids.sitio+"/lists/"+ids.lista+"/items?$top=500&$expand=fields($select="+campos.join(",")+")";
+  const out = []; let paginas = 0;
+  while(url && paginas < 40){
+    const r = await graph(url); paginas++;
+    (r.value||[]).forEach(x=>{
+      const f = x.fields || {};
+      if(!f.Title) return;
+      out.push({id:String(f.Title).trim().toUpperCase(), nombre:((f.Nombre||"")+" "+(f.Apellidos||"")).trim(),
+                anio:Number(f.AnioNacimiento)||0, genero:f.Genero||"", fftt:f.FederacionTerritorial||"",
+                kitman:(f.UsuarioKitman||"").trim(), estado:f.Estado||""});
+    });
+    url = r["@odata.nextLink"] || null;
+  }
+  return out;
+}
+async function panelMaestra(panel, destino, f){
+  panel.textContent = "";
+  const nota = (txt, aviso)=>{ const p = el("p","nota",txt); p.style.marginTop="6px"; if(aviso) p.style.color="var(--aviso)"; panel.append(p); return p; };
+  if(!f.genero){ nota("Elige antes el género del grupo: la lista se filtra por categoría y género.", true); return; }
+  if(!cuentaMS){ nota("Inicia sesión con Microsoft en Ajustes y vuelve aquí.", true); return; }
+  const espera = nota("Leyendo la lista de deportistas…");
+  let todas;
+  try{ todas = await leerMaestra(); }
+  catch(e){ espera.textContent = e.message || "No se ha podido leer la lista."; espera.style.color="var(--aviso)"; return; }
+  const limite = anioTemporada(f.fecha) - EDAD_CAT[f.categoria];
+  const etiqueta = CATEGORIAS.find(c=>c[0]===f.categoria)[1];
+  const activas = todas.filter(x=>x.estado!=="De baja" && x.genero===f.genero);
+  const lista = activas.filter(x=>x.anio>=limite).sort((a,b)=>a.nombre.localeCompare(b.nombre,"es"));
+  espera.textContent = etiqueta+" "+f.genero+": "+lista.length+" deportistas en activo con año de nacimiento "+limite+" o posterior. "+
+                       (activas.length-lista.length)+" quedan fuera por edad.";
+  if(!lista.length){ nota(todas.length ? "Nadie cumple el filtro. Revisa categoría, género y fecha." : "La lista está vacía, o tu cuenta no puede leerla.", true); return; }
+  const marcas = lista.map(()=>false);
+  const cuenta = nota("");
+  const pintarCuenta = ()=>{ cuenta.textContent = marcas.filter(Boolean).length+" deportistas con marca. Marca a quien vaya en esta convocatoria."; };
+  pintarCuenta();
+  const caja = el("div"); caja.style.marginTop="8px";
+  const casillas = [];
+  lista.forEach((x,i)=>{
+    const lab = el("label","kfila");
+    const ch = el("input"); ch.type="checkbox";
+    ch.addEventListener("change", ()=>{ marcas[i]=ch.checked; pintarCuenta(); });
+    casillas.push(ch);
+    const d = el("span"); d.append(el("b",null,x.nombre));
+    d.append(el("small",null,[x.id, x.anio, x.fftt, x.kitman ? "" : "sin usuario de Kitman"].filter(Boolean).join(" · ")));
+    lab.append(ch, d); caja.append(lab);
+  });
+  panel.append(caja);
+  const fila = el("div","fila"); fila.style.marginTop="12px";
+  const bTodo = el("button","btn sec","Marcar todo"); bTodo.type="button";
+  bTodo.addEventListener("click", ()=>{ casillas.forEach((c,i)=>{ c.checked=true; marcas[i]=true; }); pintarCuenta(); });
+  const bUsar = el("button","btn","Usar la selección"); bUsar.type="button";
+  bUsar.addEventListener("click", ()=>{
+    const limpio = t=>String(t).replace(/[,;\t]+/g," ").replace(/\s+/g," ").trim();
+    const elegidas = lista.filter((x,i)=>marcas[i]);
+    if(!elegidas.length) return;
+    destino.value = elegidas.map(x=>[x.id, x.kitman||"-", limpio(x.nombre), limpio(x.fftt)].filter(Boolean).join(", ")).join("\n");
+    panel.textContent = "";
+    nota(elegidas.length+" deportistas en la lista de arriba. Ya puedes generar el código.");
+  });
+  fila.append(bTodo, bUsar); panel.append(fila);
 }
 
 /* ---------- lista pegada desde la pantalla de Kitman ----------
@@ -951,7 +1179,7 @@ function lecturaKitman(res, txt, t, col, marcas, destino){
   const descartadas = filas.filter(x=>!x.valido).length;
   const dudosas = filas.filter(x=>x.valido && !x.casa).length;
   const cuenta = nota("");
-  const pintarCuenta = ()=>{ cuenta.textContent = marcas.filter(Boolean).length+" deportistas marcados de "+filas.filter(x=>x.valido).length+". Desmarca a quien no vaya en esta convocatoria."; };
+  const pintarCuenta = ()=>{ cuenta.textContent = marcas.filter(Boolean).length+" deportistas con marca, de "+filas.filter(x=>x.valido).length+". Desmarca a quien no vaya en esta convocatoria."; };
   pintarCuenta();
   if(dudosas) nota(dudosas+" con el aviso «revisa»: el usuario no se parece al nombre. Mira que cada usuario vaya con su deportista.", true);
   if(descartadas) nota(descartadas===1 ? "1 línea no lleva un usuario de Kitman (la cabecera, por ejemplo) y queda fuera."
@@ -968,13 +1196,13 @@ function lecturaKitman(res, txt, t, col, marcas, destino){
   });
   res.append(lista);
   const f = el("div","fila"); f.style.marginTop = "12px";
-  const bUsar = el("button","btn","Usar los marcados"); bUsar.type = "button";
+  const bUsar = el("button","btn","Usar la selección"); bUsar.type = "button";
   bUsar.addEventListener("click", ()=>{
     const elegidos = filas.filter((x,i)=>x.valido && marcas[i]);
     if(!elegidos.length) return;
     destino.value = elegidos.map(x=>x.usuario+", "+x.nombre.replace(/[,;\t]+/g," ").replace(/\s+/g," ").trim()).join("\n");
     res.textContent = "";
-    nota(elegidos.length+" deportistas pasados a la lista de arriba. Ahí puedes añadir o quitar líneas a mano antes de generar el código.");
+    nota(elegidos.length+" deportistas en la lista de arriba. Ahí puedes añadir o quitar líneas a mano antes de generar el código.");
   });
   f.append(bUsar); res.append(f);
 }
@@ -990,13 +1218,13 @@ function vistaAjustes(app){
   s1.append(el("h2",null,"Quién observa"));
   const c1 = el("div","carta campo");
   const l = el("label",null,"Tu nombre"); l.setAttribute("for","ev"); c1.append(l);
-  c1.append(el("p","ayuda","Va en el archivo que envías. No aparece en el informe del deportista: el informe lo firma el cuerpo técnico."));
+  c1.append(el("p","ayuda","Va en el archivo que envías. No aparece en el informe individual: el informe lo firma el cuerpo técnico."));
   const i = el("input"); i.type="text"; i.id="ev"; i.value=S.observador||""; i.placeholder="Nombre y apellido";
   i.addEventListener("input", ()=>{ S.observador=i.value; guardar(); pintarBarra(); });
   c1.append(i);
   const l2 = el("label",null,"Tu rol en este grupo"); l2.setAttribute("for","rol");
   l2.style.marginTop="14px"; c1.append(l2);
-  c1.append(el("p","ayuda","Para Kitman se hace la media entre el seleccionador y su asistente. La media se calcula al juntar los envíos, no aquí."));
+  c1.append(el("p","ayuda","Para Kitman se hace la media entre seleccionador o seleccionadora y asistente. La media se calcula al juntar los envíos, no aquí."));
   const selRol = el("select"); selRol.id="rol";
   const vacia = el("option",null,"Sin indicar"); vacia.value=""; selRol.append(vacia);
   ROLES.forEach(r=>{ const o=el("option",null,r); o.value=r; selRol.append(o); });
@@ -1035,7 +1263,19 @@ function vistaAjustes(app){
   ck.append(el("p","ayuda","Junta los envíos de una actividad y prepara el archivo con el formato de importación de Kitman."));
   const bk = el("button","btn sec","Preparar archivo para Kitman"); bk.type="button";
   bk.addEventListener("click", ()=>{ vista={n:"kitman"}; pintar(); window.scrollTo(0,0); });
-  ck.append(bk); sk.append(ck); app.append(sk);
+  ck.append(bk);
+  if(spConfigurado()){
+    const sepP = el("div"); sepP.style.marginTop="14px"; sepP.style.paddingTop="14px"; sepP.style.borderTop="1px solid var(--linea)";
+    sepP.append(el("p","ayuda", PRUEBAS ? "Modo de pruebas ENCENDIDO: lo que envíes va a las listas de pruebas, no a las reales."
+                                        : "Modo de pruebas: para ensayar el envío sin tocar las listas reales."));
+    const bp = el("button","btn sec", PRUEBAS ? "Salir del modo de pruebas" : "Entrar en modo de pruebas"); bp.type="button";
+    bp.addEventListener("click", ()=>{
+      try{ if(PRUEBAS) localStorage.removeItem(CLAVE_PRUEBAS); else localStorage.setItem(CLAVE_PRUEBAS,"1"); }catch(e){}
+      location.href = location.pathname;
+    });
+    sepP.append(bp); ck.append(sepP);
+  }
+  sk.append(ck); app.append(sk);
 
   const s3 = el("section","seccion");
   s3.append(el("h2",null,"Borrar"));
@@ -1055,7 +1295,8 @@ function vistaAjustes(app){
 function filasCSV(){
   const a = act(); const out = [];
   const cab = ["actividad_id","actividad","fecha","grupo","categoria","deportista_id","deportista",
-               "observador","eje","item_n","item","nivel","nivel_texto","comentario_eje","rasgo_diferencial","especializacion"];
+               "observador","eje","item_n","item","nivel","nivel_texto","comentario_eje","rasgo_diferencial","especializacion",
+               "usuario_kitman","federacion_territorial","genero","codigo_plan"];
   out.push(cab);
   a.deportistas.forEach(d=>{
     const v = (S.val[a.id]||{})[d.id]; if(!v) return;
@@ -1063,7 +1304,8 @@ function filasCSV(){
       const n = v.items[it.n];
       out.push([a.id,a.nombre,a.fecha,a.grupo,a.categoria,d.id,d.nombre,S.observador||"",
         it.eje,it.n,it.nombre, n||"", n?NIVELES[n-1].nombre:"Sin situar",
-        (v.com&&v.com[it.eje])||"", v.rasgo||"", (v.esp||[]).join(" | ")]);
+        (v.com&&v.com[it.eje])||"", v.rasgo||"", (v.esp||[]).join(" | "),
+        d.kitman||"", d.fftt||"", a.genero||"", a.plan||""]);
     });
   });
   return out;
@@ -1077,13 +1319,14 @@ function aCSV(filas){
 function paqueteJSON(){
   const a = act();
   return {
-    actividad:{id:a.id,nombre:a.nombre,fecha:a.fecha,grupo:a.grupo,categoria:a.categoria},
+    actividad:{id:a.id,nombre:a.nombre,fecha:a.fecha,grupo:a.grupo,categoria:a.categoria,genero:a.genero||"",plan:a.plan||""},
+    notas:notasDe(a).map(x=>({deportista_id:x.dep, eje:x.eje||"", nota:x.texto, fecha:x.t})),
     observador:S.observador||"",
     generado:new Date().toISOString(),
     escala:NIVELES.map(n=>({n:n.n,nombre:n.nombre})),
     deportistas:a.deportistas.map(d=>{
       const v = (S.val[a.id]||{})[d.id] || {items:{},com:{},rasgo:"",esp:[]};
-      return {id:d.id, nombre:d.nombre, rasgo_diferencial:v.rasgo||"", especializacion:v.esp||[],
+      return {id:d.id, usuario_kitman:d.kitman||"", federacion_territorial:d.fftt||"", nombre:d.nombre, rasgo_diferencial:v.rasgo||"", especializacion:v.esp||[],
         comentarios:v.com||{},
         items:ITEMS.map(it=>({n:it.n, eje:it.eje, item:it.nombre,
           nivel:v.items[it.n]||null, nivel_texto:v.items[it.n]?NIVELES[v.items[it.n]-1].nombre:null}))};
@@ -1126,6 +1369,18 @@ function mostrarTexto(nombre, datos){
 /* ---------- envío a SharePoint (opcional) ---------- */
 const CFG = window.RADAR_CONFIG || {};
 let msalApp = null, cuentaMS = null;
+/* Modo de pruebas: todo lo que se envía va a las listas de pruebas, nunca a las reales.
+   Se enciende en Ajustes, o abriendo la app con ?pruebas=1 (y se apaga con ?pruebas=0). */
+const CLAVE_PRUEBAS = "radar-he-pruebas";
+const PRUEBAS = (function(){
+  try{
+    const q = new URLSearchParams(location.search);
+    if(q.has("pruebas")){ if(q.get("pruebas")==="0") localStorage.removeItem(CLAVE_PRUEBAS); else localStorage.setItem(CLAVE_PRUEBAS,"1"); }
+    return !!localStorage.getItem(CLAVE_PRUEBAS);
+  }catch(e){ return false; }
+})();
+function listaObs(){ return PRUEBAS ? (CFG.listNamePruebas || "RadarObservacionPruebas") : CFG.listName; }
+function listaNotas(){ return PRUEBAS ? (CFG.listaNotasPruebas || "RadarNotasPruebas") : (CFG.listaNotas || "RadarNotas"); }
 
 function spConfigurado(){
   return !!(CFG.clientId && CFG.tenantId && CFG.siteHost && CFG.sitePath && CFG.listName);
@@ -1197,30 +1452,40 @@ async function graph(ruta, opciones){
   }
   return r.json();
 }
-let idsSitio = null;
-async function resolverLista(){
-  if(idsSitio) return idsSitio;
-  const sitio = await graph("/sites/"+CFG.siteHost+":"+CFG.sitePath);
-  const listas = await graph("/sites/"+sitio.id+"/lists?$select=id,displayName,name");
-  const l = listas.value.find(x=>x.displayName===CFG.listName || x.name===CFG.listName);
-  if(!l) throw new Error("No encuentro la lista «"+CFG.listName+"» en ese sitio.");
-  idsSitio = {sitio:sitio.id, lista:l.id};
-  return idsSitio;
+let idSitio = null, listasSitio = null;
+async function resolverLista(nombre){
+  nombre = nombre || listaObs();
+  if(!idSitio) idSitio = (await graph("/sites/"+CFG.siteHost+":"+CFG.sitePath)).id;
+  let l = listasSitio && listasSitio.find(x=>x.displayName===nombre || x.name===nombre);
+  if(!l){
+    listasSitio = (await graph("/sites/"+idSitio+"/lists?$select=id,displayName,name&$top=200")).value || [];
+    l = listasSitio.find(x=>x.displayName===nombre || x.name===nombre);
+  }
+  if(!l) throw new Error("No encuentro la lista «"+nombre+"» en ese sitio.");
+  return {sitio:idSitio, lista:l.id};
+}
+function comunesSP(a, d){
+  /* lo que identifica: el ID RFEH es la clave; el usuario de Kitman y la federación, atributos */
+  const f = {Title: a.id + " · " + d.id, ActividadId: a.id, DeportistaId: d.id,
+             Categoria: a.categoria, Observador: S.observador || "", Rol: S.rol || ""};
+  if(a.genero) f.Genero = a.genero;
+  if(a.plan) f.CodigoPlan = a.plan;
+  if(d.kitman) f.UsuarioKitman = d.kitman;
+  if(d.fftt) f.FederacionTerritorial = d.fftt;
+  return f;
 }
 function filaSP(a, d, v){
-  const f = {
-    Title: a.id + " · " + d.id,
-    ActividadId: a.id, Actividad: a.nombre, Fecha: a.fecha + "T00:00:00Z", Grupo: a.grupo, Categoria: a.categoria,
-    DeportistaId: d.id,
-    Observador: S.observador || "", Rol: S.rol || "",
+  const f = Object.assign(comunesSP(a, d), {
+    Actividad: a.nombre, Fecha: a.fecha + "T00:00:00Z", Grupo: a.grupo,
     RasgoDiferencial: v.rasgo || "", Especializacion: (v.esp||[]).join(" | "),
     ComentarioTecnico: (v.com && v.com["TÉCNICO"]) || "",
     ComentarioTactico: (v.com && v.com["TÁCTICO-DECISIONAL"]) || "",
     ComentarioMindset: (v.com && v.com["MINDSET"]) || "",
     Actualizado: new Date().toISOString(),
     Payload: JSON.stringify({items:v.items, com:v.com||{}, rasgo:v.rasgo||"", esp:v.esp||[]})
-  };
-  if(CFG.enviarNombres !== false) f.Deportista = d.nombre;
+  });
+  /* con ID RFEH el nombre no viaja: está en la lista «Deportistas». Sin él, hace falta para saber quién es. */
+  if(CFG.enviarNombres !== false && !esIdRFEH(d.id)) f.Deportista = d.nombre;
   for(let n=1;n<=20;n++) f["Nivel"+String(n).padStart(2,"0")] = v.items[n] || null;
   return f;
 }
@@ -1229,22 +1494,37 @@ async function enviarSharePoint(paso){
   if(!a) throw new Error("No hay actividad cargada.");
   if(a.ejemplo) throw new Error("La actividad de ejemplo no se envía. Carga una actividad real.");
   if(!S.observador) throw new Error("Pon tu nombre en Ajustes antes de enviar.");
-  const ids = await resolverLista();
-  let n = 0, total = a.deportistas.filter(d=>{
+  const conItems = a.deportistas.filter(d=>{
     const v=(S.val[a.id]||{})[d.id]; return v && Object.keys(v.items).length;
-  }).length;
-  if(!total) throw new Error("Todavía no has situado ningún ítem.");
-  for(const d of a.deportistas){
-    const v = (S.val[a.id]||{})[d.id];
-    if(!v || !Object.keys(v.items).length) continue;
-    await graph("/sites/"+ids.sitio+"/lists/"+ids.lista+"/items",
-                {method:"POST", body:JSON.stringify({fields:filaSP(a,d,v)})});
-    n++; if(paso) paso(n, total);
+  });
+  const pendientes = notasDe(a).filter(x=>!x.enviada && x.texto && a.deportistas.some(d=>d.id===x.dep));
+  const total = conItems.length + pendientes.length;
+  if(!total) throw new Error("Todavía no has situado ningún ítem ni guardado ninguna nota.");
+  let n = 0;
+  if(conItems.length){
+    const ids = await resolverLista();
+    for(const d of conItems){
+      const v = S.val[a.id][d.id];
+      await graph("/sites/"+ids.sitio+"/lists/"+ids.lista+"/items",
+                  {method:"POST", body:JSON.stringify({fields:filaSP(a,d,v)})});
+      n++; if(paso) paso(n, total);
+    }
+  }
+  if(pendientes.length){
+    const idsN = await resolverLista(listaNotas());
+    for(const x of pendientes){
+      const d = a.deportistas.find(y=>y.id===x.dep);
+      const f = Object.assign(comunesSP(a, d), {Fecha:x.t, Nota:x.texto});
+      if(x.eje) f.Eje = x.eje;
+      await graph("/sites/"+idsN.sitio+"/lists/"+idsN.lista+"/items", {method:"POST", body:JSON.stringify({fields:f})});
+      x.enviada = true; guardar();   // cada nota se marca al llegar: un corte a medias no la duplica
+      n++; if(paso) paso(n, total);
+    }
   }
   S.enviado = S.enviado || {};
   S.enviado[a.id] = new Date().toISOString();
   guardar();
-  return n;
+  return {deportistas:conItems.length, notas:pendientes.length};
 }
 function textoEstadoMS(){
   if(!spConfigurado()) return "Envío a SharePoint: sin configurar. Las observaciones se guardan aquí y se entregan con el archivo.";
@@ -1345,7 +1625,7 @@ function registrosLocales(){
     a.deportistas.forEach(d=>{
       const v = (S.val[a.id]||{})[d.id];
       if(!v || !Object.keys(v.items).length) return;
-      out.push({actividadId:a.id, actividad:a.nombre, fecha:a.fecha, grupo:a.grupo, deportistaId:d.id,
+      out.push({actividadId:a.id, actividad:a.nombre, fecha:a.fecha, grupo:a.grupo, deportistaId:d.id, kitman:d.kitman||"",
                 observador:S.observador||"", rol:S.rol||"", quien:"este-dispositivo",
                 actualizado:new Date().toISOString(), niveles:Object.assign({}, v.items)});
     });
@@ -1354,7 +1634,7 @@ function registrosLocales(){
 }
 async function registrosLista(paso){
   const ids = await resolverLista();
-  const campos = ["ActividadId","Actividad","Fecha","Grupo","DeportistaId","Observador","Rol","Actualizado"];
+  const campos = ["ActividadId","Actividad","Fecha","Grupo","DeportistaId","UsuarioKitman","Observador","Rol","Actualizado"];
   for(let n=1;n<=20;n++) campos.push("Nivel"+String(n).padStart(2,"0"));
   let url = "/sites/"+ids.sitio+"/lists/"+ids.lista+"/items?$top=500&$expand=fields($select="+campos.join(",")+")";
   const out = []; let paginas = 0;
@@ -1367,7 +1647,7 @@ async function registrosLista(paso){
       for(let n=1;n<=20;n++){ const v = Number(f["Nivel"+String(n).padStart(2,"0")]); if(v>=1 && v<=4 && Number.isInteger(v)) niveles[n]=v; }
       const autor = x.createdBy && x.createdBy.user ? (x.createdBy.user.email || x.createdBy.user.id || "") : "";
       out.push({actividadId:String(f.ActividadId), actividad:f.Actividad||"", fecha:String(f.Fecha||"").slice(0,10), grupo:f.Grupo||"",
-                deportistaId:String(f.DeportistaId).trim(), observador:f.Observador||"", rol:f.Rol||"",
+                deportistaId:String(f.DeportistaId).trim(), kitman:String(f.UsuarioKitman||"").trim(), observador:f.Observador||"", rol:f.Rol||"",
                 quien:(autor || f.Observador || "sin-nombre").toLowerCase(),
                 actualizado:f.Actualizado || x.lastModifiedDateTime || "", niveles});
     });
@@ -1392,8 +1672,9 @@ function archivoKitman(regs, actividadId){
     if(!p || String(r.actualizado) > String(p.actualizado)) ultimo.set(k, r);
   });
   const todos = [...ultimo.values()];
-  const dentro = todos.filter(r=>KITMAN.roles.includes(r.rol));
-  const fuera  = todos.filter(r=>!KITMAN.roles.includes(r.rol));
+  const rolesK = KITMAN.roles.map(rolNorm);
+  const dentro = todos.filter(r=>rolesK.includes(rolNorm(r.rol)));
+  const fuera  = todos.filter(r=>!rolesK.includes(rolNorm(r.rol)));
   const observadores = lista=>{
     const m = new Map();
     lista.forEach(r=>{ const o = m.get(r.quien) || {nombre:r.observador||r.quien, rol:r.rol||"Sin indicar", n:0}; o.n++; m.set(r.quien, o); });
@@ -1407,9 +1688,14 @@ function archivoKitman(regs, actividadId){
   /* 3) media por deportista e ítem; el ítem que nadie ha situado queda en blanco */
   const filas = [[KITMAN.clave].concat(cols.map(c=>c.cab))];
   let medias = 0, blancos = 0; const lejos = [];
+  /* la primera columna es el usuario de Kitman: sale del atributo, o del propio ID si la actividad es anterior al ID RFEH */
+  const sinKitman = [], claves = [];
   [...porDep.keys()].sort().forEach(id=>{
     const rs = porDep.get(id);
-    filas.push([id].concat(cols.map(c=>{
+    const clave = (rs.find(r=>r.kitman) || {}).kitman || (esIdRFEH(id) ? "" : id);
+    if(!clave){ sinKitman.push(id); return; }
+    claves.push(clave);
+    filas.push([clave].concat(cols.map(c=>{
       const vs = rs.map(r=>r.niveles[c.n]).filter(v=>v>=1 && v<=4);
       if(!vs.length){ blancos++; return ""; }
       const m = vs.reduce((x,y)=>x+y, 0) / vs.length;
@@ -1418,8 +1704,8 @@ function archivoKitman(regs, actividadId){
       return String(Math.round(m*100)/100);
     })));
   });
-  const raros = [...porDep.keys()].filter(id=>!/^[a-z0-9._-]+$/.test(id));
-  return {filas, deportistas:porDep.size, dentro:observadores(dentro), fuera:observadores(fuera), medias, blancos, lejos, raros};
+  const raros = claves.filter(id=>!/^[a-z0-9._-]+$/.test(id));
+  return {filas, deportistas:claves.length, dentro:observadores(dentro), fuera:observadores(fuera), medias, blancos, lejos, raros, sinKitman};
 }
 function csvKitman(filas){
   return filas.map(f=>f.map(c=>{
@@ -1436,7 +1722,7 @@ function vistaKitman(app){
   const s1 = el("section","seccion");
   s1.append(el("h2",null,"De dónde salen los datos"));
   const c1 = el("div","carta campo");
-  c1.append(el("p","nota","La lista de SharePoint reúne los envíos de todos los técnicos. Con una cuenta propietaria del sitio se ven todos; con cualquier otra, solo los propios."));
+  c1.append(el("p","nota","La lista de SharePoint reúne los envíos de todo el cuerpo técnico. Con una cuenta propietaria del sitio se ven todos; con cualquier otra, solo los propios."));
   const f1 = el("div","fila"); f1.style.marginTop="12px";
   const estado = el("p","nota", kit.msg); estado.style.marginTop="10px";
   if(kit.aviso) estado.style.color="var(--aviso)";
@@ -1459,7 +1745,7 @@ function vistaKitman(app){
   bD.addEventListener("click", ()=>{
     const regs = registrosLocales();
     kit.regs=regs; kit.origen="dispositivo"; kit.act=null;
-    kit.msg = regs.length ? "Solo lo observado en este dispositivo: un único observador, sin media." : "En este dispositivo no hay ítems situados en ninguna actividad real.";
+    kit.msg = regs.length ? "Solo lo observado en este dispositivo: una sola persona observa, sin media." : "En este dispositivo no hay ítems situados en ninguna actividad real.";
     kit.aviso = !regs.length; pintar();
   });
   f1.append(bD); c1.append(f1, estado); s1.append(c1); app.append(s1);
@@ -1487,14 +1773,15 @@ function vistaKitman(app){
   const nombres = lista=>lista.map(o=>o.nombre+" ("+o.rol+", "+o.n+")").join(" · ");
   linea(r.deportistas+" deportistas, 20 ítems. Los ítems sin situar quedan en blanco: "+r.blancos+" casillas.");
   if(r.dentro.length) linea("Entran en la media: "+nombres(r.dentro)+".");
-  else linea("Ningún envío de esta actividad viene de un seleccionador o un asistente: el archivo saldría vacío. Revisa el rol en Ajustes.", true);
+  else linea("Ningún envío de esta actividad viene de quien dirige la selección ni de su asistente: el archivo saldría vacío. Revisa el rol en Ajustes.", true);
   if(r.fuera.length) linea("No entran, por su rol: "+nombres(r.fuera)+".", true);
-  if(r.medias) linea(r.medias+" casillas llevan una media con decimales (por ejemplo 2.5), porque los dos observadores no coinciden.");
+  if(r.medias) linea(r.medias+" casillas llevan una media con decimales (por ejemplo 2.5), porque las dos personas que observan no coinciden.");
   if(r.lejos.length){
-    linea("Dos o más niveles de diferencia entre observadores en "+r.lejos.length+" casillas. Conviene hablarlo antes de importar, porque la media lo tapa:", true);
+    linea("Dos o más niveles de diferencia entre quienes observan en "+r.lejos.length+" casillas. Conviene hablarlo antes de importar, porque la media lo tapa:", true);
     r.lejos.slice(0,12).forEach(x=>linea("· "+x.id+" · "+x.item+": "+x.valores));
     if(r.lejos.length>12) linea("· … y "+(r.lejos.length-12)+" más.");
   }
+  if(r.sinKitman.length) linea("Sin usuario de Kitman en la lista de deportistas, quedan fuera del archivo: "+r.sinKitman.slice(0,8).join(", ")+(r.sinKitman.length>8?"…":"")+".", true);
   if(r.raros.length) linea("No parecen usuarios de Kitman (llevan mayúsculas, espacios o acentos): "+r.raros.slice(0,8).join(", ")+(r.raros.length>8?"…":"")+". Kitman no los reconocerá.", true);
   linea("La fecha no va en el archivo: se indica en Kitman al importar.");
   const f3 = el("div","fila"); f3.style.marginTop="12px";
@@ -1508,6 +1795,8 @@ function vistaKitman(app){
 
 /* ---------- render ---------- */
 function pintar(){
+  const cab = document.querySelector("header.top");
+  if(cab) document.documentElement.style.setProperty("--alto-top", cab.offsetHeight+"px");
   const app = document.getElementById("app"); app.textContent="";
   document.getElementById("pie").classList.add("oculto");
   pintarBarra();
