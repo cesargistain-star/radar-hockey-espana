@@ -141,3 +141,7 @@ Cambios hechos sobre la v6. La v6 está guardada en `../_versiones/radar-v6`.
 - **Lenguaje inclusivo** en la interfaz. Roles: «Seleccionador/a», «Asistente», «Técnico/a de apoyo» (los guardados con el nombre anterior se leen igual). Especializaciones por acción: «Tiro de PC», «Saque de PC», «Parada de PC».
 
 Pendiente: los textos de `items.json` (rúbrica de la Guía) no se han tocado.
+
+## Versión 8 (31/12/2026)
+
+- Al situar el último ítem de un eje, la app no salta al eje siguiente: lleva al **comentario de ese eje**, resaltado, con un botón «Seguir con …». Si el comentario ya está escrito, pasa directamente al siguiente ítem.

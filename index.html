@@ -240,6 +240,11 @@ table.cat tr.actual td,table.cat tr.actual th{background:var(--carta);box-shadow
 @keyframes pulso{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
 .niv.elegido{border-color:var(--rojo);box-shadow:inset 0 0 0 2px var(--rojo)}
 @media(prefers-reduced-motion:reduce){.item.entra .item-head,.item.recien .chip{animation:none}}
+/* v8 · al acabar un eje, su comentario antes de pasar al siguiente */
+.com-eje{scroll-margin-top:calc(var(--alto-top,96px) + 8px)}
+.com-eje.activo{box-shadow:inset 4px 0 0 var(--rojo);animation:entraCom .9s ease-out}
+@keyframes entraCom{0%{background:var(--n1-bg)}100%{background:var(--carta)}}
+@media(prefers-reduced-motion:reduce){.com-eje.activo{animation:none}}
 /* v7 · nota rápida y modo de pruebas */
 .nota-fila{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--linea);font-size:14px}
 .nota-fila span{flex:1;min-width:0}
@@ -522,8 +527,12 @@ function vistaFicha(app){
     its.forEach(it=> caja.append(filaItem(it, v, d)));
     app.append(caja);
 
-    const cc = el("div","carta campo"); cc.style.marginTop="10px";
+    const comActivo = vista.comentario===eje.id;
+    const cc = el("div","carta campo com-eje"+(comActivo?" activo":"")); cc.style.marginTop="10px";
+    cc.setAttribute("data-com", eje.id);
+    if(comActivo) cc.append(el("p","paso","Eje terminado · antes de seguir, su comentario"));
     const lab = el("label",null,"Comentario de "+eje.corto);
+    if(comActivo) lab.style.marginTop="10px";
     lab.setAttribute("for","com-"+eje.id);
     cc.append(lab);
     cc.append(el("p","ayuda","Concreto y entrenable. Sin comparaciones con el grupo ni juicios sobre su futuro."));
@@ -531,7 +540,20 @@ function vistaFicha(app){
     ta.placeholder = "Ej.: push y golpeo precisos con presión; el pase de revés raso se le queda corto.";
     ta.value = v.com[eje.id] || "";
     ta.addEventListener("input", ()=>{ v.com[eje.id]=ta.value; guardarYSync(d.id); });
-    cc.append(ta); app.append(cc);
+    cc.append(ta);
+    if(comActivo){
+      /* el paso al eje siguiente lo da quien observa, cuando ha escrito (o decide no escribir) */
+      const sigEje = siguienteItem(its[its.length-1].n, v);
+      const ejeSig = sigEje ? EJES.find(e=>e.id===item(sigEje).eje) : null;
+      const fc = el("div","fila"); fc.style.marginTop="10px";
+      const bs = el("button","btn", ejeSig && ejeSig.id!==eje.id ? "Seguir con "+ejeSig.corto+" ›" : sigEje ? "Seguir ›" : "Hecho"); bs.type="button";
+      bs.addEventListener("click", ()=>{
+        vista.comentario = null; vista.abierto = sigEje; vista.entra = sigEje; vista.recien = null;
+        pintar(); if(sigEje) irAItem(sigEje);
+      });
+      fc.append(bs); cc.append(fc);
+    }
+    app.append(cc);
   });
 
   /* notas rápidas de esta persona */
@@ -602,7 +624,7 @@ function filaItem(it, v, d){
   head.addEventListener("click", ()=>{
     clearTimeout(tSalto);
     vista.abierto = (vista.abierto===it.n) ? null : it.n;
-    vista.entra = vista.abierto; vista.recien = null;
+    vista.entra = vista.abierto; vista.recien = null; vista.comentario = null;
     pintar();
     if(vista.abierto===it.n) irAItem(it.n);
   });
@@ -641,6 +663,15 @@ function filaItem(it, v, d){
       const sig = siguienteItem(it.n, v);
       tSalto = setTimeout(()=>{
         if(vista.n!=="ficha" || vista.dep!==d.id || vista.abierto!==it.n) return;
+        /* si el siguiente ítem ya es de otro eje (o no queda ninguno), antes va el comentario de este eje */
+        const saleDelEje = !sig || item(sig).eje !== it.eje;
+        if(saleDelEje && !((v.com||{})[it.eje]||"").trim()){
+          vista.abierto = null; vista.entra = null; vista.recien = it.n; vista.comentario = it.eje;
+          pintar();
+          const cj = document.querySelector('[data-com="'+it.eje+'"]');
+          if(cj){ cj.scrollIntoView({block:"start", behavior:"smooth"}); const t = cj.querySelector("textarea"); if(t){ try{ t.focus({preventScroll:true}); }catch(e){} } }
+          return;
+        }
         vista.abierto = sig; vista.entra = sig; vista.recien = it.n;
         pintar(); irAItem(sig || it.n);
       }, 700);
