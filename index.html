@@ -1308,6 +1308,12 @@ function vistaAjustes(app){
     });
     sepP.append(bp); ck.append(sepP);
   }
+  if(spConfigurado()){
+    const sepF = el("div"); sepF.style.marginTop="14px"; sepF.style.paddingTop="14px"; sepF.style.borderTop="1px solid var(--linea)";
+    sepF.append(el("p","ayuda","Foto interna: el expediente de cada deportista con lo que hay hoy en el sitio de datos (Radar por actividad, evolución, comentarios y tests). Solo la abre quien tiene acceso al sitio, y necesita cobertura."));
+    const bf = el("a","btn sec","Abrir la foto interna"); bf.href = "foto.html"; bf.style.textDecoration = "none"; bf.style.display = "inline-block";
+    sepF.append(bf); ck.append(sepF);
+  }
   sk.append(ck); app.append(sk);
 
   const s3 = el("section","seccion");
@@ -1321,6 +1327,7 @@ function vistaAjustes(app){
     S = JSON.parse(JSON.stringify(SIN_DATOS)); guardar(); asegurarEjemplo(); vista={n:"grupo"}; pintar();
   });
   c3.append(b3); s3.append(c3); app.append(s3);
+  const ver = el("p","nota","Radar · Observación · versión "+VERSION_APP); ver.style.marginTop="22px"; ver.style.textAlign="center"; app.append(ver);
   actualizarEstadoSync();
 }
 
@@ -1401,6 +1408,7 @@ function mostrarTexto(nombre, datos){
 
 /* ---------- envío a SharePoint (opcional) ---------- */
 const CFG = window.RADAR_CONFIG || {};
+const VERSION_APP = "10";   // súbela junto con VERSION en sw.js
 let msalApp = null, cuentaMS = null;
 /* Modo de pruebas: todo lo que se envía va a las listas de pruebas, nunca a las reales.
    Se enciende en Ajustes, o abriendo la app con ?pruebas=1 (y se apaga con ?pruebas=0). */
@@ -1444,6 +1452,11 @@ async function iniciarMsal(){
     if(msalApp.initialize) await msalApp.initialize();
     const r = await msalApp.handleRedirectPromise();
     if(r && r.account) msalApp.setActiveAccount(r.account);
+    /* Si el inicio de sesión se pidió desde la foto interna, se vuelve a ella. */
+    try{
+      const volver = sessionStorage.getItem("radar-volver"); sessionStorage.removeItem("radar-volver");
+      if(volver==="foto" && r && r.account){ location.replace("foto.html"); return msalApp; }
+    }catch(e){}
     const todas = msalApp.getAllAccounts();
     if(todas.length && !msalApp.getActiveAccount()) msalApp.setActiveAccount(todas[0]);
   }

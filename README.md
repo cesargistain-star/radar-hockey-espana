@@ -36,6 +36,7 @@ Al subir una versión nueva, **sube `VERSION` en `sw.js`** (`radar-v1` → `rada
 | Archivo | Qué es |
 |---|---|
 | `index.html` | La app entera |
+| `foto.html` | La foto interna: expediente de cada deportista, solo lectura (versión 10) |
 | `items.json` | Los 20 ítems con su rúbrica completa. Fuente: Guía de Observación v5 |
 | `config.js` | Datos de Entra y SharePoint. Vacío = la app funciona sin envío |
 | `sw.js` | Caché sin conexión |
@@ -150,3 +151,16 @@ Pendiente: los textos de `items.json` (rúbrica de la Guía) no se han tocado.
 
 - **Reenviar ya no duplica.** La app recuerda qué fila de SharePoint creó para cada deportista y actividad; al reenviar, actualiza esa fila (queda el historial de versiones en SharePoint). Si la fila se borró, crea una nueva. Las notas rápidas siguen enviándose una sola vez.
 - Requiere que quien envía pueda editar sus propias filas: es lo que da el nivel de permiso «Radar · Enviar».
+
+## Versión 10 (01/01/2027) — sin publicar todavía
+
+- **Foto interna** (`foto.html`): pantalla hermana de la app. Es el expediente de cada deportista calculado en el momento con lo que hay en el sitio de datos: Radar por actividad (20 ítems, capas por actividad), medias por eje, evolución con tendencia, comentarios y notas rápidas, y tests físicos con la media del grupo.
+- **Solo lectura y sin copia.** No escribe en ninguna lista y no guarda datos en el dispositivo: necesita cobertura. La abre quien tiene acceso al sitio de datos (lee «Deportistas»); quien solo tiene el nivel «Radar · Enviar» ve el mensaje «Sin acceso».
+- Misma sesión de Microsoft que la app. Si hay que iniciar sesión, se hace en la raíz de la app y esta devuelve a la foto.
+- Listas que lee: «Deportistas», «Radar · Observación», «Radar · Notas» y «Tests físicos» (`listaTests` en `config.js`). Si una de las dos últimas no se puede leer, la foto lo dice y sigue.
+- **Nivel de cada ítem**, según el criterio de redacción del Radar: media de seleccionador/a y asistente; el resto de roles solo cuenta en los ítems que esas dos personas dejaron sin situar. Se marca el ítem cuando difieren dos niveles o más.
+- **Carga histórica.** Las actividades cuya columna «Origen» dice «sin calibrar» (Cheste 2025) llevan asterisco y su tendencia sale en gris.
+- «Comparar con su grupo» añade la media de quienes fueron observados en la última actividad (mínimo tres personas). Es de uso interno: nunca pasa al informe.
+- «Sacar en PDF» usa la impresión del navegador (dos páginas A4).
+- SUPUESTO: el equipo se deduce del año de nacimiento con la misma regla de temporada que la app (cambia el 1 de septiembre).
+- En Ajustes: enlace «Abrir la foto interna» y número de versión de la app.

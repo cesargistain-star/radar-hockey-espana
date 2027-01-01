@@ -12,6 +12,7 @@ window.RADAR_CONFIG = {
   listaNotas: "RadarNotas",                   // «Radar · Notas»: notas rápidas
   listaNotasPruebas: "RadarNotasPruebas",     // «Radar · Notas · PRUEBAS»
   listaDeportistas: "Deportistas",            // lista maestra: ID RFEH (HE-D-00001), usuario de Kitman, federación
+  listaTests: "TestsFisicos",                 // «Tests físicos»: la lee la foto interna (foto.html)
   enviarNombres: true,                // el nombre solo viaja si el deportista no tiene ID RFEH; false = nunca
   // Archivo para Kitman: columna clave, sufijo de las columnas y roles que entran en la media
   kitman: { clave: "KUserName", sufijo: " - Import", roles: ["Seleccionador/a", "Asistente"] }
