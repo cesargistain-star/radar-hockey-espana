@@ -99,7 +99,7 @@ td{padding:4px 6px;border-bottom:1px solid var(--ln)}td.c,th.c{text-align:center
 <header class="top">
   <img src="fonts/crest_white.png" alt="">
   <div><small>Hockey España · Área de Alto Rendimiento · uso interno</small><h1>EXPEDIENTE · FOTO INTERNA</h1></div>
-  <div class="der"><span id="cuenta"></span><button type="button" id="recargar" hidden>Actualizar datos</button><a href="./">App Radar</a></div>
+  <div class="der"><span id="version"></span><span id="cuenta"></span><button type="button" id="recargar" hidden>Actualizar datos</button><a href="./">App Radar</a></div>
 </header>
 
 <section class="card estado" id="estado" aria-live="polite"><h2>FOTO INTERNA</h2><p>Abriendo…</p></section>
@@ -119,6 +119,7 @@ td{padding:4px 6px;border-bottom:1px solid var(--ln)}td.c,th.c{text-align:center
 <script>
 "use strict";
 const CFG = window.RADAR_CONFIG || {};
+const VERSION_FOTO = "11.2";   // súbela junto con VERSION en sw.js: se ve en la cabecera para saber qué versión hay en pantalla
 const $ = s=>document.querySelector(s);
 const el = (t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -504,6 +505,8 @@ async function abrir(){
     tests = await opcional("los tests físicos", [CFG.listaTests || "TestsFisicos", "Tests físicos"]);
   }catch(e){ return pedirSesion("Tu sesión ha caducado. Vuelve a iniciarla para ver la foto interna."); }
   DEPS = montar(deps, obs, notas, tests);
+  /* También cuando llegan filas pero sin ningún dato legible: sin deportistas no hay foto. */
+  if(!DEPS.length) return estado("SIN ACCESO","Tu cuenta no puede ver la foto interna. Es una vista del Área de Alto Rendimiento: solo la abre quien tiene acceso al sitio de datos.", [enlaceApp()]);
   const eq = $("#eq"); eq.length = 1;
   [...new Set(DEPS.map(d=>d.eq))].sort((a,b)=>{ const ca = CATS.findIndex(c=>a.startsWith(c)), cb = CATS.findIndex(c=>b.startsWith(c)); return (ca<0 ? 99 : ca)-(cb<0 ? 99 : cb) || a.localeCompare(b,"es"); })
     .forEach(e=>{ const o = el("option",null,e); o.value = e; eq.append(o); });
@@ -520,6 +523,7 @@ function pedirSesion(texto){
   b.addEventListener("click", async ()=>{ try{ await entrar(); }catch(e){ estado("NO SE HA PODIDO INICIAR SESIÓN", e.message || "Inténtalo de nuevo.", [botonReintentar()]); } });
   estado("FOTO INTERNA", texto, [b]);
 }
+$("#version").textContent = "v"+VERSION_FOTO;
 $("#q").addEventListener("input", pintarLista); $("#eq").addEventListener("change", pintarLista); $("#solo").addEventListener("change", pintarLista);
 $("#recargar").addEventListener("click", ()=>{ listasSitio = null; abrir(); });
 (async function(){

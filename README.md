@@ -187,3 +187,8 @@ Pendiente: histórico de portería de Cheste 2026 (se hizo con una versión ante
 ## Versión 11.1 (02/01/2027)
 
 - **Foto interna.** Una cuenta con acceso limitado al sitio (por ejemplo, «Técnicos Radar») recibía la lista de deportistas vacía, no un rechazo, y veía la pantalla sin nadie. Ahora ve el mensaje «Sin acceso». No había datos a la vista en ningún caso.
+
+## Versión 11.2 (02/01/2027)
+
+- **Foto interna.** «Sin acceso» también cuando llegan filas de deportistas sin ningún dato legible. La cabecera enseña la versión de la propia página (v11.2).
+- **Actualización en los móviles.** El service worker pide cada archivo al servidor sin pasar por la caché del navegador, al instalar una versión y en cada comprobación. Antes, una versión nueva podía quedarse con una copia antigua de un archivo abierto en los diez minutos anteriores.
