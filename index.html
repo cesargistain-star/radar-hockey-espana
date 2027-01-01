@@ -287,7 +287,7 @@ const EJES = [
 /* Se nombra la acción, no a quien la hace: vale igual para todas y todos. */
 const ESPECIALIDADES = ["Tiro de PC","Saque de PC","Parada de PC","Defensa de PC","Stroke","Shoot-out","Polivalencia"];
 const CLAVE = "radar-he-v1";
-const SIN_DATOS = {observador:"", rol:"", actividades:{}, actual:null, val:{}, notas:{}, demo:true};
+const SIN_DATOS = {observador:"", rol:"", actividades:{}, actual:null, val:{}, notas:{}, filas:{}, demo:true};
 const ROLES = ["Seleccionador/a", "Asistente", "Técnico/a de apoyo"];
 /* los roles guardados antes de la v7 se leen con su nombre nuevo */
 function rolNorm(r){ return r==="Seleccionador" ? "Seleccionador/a" : r==="Técnico de apoyo" ? "Técnico/a de apoyo" : (r||""); }
@@ -431,7 +431,9 @@ function vistaGrupo(app){
       try{
         if(!cuentaMS){ est.textContent="Abriendo el inicio de sesión de Microsoft…"; await entrarMS(); return; }
         const r = await enviarSharePoint((hecho,total)=>{ est.textContent = "Enviando… "+hecho+" de "+total; });
-        est.textContent = "Enviado: observación de "+r.deportistas+(r.deportistas===1?" deportista y ":" deportistas y ")+r.notas+(r.notas===1?" nota":" notas")+". "+
+        est.textContent = "Enviado: observación de "+r.deportistas+(r.deportistas===1?" deportista":" deportistas")+
+                          (r.actualizadas ? " ("+r.actualizadas+(r.actualizadas===1?" actualizada":" actualizadas")+", sin duplicar)" : "")+
+                          " y "+r.notas+(r.notas===1?" nota":" notas")+". "+
                           (PRUEBAS ? "Ha ido a las listas de PRUEBAS." : "Ya está en la lista del Área de Alto Rendimiento.");
         est.style.color = "var(--ok)";
       }catch(e){
@@ -1532,12 +1534,34 @@ async function enviarSharePoint(paso){
   const total = conItems.length + pendientes.length;
   if(!total) throw new Error("Todavía no has situado ningún ítem ni guardado ninguna nota.");
   let n = 0;
+  let nuevas = 0, actualizadas = 0;
   if(conItems.length){
     const ids = await resolverLista();
+    /* v9 · una fila por deportista y actividad: la primera vez se crea; al reenviar se actualiza la misma.
+       Se recuerda por lista, para que las de pruebas y las reales no se mezclen. */
+    S.filas = S.filas || {};
+    const mem = S.filas[listaObs()] = S.filas[listaObs()] || {};
+    const deAct = mem[a.id] = mem[a.id] || {};
+    const base = "/sites/"+ids.sitio+"/lists/"+ids.lista+"/items";
     for(const d of conItems){
       const v = S.val[a.id][d.id];
-      await graph("/sites/"+ids.sitio+"/lists/"+ids.lista+"/items",
-                  {method:"POST", body:JSON.stringify({fields:filaSP(a,d,v)})});
+      const campos = filaSP(a,d,v);
+      let hecha = false;
+      if(deAct[d.id]){
+        try{
+          await graph(base+"/"+deAct[d.id]+"/fields", {method:"PATCH", body:JSON.stringify(campos)});
+          hecha = true; actualizadas++;
+        }catch(e){
+          if(!/Microsoft Graph 404/.test(e.message||"")) throw e;
+          delete deAct[d.id];   // la fila ya no existe en la lista: se crea de nuevo
+        }
+      }
+      if(!hecha){
+        const r = await graph(base, {method:"POST", body:JSON.stringify({fields:campos})});
+        if(r && r.id) deAct[d.id] = String(r.id);
+        nuevas++;
+      }
+      guardar();
       n++; if(paso) paso(n, total);
     }
   }
@@ -1555,7 +1579,7 @@ async function enviarSharePoint(paso){
   S.enviado = S.enviado || {};
   S.enviado[a.id] = new Date().toISOString();
   guardar();
-  return {deportistas:conItems.length, notas:pendientes.length};
+  return {deportistas:conItems.length, notas:pendientes.length, nuevas, actualizadas};
 }
 function textoEstadoMS(){
   if(!spConfigurado()) return "Envío a SharePoint: sin configurar. Las observaciones se guardan aquí y se entregan con el archivo.";

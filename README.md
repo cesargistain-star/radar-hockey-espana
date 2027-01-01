@@ -145,3 +145,8 @@ Pendiente: los textos de `items.json` (rúbrica de la Guía) no se han tocado.
 ## Versión 8 (31/12/2026)
 
 - Al situar el último ítem de un eje, la app no salta al eje siguiente: lleva al **comentario de ese eje**, resaltado, con un botón «Seguir con …». Si el comentario ya está escrito, pasa directamente al siguiente ítem.
+
+## Versión 9 (01/01/2027)
+
+- **Reenviar ya no duplica.** La app recuerda qué fila de SharePoint creó para cada deportista y actividad; al reenviar, actualiza esa fila (queda el historial de versiones en SharePoint). Si la fila se borró, crea una nueva. Las notas rápidas siguen enviándose una sola vez.
+- Requiere que quien envía pueda editar sus propias filas: es lo que da el nivel de permiso «Radar · Enviar».
