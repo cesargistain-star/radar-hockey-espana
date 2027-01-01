@@ -127,7 +127,9 @@ const ROLES_MEDIA = (CFG.kitman && CFG.kitman.roles) || ["Seleccionador/a","Asis
 const ORDEN_PRUEBAS = ["CMJ","25 m","50 m","30-15 IFT"];
 const SIL = '<svg viewBox="0 0 300 380" width="100%" height="94%" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M20 380C20 290 70 262 118 250L118 226C92 208 82 178 82 142 82 92 110 60 150 60 190 60 218 92 218 142 218 178 208 208 182 226L182 250C230 262 280 290 280 380Z" fill="#2A2C55"/><path d="M20 380C20 290 70 262 118 250 128 268 172 268 182 250 230 262 280 290 280 380Z" fill="#E4002B"/></svg>';
 
-let ITEMS = [];            // [{n, eje, nombre}]
+let ITEMS = [];            // campo: [{n, et, eje, nombre, col}]
+let ITEMS_P = [];          // portería: sus 27 ítems propios (NivelP01–NivelP27); Mindset es común
+const PORTERIA = "Portería";
 let DEPS = [];             // modelo ya montado
 let AVISOS_CARGA = [];     // listas que no se han podido leer
 let sel = null, capas = null, comparar = false;
@@ -224,10 +226,9 @@ async function opcional(etiqueta, nombres){
 }
 
 /* ---------- modelo ---------- */
-function consenso(filas, j){
+function consenso(filas, k){
   /* Criterio de redacción del Radar: media de quien dirige la selección y su asistente;
      el resto de roles solo cuenta en los ítems que esas dos personas dejaron sin situar. */
-  const k = "Nivel"+String(j+1).padStart(2,"0");
   const val = fs=>fs.map(f=>Number(f[k])).filter(v=>v>=1 && v<=4);
   let v = val(filas.filter(f=>ROLES_MEDIA.includes(f.Rol)));
   if(!v.length) v = val(filas.filter(f=>!ROLES_MEDIA.includes(f.Rol)));
@@ -241,7 +242,7 @@ function montar(deps, obs, notas, tests){
     const anio = Number(f.AnioNacimiento)||0, gen = f.Genero||"", cat = categoria(anio);
     M.set(id, {id, nom:(f.Nombre||"").trim(), ape:(f.Apellidos||"").trim(), gen, anio, tri:Number(f.TrimestreNacimiento)||0,
                eq: cat ? cat+(gen?" "+gen:"") : "Sin año de nacimiento", fftt:f.FederacionTerritorial||"", club:f.Club||"", tempClub:f.TemporadaClub||"",
-               baja:f.Estado==="De baja", acts:[], notas:[], tests:[]});
+               baja:f.Estado==="De baja", puesto:f.Puesto||"", acts:[], notas:[], tests:[]});
   });
   const grupos = new Map();   // ActividadId -> [niveles consensuados de cada deportista]
   (obs||[]).forEach(f=>{
@@ -250,16 +251,21 @@ function montar(deps, obs, notas, tests){
     if(!a){ a = {id:f.ActividadId, n:f.Actividad||f.ActividadId, f:aFecha(f.Fecha), filas:[]}; d.acts.push(a); }
     if(!a.f) a.f = aFecha(f.Fecha);
     a.filas.push(f);
+    if(f.Puesto===PORTERIA) d.puesto = PORTERIA;
   });
   M.forEach(d=>{
+    /* portería se observa con sus ítems propios más el eje Mindset, que es común */
+    d.gk = d.puesto===PORTERIA && ITEMS_P.length>0;
+    d.items = d.gk ? ITEMS_P.concat(ITEMS.filter(i=>i.eje==="MINDSET")) : ITEMS;
     d.acts.sort((a,b)=>(a.f||0)-(b.f||0));
     d.acts.forEach(a=>{
-      a.vals = ITEMS.map((_,j)=>consenso(a.filas, j));
+      a.vals = d.items.map(it=>consenso(a.filas, it.col));
       a.niv = a.vals.map(v=>med(v));
       a.cautela = a.filas.some(f=>/sin calibrar/i.test(f.Origen||""));
       a.historico = a.filas.every(f=>/^Carga histórica/i.test(f.Origen||""));
-      if(!grupos.has(a.id)) grupos.set(a.id, []);
-      grupos.get(a.id).push(a.niv);
+      const kg = a.id+"|"+(d.gk ? "P" : "C");
+      if(!grupos.has(kg)) grupos.set(kg, []);
+      grupos.get(kg).push(a.niv);
     });
   });
   (notas||[]).forEach(f=>{ const d = M.get(String(f.DeportistaId||"").trim().toUpperCase()); if(d && f.Nota) d.notas.push({f:aFecha(f.Fecha), eje:f.Eje||"", t:f.Nota, rol:f.Rol||"", act:f.ActividadId||""}); });
@@ -274,9 +280,10 @@ function montar(deps, obs, notas, tests){
   return [...M.values()].filter(d=>!d.baja).sort((a,b)=>(a.ape+" "+a.nom).localeCompare(b.ape+" "+b.nom,"es"));
 }
 const conDatos = d=>d.acts.length || d.tests.length || d.notas.length;
-function mediaGrupo(actId){
-  const g = montar.grupos.get(actId) || [];
-  return ITEMS.map((_,j)=>med(g.map(n=>n[j])));
+const claveGrupo = (actId, d)=>actId+"|"+(d.gk ? "P" : "C");
+function mediaGrupo(actId, d){
+  const g = montar.grupos.get(claveGrupo(actId, d)) || [];
+  return d.items.map((_,j)=>med(g.map(n=>n[j])));
 }
 
 /* ---------- lista ---------- */
@@ -296,16 +303,16 @@ function pintarLista(){
 }
 
 /* ---------- radar de 20 ítems ---------- */
-function radar(series, sinUltima){
+function radar(series, sinUltima, ITEMS){
   const W=400, H=372, cx=200, cy=186, R=118, n=ITEMS.length;
   const ang = i=>-Math.PI/2 + 2*Math.PI*(i+.5)/n, pt = (i,v,r)=>[cx+(r||R)*v/4*Math.cos(ang(i)), cy+(r||R)*v/4*Math.sin(ang(i))];
   const P = p=>p.map(x=>x.toFixed(1)).join(",");
-  let h = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="Radar de los veinte ítems por actividad">`;
+  let h = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:440px;display:block;margin:0 auto" role="img" aria-label="Radar de los ítems por actividad">`;
   for(let k=4;k>=1;k--) h += `<polygon points="${ITEMS.map((_,i)=>P(pt(i,k))).join(" ")}" fill="none" stroke="var(--ln)" stroke-width="1"/>`;
   ITEMS.forEach((it,i)=>{
     const [x,y] = pt(i,4); h += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--ln)"/>`;
     const lx = cx+(R+11)*Math.cos(ang(i)), ly = cy+(R+11)*Math.sin(ang(i));
-    h += `<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" class="rl${sinUltima && sinUltima[i] ? " sin" : ""}">${it.n}<title>${esc(it.n+". "+it.nombre)}</title></text>`;
+    h += `<text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" class="rl${sinUltima && sinUltima[i] ? " sin" : ""}"${n>24 ? ' style="font-size:7px"' : ""}>${esc(it.et)}<title>${esc(it.et+". "+it.nombre)}</title></text>`;
   });
   // separadores y nombre de cada eje
   let desde = 0;
@@ -338,8 +345,8 @@ function pintarFoto(){
   const c = el("section","card"); const cab = el("div","cab"); const s = el("div","sil"); s.innerHTML = SIL; cab.append(s);
   const t = el("div"); const h = el("h2"); h.append((d.nom||d.id).toUpperCase()+" "); h.append(el("b",null,d.ape.toUpperCase())); t.append(h);
   const meta = el("div","meta");
-  [["ID RFEH",d.id],["Equipo",d.eq],["Nacimiento",d.anio ? d.anio+(d.tri ? " · "+d.tri+".º trimestre" : " · trimestre sin dato") : "sin dato"],
-   ["Federación",d.fftt||"sin dato"],["Club",d.club ? d.club+(d.tempClub ? " ("+d.tempClub+")" : "") : "sin dato"]]
+  [["ID RFEH",d.id],["Equipo",d.eq]].concat(d.gk ? [["Puesto","Portería"]] : []).concat([["Nacimiento",d.anio ? d.anio+(d.tri ? " · "+d.tri+".º trimestre" : " · trimestre sin dato") : "sin dato"],
+   ["Federación",d.fftt||"sin dato"],["Club",d.club ? d.club+(d.tempClub ? " ("+d.tempClub+")" : "") : "sin dato"]])
     .forEach(([k,v])=>{ const sp = el("span"); sp.append(k+": "); sp.append(el("b",null,v)); meta.append(sp); });
   t.append(meta); cab.append(t);
   const acc = el("div","acc");
@@ -381,32 +388,32 @@ function pintarFoto(){
     });
     cr.append(cp);
     const series = d.acts.map((a,i)=>({c:colorCapa(i, d.acts.length), v:a.niv})).filter((_,i)=>capas[i]);
-    const nGrupo = (montar.grupos.get(ult.id)||[]).length;
-    const mg = comparar && nGrupo>=3 ? mediaGrupo(ult.id) : null;
+    const nGrupo = (montar.grupos.get(claveGrupo(ult.id, d))||[]).length;
+    const mg = comparar && nGrupo>=3 ? mediaGrupo(ult.id, d) : null;
     if(mg) series.unshift({c:"var(--sg)", v:mg, raya:true});
-    const rd = el("div"); rd.innerHTML = radar(series, ult.niv.map(v=>!v)); cr.append(rd);
+    const rd = el("div"); rd.innerHTML = radar(series, ult.niv.map(v=>!v), d.items); cr.append(rd);
     // medias por eje
     const sc = el("div","scroll"); const te = el("table"); const hr0 = el("tr"); hr0.append(el("th",null,"Media por eje"));
     EJES.forEach(([,n])=>{ const th = el("th","c",n); hr0.append(th); }); te.append(hr0);
     const filaEje = (nombre, niv, clase)=>{ const r = el("tr"); const td0 = el("td",clase||null,nombre); r.append(td0);
-      EJES.forEach(([clave])=>{ const v = med(niv.filter((_,j)=>ITEMS[j].eje===clave)); r.append(el("td","c"+(clase ? " "+clase : ""), v ? num(v,1) : "—")); }); te.append(r); };
+      EJES.forEach(([clave])=>{ const v = med(niv.filter((_,j)=>d.items[j].eje===clave)); r.append(el("td","c"+(clase ? " "+clase : ""), v ? num(v,1) : "—")); }); te.append(r); };
     d.acts.forEach((a,i)=>{ if(capas[i]) filaEje(corto(a.n)+" · "+fMes(a.f), a.niv); });
     if(mg) filaEje("Media del grupo · "+corto(ult.n), mg, "grupo");
     sc.append(te); cr.append(sc);
     const ly = el("div","leyenda"); ly.append("Escala:"); [4,3,2,1,0].forEach(v=>ly.append(chip(v))); cr.append(ly);
-    if(mg) cr.append(el("p","nota-p","Línea discontinua: media de las "+nGrupo+" personas observadas en "+corto(ult.n)+". Solo para uso interno: la comparación con el grupo nunca pasa al informe."));
+    if(mg) cr.append(el("p","nota-p","Línea discontinua: media de las "+nGrupo+" personas "+(d.gk ? "de portería " : "")+"observadas en "+corto(ult.n)+". Solo para uso interno: la comparación con el grupo nunca pasa al informe."));
     else if(comparar) cr.append(el("p","nota-p","En "+corto(ult.n)+" hay menos de tres personas observadas: todavía no hay grupo con el que comparar."));
     g.append(cr);
 
-    const ce = el("section","card"); ce.append(el("h3",null,"EVOLUCIÓN DE LOS 20 ÍTEMS"));
+    const ce = el("section","card"); ce.append(el("h3",null,"EVOLUCIÓN DE LOS "+d.items.length+" ÍTEMS"));
     const se = el("div","scroll"); const tb = el("table"); const hr = el("tr"); hr.append(el("th",null,""), el("th",null,"Ítem"));
     d.acts.forEach(a=>{ const th = el("th","c",corto(a.n)+(a.cautela ? " *" : "")); th.append(el("span",null,fMes(a.f))); hr.append(th); });
     if(mg) hr.append(el("th","c","Grupo"));
     hr.append(el("th",null,"Tendencia")); tb.append(hr);
     let eje = "";
-    ITEMS.forEach((it,j)=>{
+    d.items.forEach((it,j)=>{
       if(it.eje!==eje){ eje = it.eje; const r = el("tr","eje"); const td = el("td",null,(EJES.find(e=>e[0]===eje)||[0,eje])[1]); td.colSpan = d.acts.length+3+(mg ? 1 : 0); r.append(td); tb.append(r); }
-      const r = el("tr"); r.append(el("td","num",String(it.n)), el("td",null,it.nombre)); const vs = [];
+      const r = el("tr"); r.append(el("td","num",it.et), el("td",null,it.nombre)); const vs = [];
       d.acts.forEach(a=>{
         const p = a.vals[j], v = nivel(a.niv[j]); vs.push({v, caut:a.cautela}); const td = el("td","c");
         const difieren = p.length>1 && Math.max(...p)!==Math.min(...p);
@@ -434,6 +441,11 @@ function pintarFoto(){
     a.filas.forEach(f=>{
       if(f.MensajeInforme) evs.push({f:a.f, o:0, k:"inf", t:f.MensajeInforme, q:"Mensaje del informe externo · "+donde});
       if(f.RasgoDiferencial) evs.push({f:a.f, o:1, k:"inf", t:f.RasgoDiferencial, q:"Rasgo diferencial · "+donde});
+      if(f.ApunteVisto) evs.push({f:a.f, o:1.4, k:"", t:f.ApunteVisto, q:"Lo que hemos visto · apunte para el mensaje · "+donde+(f.Rol ? " · "+f.Rol : "")});
+      if(f.FocoItems){
+        const nombres = String(f.FocoItems).split(",").map(x=>x.trim()).filter(Boolean).map(et=>{ const it = d.items.find(i=>i.et===et); return it ? it.nombre : et; });
+        evs.push({f:a.f, o:1.6, k:"", t:"Foco de trabajo: "+nombres.join(", ")+(f.FocoMatiz ? ". Matiz: "+f.FocoMatiz : ""), q:"Apunte para el mensaje · "+donde+(f.Rol ? " · "+f.Rol : "")});
+      }
       EJES.forEach(([,nombre,campo],i)=>{ if(f[campo]) evs.push({f:a.f, o:2+i, k:"", t:f[campo], q:nombre+" · "+donde+(f.Rol ? " · "+f.Rol : "")}); });
     });
   });
@@ -509,7 +521,12 @@ $("#recargar").addEventListener("click", ()=>{ listasSitio = null; abrir(); });
 (async function(){
   try{
     const r = await fetch("items.json"); const crudo = await r.json();
-    ITEMS = crudo.map(it=>({n:it.n, eje:it.eje, nombre:it.kitman || it.nombre}));
+    const pad = n=>String(n).padStart(2,"0");
+    ITEMS = crudo.map(it=>({n:it.n, et:pad(it.n), eje:it.eje, nombre:it.kitman || it.nombre, col:"Nivel"+pad(it.n)}));
+    try{
+      const rp = await fetch("items_porteria.json"); const cp = await rp.json();
+      ITEMS_P = cp.map(it=>({n:100+it.n, et:"P"+pad(it.n), eje:it.eje, nombre:it.nombre.charAt(0)+it.nombre.slice(1).toLowerCase(), col:"NivelP"+pad(it.n)}));
+    }catch(e){ ITEMS_P = []; }
   }catch(e){ return estado("NO SE HA PODIDO ABRIR","No se han podido cargar los 20 ítems del Radar. Vuelve a abrir la página."); }
   try{ await iniciarMsal(); }
   catch(e){ return estado("NO SE HA PODIDO ABRIR", e.message || "Comprueba la conexión.", [botonReintentar()]); }

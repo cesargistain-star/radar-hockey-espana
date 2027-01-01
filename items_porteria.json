@@ -1,0 +1,1625 @@
+[
+ {
+  "n": 1,
+  "eje": "TÉCNICO",
+  "bloque": "TÉCNICO GENERAL",
+  "ejedesc": "El dominio del gesto en juego real.",
+  "nombre": "MIRAR",
+  "mira": "Si mantiene la atención visual y cognitiva en la trayectoria de la bola antes del tiro, durante el tiro y después de la acción, moviendo la cabeza para seguirla: mirar de verdad, no solo ver.",
+  "donde": "Cualquier tarea con tiro (analítica o con oposición), juego reducido, penalti córner, desvíos y partido. Se ve sobre todo en los momentos de mayor tensión.",
+  "gestos": [
+   "Cabeza y ojos siguen la bola desde que sale del stick hasta el contacto, y después hacia el rebote.",
+   "Mueve la cabeza hacia la bola en toda su trayectoria; no deja la cabeza quieta moviendo solo los ojos.",
+   "Mira la bola, no el conjunto jugador-stick-bola ni el cuerpo del atacante.",
+   "Mantiene la mirada también cuando se tira, sale o recibe un golpe."
+  ],
+  "fijarse": [
+   "La cabeza gira o se inclina hacia la bola cuando esta cambia de dirección.",
+   "Mantiene la mirada en tiros cercanos, desvíos y penalti córner.",
+   "No cierra los ojos ni aparta la cara al llegar el impacto.",
+   "Tras la parada localiza el rebote antes de volver a actuar."
+  ],
+  "confundir": [
+   "Pre-scanning: observar el entorno antes del tiro se ve allí; aquí, el seguimiento de la bola.",
+   "Mirar al parar / Mirar al tapar: qué hace con lo que ve en cada tipo de acción se observa en esos ítems; aquí, el hábito visual general."
+  ],
+  "nota": "En Sub-15 se valora que el hábito se esté construyendo con tiros cómodos; la exigencia sube hacia situaciones complejas y velocidades altas.",
+  "niv": [
+   "Pierde la bola de vista en cuanto el tiro es rápido o cercano: gira la cabeza, cierra los ojos o mira al atacante. Tras la parada no sabe dónde está el rebote.",
+   "Mira con tiros cómodos y con tiempo. Con tiros fuertes, desvíos o penalti córner desconecta, o mira solo con los ojos y la cabeza se queda quieta.",
+   "Mira la bola durante todo el tiro y mueve la cabeza para seguirla, también con presión. Rara vez la pierde de vista tras el contacto.",
+   "Mira en todo el proceso también en situaciones complejas y a velocidades altas (desvíos, penalti córner, jugadores que tapan la visión). Lo que ve le sirve para anticipar el rebote y la siguiente acción."
+  ],
+  "q": [
+   "¿sigue mirando la bola cuando el tiro es rápido, cercano o inesperado?",
+   "¿mantiene la mirada en situaciones complejas y a velocidad alta, y la usa para anticipar?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Mira la bola en tiros cómodos y la sigue con la cabeza.",
+    "fortaleza": "Mira también con tiros fuertes y sigue el rebote."
+   },
+   "sub16": {
+    "competente": "Mira la bola durante todo el tiro, también con presión de partido.",
+    "fortaleza": "Lo mantiene en desvíos y localiza el rebote antes de actuar."
+   },
+   "sub18": {
+    "competente": "Mira la bola en todo el proceso, también en penalti córner y desvíos.",
+    "fortaleza": "Lo mantiene con jugadores que tapan la visión y durante todo el partido."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional y a velocidades altas.",
+    "fortaleza": "Su mirada le permite anticipar el rebote y decidir la siguiente acción."
+   }
+  },
+  "cuentas": [
+   [
+    "Mira bien.",
+    "En el desvío del día 3 siguió la bola con la cabeza hasta el contacto y localizó el rebote para la segunda acción."
+   ],
+   [
+    "Se despista.",
+    "Con tiros cercanos gira la cabeza justo antes del impacto; su foco es mantener la cabeza hacia la bola hasta el contacto."
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "eje": "TÉCNICO",
+  "bloque": "TÉCNICO GENERAL",
+  "ejedesc": "El dominio del gesto en juego real.",
+  "nombre": "DECISIONES TÉCNICAS",
+  "mira": "Si elige la técnica adecuada a cada situación (altura, distancia, velocidad y dirección de la bola) y la aplica sin dudar, con independencia del resultado final y de lo bien que la ejecute.",
+  "donde": "Tiros con oposición, juego reducido con tiros desde distintas zonas, desvíos, salidas y partido. Las tareas con técnica indicada sirven para ver el gesto, no para situarlo por encima de «A mejorar».",
+  "gestos": [
+   "Elige pie, guarda, mano, stick, bloqueo o cuerpo según la altura y la velocidad de la bola.",
+   "Usa la mano derecha cuando la bola llega cerca del cuerpo y no recurre al stick si puede parar con ella.",
+   "Elige bloqueo horizontal o vertical según el tipo de tiro y el ángulo.",
+   "Decide entre parar con rebote controlado o despejar a una zona libre."
+  ],
+  "fijarse": [
+   "La técnica elegida encaja con la altura, la distancia y la velocidad.",
+   "Cambia de técnica cuando la situación cambia; no usa siempre la misma.",
+   "Decide a tiempo: no cambia de técnica a mitad del gesto.",
+   "Se mira la elección, no si el gesto salió limpio."
+  ],
+  "confundir": [
+   "Decisiones acertadas: elegir entre salir, quedarse, tapar o parar es la decisión táctica; aquí, la técnica que usa una vez decidido.",
+   "Repertorio técnico: qué técnicas domina se ve allí; aquí, si escoge bien entre las que tiene."
+  ],
+  "nota": "Se valora la elección, no el resultado ni la corrección técnica del gesto.",
+  "niv": [
+   "Usa casi siempre la misma técnica aunque no encaje (el pie para bolas altas, el stick para bolas que podría parar con la mano). Cambia de técnica a mitad del gesto.",
+   "Elige bien en situaciones previstas o fáciles. Con tiros menos habituales (desvíos, bolas cercanas al cuerpo, alturas intermedias) elige la técnica más cómoda, no la mejor.",
+   "Elige la técnica adecuada en los tiros habituales de su categoría y la aplica sin dudar, aunque la ejecución no sea perfecta.",
+   "Elige con acierto también en situaciones inusuales o complejas y adapta la técnica cuando la situación cambia en el último instante."
+  ],
+  "q": [
+   "¿elige bien cuando el tiro no es el habitual (desvíos, bolas cercanas al cuerpo, alturas intermedias)?",
+   "¿adapta la técnica a un cambio de última hora, también a velocidad alta?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Distingue pie, guarda y mano según la altura en tiros previstos.",
+    "fortaleza": "Elige bien en tiros cambiantes y usa la mano derecha cerca del cuerpo."
+   },
+   "sub16": {
+    "competente": "Elige con tiros menos previstos y aplica técnicas diversas en distintas situaciones de juego.",
+    "fortaleza": "Elige entre parada, bloqueo y despeje según el contexto."
+   },
+   "sub18": {
+    "competente": "Aplica técnicas diversas en situaciones variadas durante todo el partido, sin importar el resultado.",
+    "fortaleza": "Analiza la técnica elegida y su resultado y ajusta la siguiente elección."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo de competición con todo el repertorio.",
+    "fortaleza": "Elige con criterio en situaciones complejas y a altas velocidades."
+   }
+  },
+  "cuentas": [
+   [
+    "Usa bien las técnicas.",
+    "En los tiros del día 2 paró con la mano derecha los tiros cercanos al cuerpo y bloqueó los rasos; la elección encajó casi siempre."
+   ],
+   [
+    "No sabe qué hacer.",
+    "Con tiros a media altura usa siempre el pie y la bola le pasa por encima; su foco es elegir guante o stick según la altura."
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "eje": "TÉCNICO",
+  "bloque": "TÉCNICO GENERAL",
+  "ejedesc": "El dominio del gesto en juego real.",
+  "nombre": "REPERTORIO TÉCNICO",
+  "mira": "Qué técnicas es capaz de ejecutar (paradas, bloqueos, despejes y salidas), por los dos lados y en el juego real, y cuántas tiene disponibles para elegir.",
+  "donde": "Tareas de tiro variadas, juego reducido, 1c1 y partido. Se ve a lo largo de varias sesiones, no en una sola tarea.",
+  "gestos": [
+   "Núcleo de Sub-15: despeje con el pie y con el palo, parada con pie (paso de esgrima y salto de vallas), con mano izquierda y derecha, diving a la derecha, bloqueo horizontal y vertical.",
+   "En Sub-16 el diving a ambos lados, la parada con la guarda, con el stick y con el cuerpo pasan al núcleo.",
+   "En Sub-18 la parada con despeje simultáneo (save-clear) y el bloqueo con rodilla al suelo pasan al núcleo.",
+   "En Sub-21, el repertorio completo a ambos lados."
+  ],
+  "fijarse": [
+   "Ejecuta las técnicas por los dos lados, no solo por el lado fuerte.",
+   "Las técnicas aparecen en el juego, no solo en la tarea analítica.",
+   "Cuando le falta una técnica la compensa con otra: se anota qué evita.",
+   "Incorpora técnicas nuevas sin abandonar las que ya domina."
+  ],
+  "confundir": [
+   "Decisiones técnicas: elegir bien entre las técnicas que domina se ve allí; aquí, cuáles puede ejecutar.",
+   "Calidad de cada gesto: cómo ejecuta cada técnica no se valora aquí; aquí, el conjunto de técnicas que tiene disponibles."
+  ],
+  "nota": "En Sub-15 se valora que el núcleo esté presente aunque sea con poca calidad; no se espera repertorio ampliado.",
+  "niv": [
+   "Usa dos o tres recursos y casi siempre el mismo lado. Evita las técnicas que no domina y las sustituye por el cuerpo o el pie, aunque no sea lo adecuado.",
+   "Tiene el núcleo de su categoría, pero con un lado claramente más débil, o le falta alguna técnica básica (mano derecha, diving a un lado, bloqueo).",
+   "Ejecuta todo el núcleo de su categoría por los dos lados y lo usa en el juego. Falla de forma puntual, sin patrón.",
+   "Tiene además técnicas del repertorio ampliado en uso y las emplea con naturalidad según la situación: resuelve tiros que otros no alcanzan."
+  ],
+  "q": [
+   "¿tiene completo y por los dos lados el núcleo de su categoría?",
+   "¿usa en el juego técnicas del repertorio ampliado?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Núcleo de Sub-15 presente en el juego.",
+    "fortaleza": "Un gesto ampliado en el juego (diving a la izquierda o stick)."
+   },
+   "sub16": {
+    "competente": "Añade diving a ambos lados, guarda, stick y cuerpo.",
+    "fortaleza": "Varias técnicas ampliadas usadas con naturalidad."
+   },
+   "sub18": {
+    "competente": "Añade save-clear y bloqueo con rodilla al suelo, por los dos lados.",
+    "fortaleza": "Usa todo el repertorio con criterio según ángulo y situación."
+   },
+   "sub21": {
+    "competente": "Repertorio completo a ritmo internacional.",
+    "fortaleza": "Repertorio completo con recursos propios que resuelven tiros extremos."
+   }
+  },
+  "cuentas": [
+   [
+    "Tiene recursos.",
+    "Domina el núcleo por los dos lados; el día 3 resolvió con el stick una bola alta a su derecha y el día 4 con bloqueo con rodilla."
+   ],
+   [
+    "Limitado.",
+    "Siempre se tira hacia la derecha; con tiros a su izquierda usa el pie y la bola le supera; su foco es el diving a la izquierda."
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "eje": "TÉCNICO",
+  "bloque": "TÉCNICO GENERAL",
+  "ejedesc": "El dominio del gesto en juego real.",
+  "nombre": "ACOMPAÑAR",
+  "mira": "Si el resto del cuerpo (cabeza, tronco, brazo del mismo lado, cadera y pierna de impulso) acompaña el gesto de parada y ayuda a detener la bola y a controlar el rebote, en lugar de que lo haga solo una mano o un pie.",
+  "donde": "Tiros con oposición, juego reducido y partido. Es especialmente visible en la parada con la mano, con el stick y con el pie.",
+  "gestos": [
+   "Cabeza, tronco y brazo se desplazan a la vez que la parte que para.",
+   "La pierna que no para empuja y la cadera gira hacia el lado de la parada.",
+   "La mano o el stick contactan en el plano del cuerpo o por delante, nunca por detrás.",
+   "El gesto es de un solo bloque: ninguna parte del cuerpo se queda quieta o atrás."
+  ],
+  "fijarse": [
+   "El tronco acompaña a la pierna o a la mano que para (no queda atrás).",
+   "La cabeza va hacia la bola con el gesto.",
+   "La parada no se hace «solo con la mano» ni «solo con el pie».",
+   "El cuerpo ayuda a dirigir el rebote."
+  ],
+  "confundir": [
+   "Línea de ataque / Acompañar (Parar): decidir ir a por la bola y la dirección del movimiento se observan en Parar; aquí, que el cuerpo entero participe en el gesto.",
+   "Finalización de gestos: completar el gesto de forma fluida se observa allí; aquí, que todo el cuerpo lo acompañe."
+  ],
+  "nota": "Es un error muy común en edades tempranas que una parte pare y el resto no acompañe: en Sub-15 se trabaja el hábito y se exige menos.",
+  "niv": [
+   "Para solo con la mano o con el pie; el tronco queda atrás o en otra dirección. El rebote sale lejos de su control.",
+   "Acompaña con tiros fáciles y con el lado dominante. Con tiros fuertes o al lado débil el tronco o la cabeza se quedan atrás.",
+   "Acompaña con todo el cuerpo en la mayoría de paradas, de ambos lados: la parte que para lleva el peso del cuerpo y el rebote queda controlado.",
+   "Todo el cuerpo trabaja como un bloque en todas las técnicas, a velocidad alta y al lado débil, y el rebote sale dirigido."
+  ],
+  "q": [
+   "¿acompaña con todo el cuerpo también al lado débil y con tiros fuertes?",
+   "¿su acompañamiento dirige el rebote a una zona favorable?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Acompaña con tronco y cabeza en paradas con el pie dominante y con la mano en tiros cómodos.",
+    "fortaleza": "Acompaña de ambos lados y con la mano derecha cerca del cuerpo."
+   },
+   "sub16": {
+    "competente": "Acompaña con todo el cuerpo en la mayoría de técnicas, con presión.",
+    "fortaleza": "Acompaña y dirige el rebote hacia los lados."
+   },
+   "sub18": {
+    "competente": "Acompaña durante todo el partido, también en situaciones complejas.",
+    "fortaleza": "Lo hace con velocidad y en desvíos, con el rebote a zona libre."
+   },
+   "sub21": {
+    "competente": "Lo mantiene a ritmo internacional.",
+    "fortaleza": "Acompañamiento completo; su rebote prepara la siguiente acción."
+   }
+  },
+  "cuentas": [
+   [
+    "Va con todo.",
+    "Paró con la mano izquierda arriba llevando hombro y tronco con el gesto, y el rebote cayó al suelo a su lado."
+   ],
+   [
+    "Para a medias.",
+    "Con el pie dominante acompaña con el tronco; al lado izquierdo el tronco se queda atrás y el rebote sale a la zona central."
+   ]
+  ]
+ },
+ {
+  "n": 5,
+  "eje": "TÉCNICO",
+  "bloque": "TÉCNICO GENERAL",
+  "ejedesc": "El dominio del gesto en juego real.",
+  "nombre": "ADAPTACIÓN A LA VELOCIDAD",
+  "mira": "Si mantiene el estándar técnico (posición, gesto y equilibrio) cuando la velocidad de la bola aumenta, sin recortar el gesto ni desordenarse.",
+  "donde": "Tiros con oposición, penalti córner, desvíos, juego reducido con tiros fuertes y partido. Con tiros lentos solo se ve la técnica base.",
+  "gestos": [
+   "Mantiene la posición básica y el equilibrio ante tiros fuertes.",
+   "El gesto no se recorta ni se precipita ante tiros rápidos.",
+   "La mano o el pie llegan a tiempo y por delante del plano del cuerpo.",
+   "Controla el rebote aunque la bola llegue con potencia."
+  ],
+  "fijarse": [
+   "El gesto es igual de limpio con tiro lento que con tiro rápido.",
+   "No se encoge ni retrocede cuando el tiro es fuerte.",
+   "Llega a tiempo sin precipitarse.",
+   "El rebote no sale peor al subir la velocidad."
+  ],
+  "confundir": [
+   "Mirar: seguir la bola a velocidad alta se observa allí; aquí, que el gesto siga siendo correcto.",
+   "Decisiones técnicas: la técnica elegida se observa allí; aquí, cómo se ejecuta cuando la velocidad sube."
+  ],
+  "nota": "La referencia es la velocidad habitual de su categoría, no la de categorías superiores.",
+  "niv": [
+   "Con tiros fuertes pierde la posición, se encoge o recorta el gesto; la bola le supera o rebota sin control. Solo funciona con tiros suaves.",
+   "Mantiene el estándar con velocidades medias. Con tiros fuertes o desvíos se precipita, llega tarde o pierde el equilibrio.",
+   "Mantiene posición, gesto y equilibrio con las velocidades habituales de su categoría, y el rebote sigue controlado.",
+   "Mantiene el estándar también con las velocidades más altas de su categoría y con desvíos; su gesto es igual de limpio con tiro lento o rápido."
+  ],
+  "q": [
+   "¿mantiene la posición y el gesto cuando el tiro es fuerte o hay desvío?",
+   "¿su gesto es igual de limpio con la velocidad más alta que encuentra en su categoría?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Mantiene el estándar con tiros medios y controla el rebote.",
+    "fortaleza": "Lo mantiene ante tiros fuertes de su categoría."
+   },
+   "sub16": {
+    "competente": "Lo mantiene con tiros fuertes y a ritmo de partido.",
+    "fortaleza": "Lo mantiene en tiros fuertes consecutivos y en desvíos."
+   },
+   "sub18": {
+    "competente": "Lo mantiene con altas velocidades y durante todo el partido.",
+    "fortaleza": "Lo mantiene en penalti córner y en desvíos de velocidad alta."
+   },
+   "sub21": {
+    "competente": "Lo mantiene a ritmo internacional.",
+    "fortaleza": "Su gesto no cambia con la velocidad, tampoco en las situaciones más rápidas."
+   }
+  },
+  "cuentas": [
+   [
+    "Aguanta bien.",
+    "En el penalti córner del día 2 mantuvo posición y equilibrio con tiros fuertes y el rebote salió a la banda."
+   ],
+   [
+    "Se encoge.",
+    "Con tiros fuertes recorta el gesto y retrocede; su foco es mantener el peso adelante y completar el movimiento."
+   ]
+  ]
+ },
+ {
+  "n": 6,
+  "eje": "TÉCNICO",
+  "bloque": "TÉCNICO GENERAL",
+  "ejedesc": "El dominio del gesto en juego real.",
+  "nombre": "FINALIZACIÓN DE GESTOS",
+  "mira": "Si completa de forma fluida los gestos que inicia (parada, bloqueo, despeje, salida), sin frenarlos, quedarse a medias ni dudar en mitad de la ejecución, y cierra el gesto recuperando la verticalidad y la posición básica.",
+  "donde": "Tiros con oposición, juego reducido y partido; se ve sobre todo en acciones consecutivas y en situaciones de duda.",
+  "gestos": [
+   "El gesto se completa hasta el contacto, sin frenarse a mitad de camino.",
+   "No cambia de técnica en mitad del gesto.",
+   "Tras el contacto, el cuerpo se recompone: recupera la verticalidad y la posición básica sin demora.",
+   "Dirige el rebote o el despeje hacia una zona lateral o libre, no hacia la zona caliente."
+  ],
+  "fijarse": [
+   "El gesto no se «apaga» antes de llegar a la bola.",
+   "Cuando duda, se nota en un gesto a medias (mano que se retrae, pierna que no llega).",
+   "Tras la acción está listo para una segunda acción.",
+   "El rebote o el despeje sale hacia una zona lateral o libre."
+  ],
+  "confundir": [
+   "Decisiones completas: la decisión táctica sin dudas se observa allí; aquí, la ejecución del gesto.",
+   "Acompañar: que todo el cuerpo ayude en la parada se observa allí; aquí, que el gesto se termine."
+  ],
+  "nota": "En Sub-15 se observa que el gesto se completa; la recuperación rápida de la verticalidad y la posición se exige desde Sub-16.",
+  "niv": [
+   "Deja los gestos a medias, se frena en el último momento o los cambia sobre la marcha. Tras la parada tarda en incorporarse y no está listo para otra acción.",
+   "Completa el gesto cuando está seguro. Con tiros fuertes, cercanos o en acciones seguidas lo frena o lo recorta, y recupera la posición lentamente.",
+   "Completa el gesto en la mayoría de acciones, también con presión, y recupera la verticalidad y la posición básica a tiempo para una segunda acción.",
+   "Completa todos los gestos con fluidez, incluso en acciones consecutivas y entornos cambiantes; cada gesto termina con el rebote dirigido y el portero ya preparado."
+  ],
+  "q": [
+   "¿completa el gesto y se recompone cuando el tiro es fuerte o hay acciones seguidas?",
+   "¿cada gesto acaba con el rebote dirigido y el portero listo para continuar?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Completa el gesto en tiros cómodos.",
+    "fortaleza": "Completa el gesto también con tiros fuertes y recupera la posición."
+   },
+   "sub16": {
+    "competente": "Recupera la verticalidad pronto en la mayoría de acciones.",
+    "fortaleza": "Encadena dos acciones seguidas completando ambas."
+   },
+   "sub18": {
+    "competente": "Completa el gesto y recupera la posición durante todo el partido.",
+    "fortaleza": "Lo hace también en situaciones complejas, con el rebote a zonas libres."
+   },
+   "sub21": {
+    "competente": "Lo mantiene en entornos cambiantes y a ritmo internacional.",
+    "fortaleza": "Mira la bola durante todo el proceso y cierra el gesto sin pérdida de tiempo."
+   }
+  },
+  "cuentas": [
+   [
+    "Termina las acciones.",
+    "Tras la parada con el pie recuperó la posición en un paso y estuvo listo para el rechace."
+   ],
+   [
+    "Se queda a medias.",
+    "En los tiros cercanos frena el gesto antes del contacto; su foco es llegar al final del movimiento sin dudar."
+   ]
+  ]
+ },
+ {
+  "n": 7,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "PRE-SCANNING",
+  "mira": "Si observa de forma activa el entorno antes de entrar en acción (dónde están atacantes, compañeros y espacios, y qué opciones tienen) y usa lo que ve para anticiparse y decidir antes.",
+  "donde": "Juego reducido con oposición, tareas de ataque-defensa con portero, penalti córner (observación de rivales, colocación y torres) y partido. Sin oposición no se puede ver ni «Competente» ni «Fortaleza».",
+  "gestos": [],
+  "fijarse": [
+   "Giros de cabeza hacia atacantes, compañeros y espacios cuando la bola está lejos de su área.",
+   "En el penalti córner observa colocación de rivales, torres y posibilidades antes de que empiece la jugada.",
+   "Lo que ve cambia su colocación o su preparación: se anticipa al peligro.",
+   "Sabe cuándo dejar de escanear y pasar a mirar la bola."
+  ],
+  "confundir": [
+   "Mirar: seguir la trayectoria de la bola se observa en Técnico; aquí, observar el entorno antes de la acción.",
+   "Percepción espacial: interpretar dónde está el peligro se observa allí; aquí, que mire para saberlo."
+  ],
+  "nota": "Evaluar el peligro (cuándo mirar la bola y cuándo observar el entorno) se valora desde Sub-18; un portero puede observar mucho y decidir mal.",
+  "niv": [
+   "Solo mira la bola o a quien la lleva. Descubre al atacante libre o el pase cuando ya está encima y reacciona tarde.",
+   "Observa el entorno cuando hay tiempo (bola lejos, juego lento). Con la bola cerca o con presión deja de hacerlo, o lo que ve no cambia su posición.",
+   "Observa de forma activa antes de la acción y utiliza lo que ve para colocarse y prepararse; rara vez le sorprende un pase o un atacante libre.",
+   "Escanea de forma continua, también con la bola cerca, y se anticipa a lo que ve: su información cambia su colocación antes de que llegue el peligro. En el penalti córner conoce rivales y variantes."
+  ],
+  "q": [
+   "¿sigue observando el entorno cuando la bola se acerca a su área?",
+   "¿lo que ve cambia su colocación y le permite anticiparse?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Observa a atacantes y compañeros con la bola lejos.",
+    "fortaleza": "Lo hace con la bola en su campo y se prepara."
+   },
+   "sub16": {
+    "competente": "Analiza qué son capaces de hacer los atacantes y lo usa para colocarse.",
+    "fortaleza": "Se anticipa con lo que ve."
+   },
+   "sub18": {
+    "competente": "Percibe lo que ocurre en el área y la banda; sabe cuándo pasar a mirar la bola.",
+    "fortaleza": "Su escaneo cambia su colocación de forma habitual."
+   },
+   "sub21": {
+    "competente": "Percibe y procesa la información a ritmo internacional.",
+    "fortaleza": "Su lectura le da ventaja sobre el atacante y orienta a la defensa."
+   }
+  },
+  "cuentas": [
+   [
+    "Está atento.",
+    "Con la bola en la banda miró dos veces al atacante libre del segundo palo y se colocó antes del pase."
+   ],
+   [
+    "Mira solo la bola.",
+    "Con la bola lejos mira solo a quien la lleva; el pase al atacante libre le pilló descolocado; su foco es observar la zona del segundo palo."
+   ]
+  ]
+ },
+ {
+  "n": 8,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "COMUNICACIÓN",
+  "mira": "Si comunica con sus compañeros durante el juego (informa, corrige posiciones, anima) y si el mensaje les llega: corto, a tiempo y que se oiga.",
+  "donde": "Juego reducido, tareas de defensa y de ataque con portero, jugadas a bola parada y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Mensajes cortos, con nombre y acción («¡Marta, cierra!»), no explicaciones.",
+   "Avisa antes de la acción, no después: comunica sobre todo con la bola lejos de su área y calla cuando la acción está encima.",
+   "Se le oye por encima del ruido del partido.",
+   "Comunica en jugadas a bola parada para recolocar a su defensa, y con constancia, no solo después de un error."
+  ],
+  "confundir": [
+   "Percepción espacial: lo que ve del juego se observa allí; aquí, que lo transmita.",
+   "Contenido del mensaje: qué indicación es la correcta se trabaja con el entrenador; esta ficha registra que comunique y que el mensaje llegue."
+  ],
+  "nota": "La comunicación se amplía con la categoría: de órdenes sencillas a grupos (línea, equipo) a corregir a compañeros concretos y dirigir a toda la defensa y al ataque.",
+  "niv": [
+   "No habla durante el juego, o solo grita cuando ya ha pasado el peligro.",
+   "Comunica cuando la tarea se lo pide o cuando el juego es lento. Con presión, tras un error o cuando la bola se acerca deja de hacerlo.",
+   "Comunica de forma habitual durante el juego, con compañeros concretos y en jugadas a bola parada, también con presión.",
+   "Comunica de forma continua y anticipada, también en ataque y tras errores propios; dirige a su equipo y se hace oír."
+  ],
+  "q": [
+   "¿sigue comunicando cuando hay presión o después de un error?",
+   "¿comunica de forma continua, en defensa y en ataque, y dirige al equipo?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Da órdenes sencillas a grupos (línea, equipo) con la bola lejos.",
+    "fortaleza": "Lo hace de forma habitual durante todo el partido."
+   },
+   "sub16": {
+    "competente": "Corrige además a compañeros concretos, por su nombre.",
+    "fortaleza": "Comunica de forma continua y con un tono acorde a la urgencia."
+   },
+   "sub18": {
+    "competente": "Comunica en ataque (previsión defensiva) y con el cuerpo técnico.",
+    "fortaleza": "Su comunicación ordena a la defensa durante todo el partido."
+   },
+   "sub21": {
+    "competente": "Comunicación completa en defensa y ataque a ritmo internacional.",
+    "fortaleza": "Lidera al equipo con su comunicación."
+   }
+  },
+  "cuentas": [
+   [
+    "Habla mucho.",
+    "Durante el partido del día 2 corrigió la posición de dos defensas por su nombre y avisó del atacante libre."
+   ],
+   [
+    "No se le oye.",
+    "Calla cuando la bola entra en su área y tras el gol no vuelve a hablar; su foco es mantener el aviso a la defensa."
+   ]
+  ]
+ },
+ {
+  "n": 9,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "MADURACIÓN",
+  "mira": "Si elige bien el momento de actuar: espera mientras la jugada no está definida y se anticipa cuando la ha leído. El error no es anticiparse, sino comprometerse sin información.",
+  "donde": "1c1, tiros de cerca, salidas, pases dentro del área, penalti córner, shootout y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Espera en posición básica a que el atacante muestre su intención antes de comprometer una salida.",
+   "Si se anticipa, es porque ha leído la jugada (un control largo, un pase previsible), no por impulso.",
+   "Cuando decide, lo hace del todo: esperar y anticiparse son opciones válidas; quedarse a medias, no.",
+   "Mantiene la activación mientras espera, sin relajarse ni retroceder."
+  ],
+  "confundir": [
+   "Decisiones completas: comprometerse del todo con lo decidido se observa allí; aquí, el momento elegido para actuar.",
+   "Activación: estar preparado se observa allí; aquí, esperar con esa activación."
+  ],
+  "nota": "Se introduce como concepto en Sub-15 y se consolida en todas las categorías; la exigencia aumenta con la dificultad de la jugada.",
+  "niv": [
+   "Se precipita: sale o se tira antes de que el atacante decida, sin haber leído la jugada, o se queda parado hasta que ya es tarde.",
+   "Espera cuando la jugada es sencilla o la tarea lo marca. En el juego se adelanta o se retrasa, sobre todo con presión o con varios atacantes.",
+   "Espera con la activación necesaria y actúa en el momento oportuno en la mayoría de jugadas de su categoría.",
+   "Elige el momento de forma casi siempre acertada, también en jugadas complejas, y obliga al atacante a decidir primero."
+  ],
+  "q": [
+   "¿espera el momento adecuado en el juego, y no solo en la tarea?",
+   "¿obliga al atacante a decidir primero y elige bien el momento en jugadas complejas?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Espera a que el atacante muestre su intención en tiros previstos.",
+    "fortaleza": "Lo hace también en situaciones cambiantes."
+   },
+   "sub16": {
+    "competente": "Espera la situación óptima antes de intervenir.",
+    "fortaleza": "Con varios atacantes elige el momento."
+   },
+   "sub18": {
+    "competente": "Madura las jugadas durante todo el partido, también en situaciones complejas.",
+    "fortaleza": "Obliga al atacante a mover primero."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Elige el momento de forma precisa y dirige la jugada con su espera."
+   }
+  },
+  "cuentas": [
+   [
+    "Es paciente.",
+    "En el 1c1 del día 3 esperó con peso adelantado hasta que el atacante levantó el stick y entonces salió a tapar."
+   ],
+   [
+    "Se precipita.",
+    "Sale en cuanto el atacante recibe y este le supera con un pase; su foco es esperar la intención de tiro."
+   ]
+  ]
+ },
+ {
+  "n": 10,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "ACTIVACIÓN",
+  "mira": "Si está preparado ante el peligro (sabe cuándo activarse y cómo) y se adapta cuando la situación cambia: cambios de perfil, pasos y movimientos en la portería.",
+  "donde": "Juego reducido, tiros con oposición, desvíos, pases fuera del área, penalti córner y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Se activa cuando prevé que la situación supone riesgo para su portería, antes de que haya tiro.",
+   "Adopta posición básica, peso adelantado, equilibrio y mirada en la bola al activarse.",
+   "Usa pasos cortos y sin saltos en espera de tiro; largos en situaciones comprometidas.",
+   "Se mantiene en posición de parada (de activo a activo) cuando no hay tiempo para recolocarse."
+  ],
+  "confundir": [
+   "Posición básica (Parar): la postura ideal en el momento del tiro se observa allí; aquí, cuándo se activa y cómo se adapta al cambio.",
+   "Maduración: esperar el momento de actuar se observa allí; aquí, estar listo para cuando llegue."
+  ],
+  "nota": "En Sub-15 se valora que se active ante el peligro; desde Sub-18 se exige en situaciones complejas (desvíos, pases fuera del área).",
+  "niv": [
+   "Se activa tarde o no se activa: recibe el tiro sin posición básica o relajado. No se adapta cuando la situación cambia.",
+   "Se activa cuando el peligro es evidente y la jugada es lenta. Con cambios de perfil, pases seguidos o desvíos se queda a medias o se desequilibra.",
+   "Se activa a tiempo ante el peligro de su categoría y se adapta a los cambios de perfil y de posición, con pasos cortos en espera de tiro.",
+   "Está activado antes del peligro y se adapta a cualquier cambio en situaciones complejas (desvíos, pases rápidos) sin perder equilibrio ni posición."
+  ],
+  "q": [
+   "¿se activa a tiempo y se adapta cuando la jugada cambia rápido?",
+   "¿se activa antes de que el peligro sea evidente y mantiene el equilibrio en situaciones complejas?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Se activa ante el peligro con posición básica y peso adelantado.",
+    "fortaleza": "Se adapta a los cambios con pasos cortos."
+   },
+   "sub16": {
+    "competente": "Se activa a tiempo y adapta perfil y pasos a la situación.",
+    "fortaleza": "Se mantiene activo entre acciones."
+   },
+   "sub18": {
+    "competente": "Se activa en situaciones complejas: desvíos y pases fuera del área.",
+    "fortaleza": "Se adapta a cambios rápidos con movimientos de activación."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Se activa antes que el peligro sea evidente y controla la tensión."
+   }
+  },
+  "cuentas": [
+   [
+    "Siempre listo.",
+    "Con la bola en la banda ya estaba en posición básica y con peso adelantado; ante el pase atrás siguió activo y paró."
+   ],
+   [
+    "Se relaja.",
+    "Cuando la bola va y vuelve entre atacantes baja la activación y llega tarde; su foco es mantener la posición básica entre pases."
+   ]
+  ]
+ },
+ {
+  "n": 11,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "PERCEPCIÓN ESPACIAL",
+  "mira": "Si comprende dónde está él y dónde está el peligro (bola, atacantes y espacios) respecto a la portería y al área, y se coloca y actúa en consecuencia.",
+  "donde": "Juego reducido, tareas de ataque con portero, centros, flicks al área y partido. Sin oposición solo se ve la colocación respecto a la bola.",
+  "gestos": [],
+  "fijarse": [
+   "Se coloca según dónde está el peligro, no solo según la bola.",
+   "Ajusta su posición cuando cambia la situación (pase, desmarque, atacante libre).",
+   "Se orienta en la portería y en el área sin mirar a los postes.",
+   "Reconoce la zona del área y el riesgo de cada situación (cerca de la portería, zona de stroke, resto del área)."
+  ],
+  "confundir": [
+   "Colocación (Parar): dónde está colocado respecto a bola y portería se observa allí; aquí, que comprenda el espacio y el peligro.",
+   "Pre-scanning: mirar el entorno se observa allí; aquí, interpretar lo que ve."
+  ],
+  "nota": "El foco va de la bola, la portería y el peligro (Sub-15) a la colocación respecto a atacantes (Sub-16 y Sub-18) y al dominio del área (Sub-21).",
+  "niv": [
+   "Solo percibe dónde está la bola; se coloca ignorando al atacante libre o la distancia a la portería.",
+   "Percibe el peligro cuando es evidente (bola en el área). Con atacantes libres o bolas fuera del área su colocación es tardía o incorrecta.",
+   "Percibe dónde está el peligro (bola, atacantes, espacios) y ajusta su colocación a la situación, de forma habitual.",
+   "Domina el espacio del área: percibe peligros que aún no son evidentes y ajusta su posición antes que el atacante."
+  ],
+  "q": [
+   "¿percibe el peligro cuando no está en la bola (atacante libre, segundo palo)?",
+   "¿domina el área y se anticipa al peligro antes de que sea evidente?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Percibe bola, portería y peligro y se coloca en consecuencia.",
+    "fortaleza": "Ajusta cuando cambia la situación."
+   },
+   "sub16": {
+    "competente": "Se coloca respecto a atacantes además de a la bola (vertical y horizontal).",
+    "fortaleza": "Percibe y corrige antes del pase."
+   },
+   "sub18": {
+    "competente": "Coloca el cuerpo según el peligro y la situación de la bola (dentro o fuera del área).",
+    "fortaleza": "Se anticipa al flick al área."
+   },
+   "sub21": {
+    "competente": "Domina el área según todas las variables a ritmo internacional.",
+    "fortaleza": "Su percepción le da ventaja sobre el atacante."
+   }
+  },
+  "cuentas": [
+   [
+    "Sabe dónde está.",
+    "Ante el centro desde la derecha se colocó viendo al atacante del segundo palo y corrigió su posición antes del remate."
+   ],
+   [
+    "Se pierde en el área.",
+    "Se coloca solo según la bola y el atacante libre del segundo palo le pilla; su foco es ver el peligro que no lleva la bola."
+   ]
+  ]
+ },
+ {
+  "n": 12,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "DECISIONES ACERTADAS",
+  "mira": "Si acierta con la mejor decisión que requiere cada situación (salir o quedarse, tapar o parar, achicar, ir al 1c1), aunque luego la ejecute mal.",
+  "donde": "Juego reducido con tiros desde distintas zonas, 1c1, salidas, desvíos y partido. Las tareas con la decisión indicada no permiten verlo.",
+  "gestos": [],
+  "fijarse": [
+   "Sale cuando puede llegar cerca de la bola y se queda cuando no puede.",
+   "Elige tapar cuando es posible bloquear el tiro y parar cuando no lo es.",
+   "Elige el tipo de salida según la zona del área en la que está la bola.",
+   "Decide con antelación, no cuando la bola ya está encima."
+  ],
+  "confundir": [
+   "Decisiones completas: ejecutar la decisión sin dudar se observa allí; aquí, que la decisión sea la adecuada.",
+   "Decisiones técnicas: la técnica elegida una vez decidido se observa en Técnico General; aquí, la decisión táctica."
+  ],
+  "nota": "Se valora si la decisión fue la mejor para la situación, no si la acción salió bien.",
+  "niv": [
+   "Sale cuando no llega o se queda cuando podría tapar; decide casi siempre igual sin atender a la situación.",
+   "Decide bien en situaciones previstas y claras. En situaciones dudosas (bola a distancia intermedia, varios atacantes) elige la opción más cómoda y no la mejor.",
+   "Acierta la decisión en la mayoría de situaciones de su categoría, diferenciando salir de quedarse y tapar de parar.",
+   "Acierta también en situaciones difíciles o ambiguas y adapta la decisión al contexto (zona del área, ángulo de tiro, plan del equipo)."
+  ],
+  "q": [
+   "¿acierta cuando la situación es dudosa (distancia intermedia, varios atacantes)?",
+   "¿acierta también en situaciones ambiguas y la adapta al contexto del área y del plan del equipo?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Distingue cuándo salir y cuándo quedarse en tiros claros.",
+    "fortaleza": "Acierta también con distancia intermedia."
+   },
+   "sub16": {
+    "competente": "Distingue achicar, tapar y 1c1.",
+    "fortaleza": "Elige según la distancia y la velocidad de aproximación."
+   },
+   "sub18": {
+    "competente": "Acierta el tipo de salida según la zona del área.",
+    "fortaleza": "Elige con acierto durante todo el partido."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Acierta en situaciones ambiguas y la ajusta al plan del equipo."
+   }
+  },
+  "cuentas": [
+   [
+    "Decide bien.",
+    "Con el tiro a distancia media decidió quedarse y parar; con el atacante solo en el segundo palo salió a tapar y llegó."
+   ],
+   [
+    "Decide mal.",
+    "Sale con el atacante a distancia donde no llega; su foco es quedarse si no puede llegar cerca de la bola."
+   ]
+  ]
+ },
+ {
+  "n": 13,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "DECISIONES COMPLETAS",
+  "mira": "Si ejecuta lo que decide sin dudas, de forma decidida, aunque la decisión sea errónea: «o esperas o te adelantas», sin quedarse a medias.",
+  "donde": "Salidas, 1c1, tiros con oposición, penalti stroke, shootout, juego reducido y partido; especialmente en situaciones de duda.",
+  "gestos": [],
+  "fijarse": [
+   "Si decide salir, sale del todo; si decide quedarse, se queda del todo.",
+   "No cambia de decisión a mitad de la acción.",
+   "No se frena a medio camino cuando el atacante duda o amaga.",
+   "Mantiene la decisión también después de un error."
+  ],
+  "confundir": [
+   "Decisiones acertadas: que la decisión sea la mejor se observa allí; aquí, que se ejecute sin dudas.",
+   "Finalización de gestos: que el gesto técnico termine se observa en Técnico General; aquí, el compromiso con la decisión."
+  ],
+  "nota": "Una decisión errónea pero completa puede resultar en una parada; una decisión correcta con dudas suele fallar.",
+  "niv": [
+   "Duda: sale a medias, frena en mitad de la carrera o cambia de decisión. Tras un error se vuelve más conservador.",
+   "Decide con claridad cuando está seguro o hay tiempo. Con presión, con varios atacantes o tras un error duda y la acción queda a medias.",
+   "Ejecuta lo que decide sin dudas en la mayoría de situaciones, también con presión y tras un error.",
+   "Se compromete del todo con cada decisión, en entornos cambiantes y con presión alta, y no cambia a mitad de acción."
+  ],
+  "q": [
+   "¿mantiene la decisión cuando hay presión o después de un error?",
+   "¿se compromete del todo en entornos cambiantes y a ritmo alto?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Ejecuta sin dudas decisiones claras.",
+    "fortaleza": "Lo hace también cuando se equivoca."
+   },
+   "sub16": {
+    "competente": "Se compromete con las decisiones en situaciones complejas.",
+    "fortaleza": "Lo mantiene tras el error."
+   },
+   "sub18": {
+    "competente": "Decide y ejecuta sin dudas en situaciones de dificultad creciente.",
+    "fortaleza": "No hay un patrón de dudas durante el partido."
+   },
+   "sub21": {
+    "competente": "Lo mismo en entornos cambiantes y a ritmo internacional.",
+    "fortaleza": "Su compromiso es constante en todas las acciones."
+   }
+  },
+  "cuentas": [
+   [
+    "Es decidido.",
+    "En los 1c1 del día 3 salió y se tiró sin dudar en todos; en uno se equivocó de lado y aun así tocó la bola."
+   ],
+   [
+    "Duda mucho.",
+    "Sale a medias y se queda en tierra de nadie con el atacante cerca; su foco es salir del todo o quedarse del todo."
+   ]
+  ]
+ },
+ {
+  "n": 14,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL GENERAL",
+  "ejedesc": "La decisión: qué hace según lo que pasa.",
+  "nombre": "COHERENCIA DE LAS DECISIONES",
+  "mira": "Si aplica las herramientas adecuadas a lo que ha decidido: tras decidir parar, adopta posición, pasos y equilibrio de parada; tras decidir tapar, sale rápido, con pasos largos, y adopta la técnica de bloqueo.",
+  "donde": "Juego reducido, tiros con oposición, salidas, 1c1 y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Si decide parar: pasos cortos, posición básica, equilibrio y mirada en la bola.",
+   "Si decide tapar: salida expeditiva con pasos más largos y rápidos, control del cuerpo y técnica de bloqueo.",
+   "Los pasos cambian cuando se acerca a la bola: más cortos y pegados al suelo.",
+   "No mezcla: no sale con pasos de parada ni se queda con cuerpo de bloqueo."
+  ],
+  "confundir": [
+   "Decisiones acertadas: que la decisión sea la mejor se observa allí; aquí, que lo que hace después sea coherente con ella.",
+   "Posición básica, Control del cuerpo: se observan en sus ítems; aquí, que escoja las adecuadas a lo decidido."
+  ],
+  "nota": "En Sub-15 se observa que su preparación coincida con lo que decide; desde Sub-18 el tipo de pasos y de recorrido se exige según la decisión.",
+  "niv": [
+   "Decide una cosa y hace otra: decide parar y se mueve con pasos largos y desequilibrado, o decide tapar y se queda con cuerpo de parada.",
+   "Es coherente con decisiones sencillas o previstas. Con la bola cerca o con varios atacantes mezcla herramientas (sale con pasos de parada o se queda con cuerpo de bloqueo).",
+   "Aplica las herramientas correctas a lo que decide: pasos, posición y técnica coinciden con salir, parar o tapar en la mayoría de situaciones.",
+   "Es coherente también en situaciones complejas y a velocidad alta, y ajusta las herramientas cuando cambia la decisión en mitad de la jugada."
+  ],
+  "q": [
+   "¿sus pasos y su cuerpo coinciden con lo decidido, también con presión?",
+   "¿ajusta las herramientas cuando la decisión cambia sobre la marcha?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Su preparación coincide con lo decidido en situaciones simples.",
+    "fortaleza": "También con la bola cerca."
+   },
+   "sub16": {
+    "competente": "Pasos cortos si para, pasos largos si tapa.",
+    "fortaleza": "Lo mantiene con varios atacantes."
+   },
+   "sub18": {
+    "competente": "Tipo de pasos y recorrido según la decisión durante todo el partido.",
+    "fortaleza": "Ajusta cuando la decisión cambia."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Coherencia total entre decisión y herramientas, también en situaciones complejas."
+   }
+  },
+  "cuentas": [
+   [
+    "Es coherente.",
+    "Cuando decide parar mantiene pasos cortos y posición básica; cuando sale a tapar acelera con pasos largos y se tira en bloque."
+   ],
+   [
+    "Se desordena.",
+    "Decide quedarse pero se mueve con pasos largos y llega desequilibrado al tiro; su foco es pasos cortos si para."
+   ]
+  ]
+ },
+ {
+  "n": 15,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "MIRAR AL PARAR",
+  "mira": "Si, cuando decide parar, mantiene la mirada en la bola para identificar su velocidad, dirección y altura y llevar la parte del cuerpo adecuada al punto de contacto, antes, durante y después del tiro.",
+  "donde": "Tiros con oposición, desvíos, penalti córner, juego reducido y partido. Es especialmente visible en los momentos de mayor tensión.",
+  "gestos": [],
+  "fijarse": [
+   "Cabeza y ojos siguen la bola hasta el contacto y después hacia el rebote.",
+   "Mira la bola y no el conjunto jugador-stick-bola: no se deja engañar por el gesto del tirador.",
+   "No se mueve a un lado por intuición antes de ver la dirección real de la bola.",
+   "Corrige la parada en vuelo cuando la bola cambia de dirección (desvío)."
+  ],
+  "confundir": [
+   "Mirar (Técnico General): el hábito visual general se observa allí; aquí, que lo use para decidir qué parte del cuerpo lleva a la bola.",
+   "Mirar al tapar: mirar mientras tapa se observa en su ficha; aquí, mirar mientras para."
+  ],
+  "nota": "Es la causa más frecuente de error en el penalti córner: el portero se mueve a un lado y la bola entra por el otro.",
+  "niv": [
+   "Pierde la bola de vista o mira al tirador y se mueve antes de ver la dirección real. La parte del cuerpo llega tarde o al sitio equivocado.",
+   "Mira con tiros cómodos. Con tiros rápidos, desvíos o penalti córner se adelanta por intuición o gira la cabeza, y la parada depende de la suerte.",
+   "Mira la bola hasta el contacto y la parada se orienta a lo que ve; rara vez se mueve antes de tiempo.",
+   "Mira en todo el proceso también en desvíos y penalti córner a velocidad alta; su parada se corrige en vuelo con lo que ve."
+  ],
+  "q": [
+   "¿mira la bola hasta el contacto cuando el tiro es rápido, cercano o desviado?",
+   "¿corrige la parada en vuelo con lo que ve en desvíos y penalti córner?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Mira la bola en tiros cómodos y evita adelantarse.",
+    "fortaleza": "Lo hace con tiros medios y sigue el rebote."
+   },
+   "sub16": {
+    "competente": "Mira con presión de partido y no se adelanta.",
+    "fortaleza": "Corrige en desvíos sencillos."
+   },
+   "sub18": {
+    "competente": "Mira en penalti córner y desvíos durante todo el partido.",
+    "fortaleza": "Corrige en vuelo y localiza el rebote."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional y velocidades altas.",
+    "fortaleza": "Su mirada decide la parada incluso con desvíos."
+   }
+  },
+  "cuentas": [
+   [
+    "Mira la bola.",
+    "En el penalti córner del día 2 esperó la dirección real de la bola y paró con la guarda sin moverse antes."
+   ],
+   [
+    "Se adelanta.",
+    "En los tiros del día 3 se movió hacia la derecha antes del impacto y la bola fue a su izquierda; su foco es esperar a ver la dirección."
+   ]
+  ]
+ },
+ {
+  "n": 16,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "COLOCACIÓN",
+  "mira": "Si se sitúa respecto a la bola y a la portería de forma que cubre el máximo de ángulo, con un tiempo de reacción suficiente y con las distancias adecuadas a los postes.",
+  "donde": "Tiros con oposición desde distintos ángulos, juego reducido, centros, penalti córner y partido. Sin oposición solo se ve la colocación respecto a la bola.",
+  "gestos": [],
+  "fijarse": [
+   "Está en la bisectriz del ángulo que forman bola y postes: misma distancia a ambas líneas.",
+   "La línea de la bola al centro de la línea de gol pasa entre sus pies.",
+   "La separación de la línea de gol le permite llegar a las dos líneas y tener tiempo de reaccionar; más cerca si se queda, más lejos si sale.",
+   "Se desplaza de poste a poste en curva, con los pies orientados a la bola."
+  ],
+  "confundir": [
+   "Perfil: la orientación del cuerpo, en especial de los pies, se observa allí; aquí, dónde está el cuerpo.",
+   "Posición básica: cómo está el cuerpo se observa allí; aquí, dónde está el cuerpo."
+  ],
+  "nota": "Desde Sub-16 se exige también la colocación respecto a los atacantes y, en Sub-21, según todas las variables del área.",
+  "niv": [
+   "Se coloca sin referencia: demasiado cerca de la línea de gol o muy lejos, o fuera de la línea bola-centro. Deja un hueco amplio a un lado.",
+   "Se coloca bien con la bola quieta o en el centro. Con la bola en movimiento o desde ángulos laterales llega tarde a la bisectriz o la profundidad es inadecuada.",
+   "Se coloca en la bisectriz con profundidad adecuada y se desplaza de poste a poste manteniendo los pies a la bola, también con presión.",
+   "Se coloca con precisión según bola, atacantes y plan del equipo, y ajusta la profundidad según salga o se quede; domina el control de ángulos en achique."
+  ],
+  "q": [
+   "¿mantiene la colocación cuando la bola se mueve o viene de ángulos laterales?",
+   "¿ajusta profundidad y colocación al atacante y al plan, también en achique?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Se coloca en la bisectriz con tiros desde el centro y los lados.",
+    "fortaleza": "Mantiene la colocación con bola en movimiento."
+   },
+   "sub16": {
+    "competente": "Se coloca respecto a bola y atacantes con presión.",
+    "fortaleza": "Ajusta la profundidad según atacantes."
+   },
+   "sub18": {
+    "competente": "Se coloca según peligro y situación de bola en todo el partido.",
+    "fortaleza": "Se anticipa a la colocación al recibir el atacante."
+   },
+   "sub21": {
+    "competente": "Se coloca según todas las variables a ritmo internacional.",
+    "fortaleza": "Domina el control de ángulos, incluido el primer palo y el achique."
+   }
+  },
+  "cuentas": [
+   [
+    "Se coloca bien.",
+    "Ante el tiro desde la derecha mantuvo la bisectriz y la línea bola-centro entre los pies; llegó a las dos líneas con un paso."
+   ],
+   [
+    "Mal colocado.",
+    "Con la bola en la banda se queda pegado a la línea de gol y deja el hueco amplio al primer palo; su foco es la bisectriz y la profundidad."
+   ]
+  ]
+ },
+ {
+  "n": 17,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "LÍNEA DE ATAQUE",
+  "mira": "Si, una vez iniciada la parada, ataca la bola por la dirección más cercana, con una parada hacia delante y no hacia atrás, de modo que el desplazamiento sea mínimo y la parada más controlada.",
+  "donde": "Tiros con oposición a las esquinas, juego reducido, penalti córner y partido. En tareas sin oposición solo se ve el gesto.",
+  "gestos": [],
+  "fijarse": [
+   "El movimiento sigue la línea de desplazamiento de las caderas hacia la bola.",
+   "No se desplaza hacia atrás para llegar a la bola.",
+   "Es la parada hacia delante: gira el cuerpo lo menos posible.",
+   "El rebote sale a zonas laterales o libres."
+  ],
+  "confundir": [
+   "Acompañar (Parar): decidir ir a por la bola con todo el cuerpo se observa allí; aquí, la dirección del movimiento.",
+   "Colocación: dónde está colocado antes del tiro se observa allí; aquí, hacia dónde se mueve cuando para."
+  ],
+  "nota": "En Sub-15 se enseña el concepto («atacar») y desde Sub-16 se exige la parada hacia delante en la mayoría de tiros.",
+  "niv": [
+   "Se desplaza hacia atrás o gira el cuerpo para parar; el movimiento es largo y la parada queda descontrolada.",
+   "Ataca la bola con tiros cómodos o a su lado fuerte. Con tiros a las esquinas o al lado débil se desplaza hacia atrás o necesita girar.",
+   "Ataca la bola por la línea más cercana en la mayoría de tiros, de ambos lados, y su parada queda controlada.",
+   "Ataca siempre por la línea más corta, también con tiros fuertes y desvíos, y el rebote sale a la zona elegida."
+  ],
+  "q": [
+   "¿ataca la bola hacia delante también con tiros a las esquinas o al lado débil?",
+   "¿su línea de ataque deja el rebote en zona libre?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Ataca la bola en tiros cómodos y evita retroceder.",
+    "fortaleza": "También a su lado débil."
+   },
+   "sub16": {
+    "competente": "Ataca hacia delante con tiros más fuertes.",
+    "fortaleza": "Evita girar el cuerpo."
+   },
+   "sub18": {
+    "competente": "Ataca por la línea más corta durante todo el partido.",
+    "fortaleza": "Lo hace con desvíos."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Su línea de ataque deja siempre el rebote controlado."
+   }
+  },
+  "cuentas": [
+   [
+    "Va a por la bola.",
+    "Con el tiro a la esquina baja paró hacia delante con la guarda y el rebote salió a la banda."
+   ],
+   [
+    "Retrocede.",
+    "Con tiros a su izquierda se desplaza hacia atrás y gira el tronco; su foco es salir por la línea de las caderas hacia la bola."
+   ]
+  ]
+ },
+ {
+  "n": 18,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "ACOMPAÑAR AL PARAR",
+  "mira": "Si, al decidir parar, ataca la bola con todo el cuerpo yendo hacia ella, en lugar de esperarla, y el resto del cuerpo ayuda al movimiento de parada.",
+  "donde": "Tiros con oposición, juego reducido, desvíos y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Va a buscar la bola con todo el cuerpo; no la espera.",
+   "La parada empieza con un desplazamiento del peso hacia la bola.",
+   "No hay una parte del cuerpo que quede atrás.",
+   "Cada técnica sale de la posición básica con todo el cuerpo comprometido."
+  ],
+  "confundir": [
+   "Acompañar (Técnico General): la calidad coordinada del gesto se observa allí; aquí, la decisión de ir a por la bola con el cuerpo.",
+   "Línea de ataque: la dirección del movimiento se observa allí; aquí, la actitud de atacar con todo el cuerpo."
+  ],
+  "nota": "En Sub-15 se enseña «atacar la bola»; desde Sub-16 se espera ir hacia ella con todo el cuerpo.",
+  "niv": [
+   "Espera la bola o la para con una sola parte del cuerpo; se mueve hacia atrás o se queda quieto.",
+   "Va a la bola cuando el tiro es lento o previsto. Con tiros fuertes o al lado débil la espera y reacciona tarde.",
+   "Ataca la bola con todo el cuerpo en la mayoría de paradas, de ambos lados y con presión.",
+   "Ataca siempre con todo el cuerpo, también a velocidad alta y en situaciones complejas; su parada ya es el inicio de la siguiente acción."
+  ],
+  "q": [
+   "¿va a por la bola y no la espera cuando el tiro es fuerte o al lado débil?",
+   "¿su parada con todo el cuerpo prepara la siguiente acción?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Ataca la bola con el cuerpo en tiros cómodos.",
+    "fortaleza": "Lo hace de ambos lados."
+   },
+   "sub16": {
+    "competente": "Va hacia ella con todo el cuerpo con presión.",
+    "fortaleza": "Lo hace con tiros fuertes."
+   },
+   "sub18": {
+    "competente": "Lo mantiene durante todo el partido.",
+    "fortaleza": "Lo hace en situaciones complejas."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Su ataque a la bola prepara la siguiente acción."
+   }
+  },
+  "cuentas": [
+   [
+    "Va con todo.",
+    "En el tiro a media altura salió hacia la bola con el cuerpo entero y paró en el plano del cuerpo."
+   ],
+   [
+    "La espera.",
+    "Con tiros fuertes espera la bola y para con la mano por detrás; su foco es ir a buscarla."
+   ]
+  ]
+ },
+ {
+  "n": 19,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "EQUILIBRIO",
+  "mira": "Si mantiene el control estable del cuerpo, con el peso repartido por igual entre los dos pies, para poder reaccionar y ejecutar cualquier acción técnica con eficacia hacia los dos lados.",
+  "donde": "Tiros con oposición, penalti córner, desvíos, pinches, juego reducido y partido. Es el fundamento que condiciona al resto de técnicas.",
+  "gestos": [],
+  "fijarse": [
+   "Peso repartido por igual entre ambos pies y apoyo en el tercio delantero de la planta.",
+   "No se mueve ni salta en la espera del tiro: pasos cortos y sin saltos.",
+   "No se desequilibra al final de la carrera ni en el drag del penalti córner.",
+   "Mantiene el equilibrio cuando hay jugadores que tapan la visión."
+  ],
+  "confundir": [
+   "Posición básica: la postura (rodillas, tronco, brazos) se observa allí; aquí, el reparto del peso y la estabilidad.",
+   "Activación: cuándo se activa se observa allí; aquí, el equilibrio que mantiene."
+  ],
+  "nota": "Un portero puede estar bien colocado y en desequilibrio: se observan por separado.",
+  "niv": [
+   "Se desequilibra con casi todos los tiros: peso en un pie o hacia atrás, de puntillas o con saltos. Cae hacia un lado.",
+   "Mantiene el equilibrio con tiros previstos o con tiempo. Con tiros rápidos, penalti córner o desvíos pierde el reparto del peso y la parada depende de la suerte.",
+   "Mantiene el equilibrio y el reparto del peso en la mayoría de tiros de su categoría, también con presión.",
+   "Mantiene el equilibrio en situaciones complejas (desvíos, pinches, jugadores que tapan la visión, penalti córner) y a velocidad alta."
+  ],
+  "q": [
+   "¿mantiene el equilibrio con tiros rápidos, penalti córner o desvíos?",
+   "¿lo mantiene también cuando hay jugadores que tapan la visión o en pinches?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Reparte el peso entre ambos pies en tiros previstos.",
+    "fortaleza": "Lo mantiene con tiros medios."
+   },
+   "sub16": {
+    "competente": "Lo mantiene con tiros fuertes y a ritmo de partido.",
+    "fortaleza": "Lo mantiene también cuando hay jugadores que tapan la visión."
+   },
+   "sub18": {
+    "competente": "Lo mantiene en situaciones complejas durante todo el partido.",
+    "fortaleza": "Lo mantiene en pinches y desvíos."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Su equilibrio no cambia con la tensión del partido."
+   }
+  },
+  "cuentas": [
+   [
+    "Está equilibrado.",
+    "En el penalti córner del día 2 mantuvo el peso repartido hasta el golpeo y se tiró a ambos lados con la misma facilidad."
+   ],
+   [
+    "Se mueve mucho.",
+    "Da pequeños saltos antes del tiro y llega con el peso atrás; su foco es mantener los pies firmes hasta el golpeo."
+   ]
+  ]
+ },
+ {
+  "n": 20,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "POSICIÓN BÁSICA",
+  "mira": "Si adopta la posición ideal de las partes del cuerpo en el momento del tiro, que le permite llegar a todos los puntos de la portería con las mismas posibilidades: pies a la anchura de los hombros, rodillas y cadera semiflexionadas, tronco adelantado y brazos por delante del plano del cuerpo.",
+  "donde": "Tiros con oposición, penalti córner, juego reducido y partido. Es el punto de partida de toda acción de parada.",
+  "gestos": [],
+  "fijarse": [
+   "Pies a la anchura de los hombros, con apoyo en el tercio delantero de la planta.",
+   "Rodillas y cadera semiflexionadas; tronco ligeramente adelantado; hombros relajados.",
+   "Brazos elevados por delante del plano del cuerpo y ligeramente abiertos (se ve las manos); guantes orientados a la bola.",
+   "La vertical desde la barbilla pasa por las rodillas y cae en la parte delantera de los pies; no hunde el cuerpo en exceso ni retrae los codos."
+  ],
+  "confundir": [
+   "Equilibrio: el reparto del peso se observa allí; aquí, la postura que lo permite.",
+   "Perfil: hacia dónde está orientado el cuerpo se observa allí; aquí, la postura del cuerpo."
+  ],
+  "nota": "Desde Sub-18 se exige no modificar la posición básica en situaciones complejas (achique, penalti córner).",
+  "niv": [
+   "Pies muy juntos o muy separados, piernas casi rectas o muy dobladas, tronco erguido y brazos pegados al cuerpo; toda la planta apoyada.",
+   "Adopta la posición básica con tiempo y tiros previstos. En la espera del tiro, con presión o tras desplazarse la pierde (tronco erguido, brazos cerrados o peso atrás).",
+   "Adopta una posición básica correcta antes de la mayoría de acciones, también con presión, con tronco y brazos por delante.",
+   "Mantiene la posición básica también en situaciones complejas (achique, penalti córner, de activo a activo) y la recupera tras cada acción."
+  ],
+  "q": [
+   "¿mantiene la posición básica con presión, tras desplazarse o con tiros inminentes?",
+   "¿la mantiene en situaciones complejas y la recupera tras cada acción?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Adopta la posición básica antes de la acción en tiros previstos.",
+    "fortaleza": "Con tronco y brazos por delante."
+   },
+   "sub16": {
+    "competente": "La mantiene con presión y con tiros cercanos.",
+    "fortaleza": "No retrae los codos ni se hunde."
+   },
+   "sub18": {
+    "competente": "La mantiene en situaciones complejas.",
+    "fortaleza": "La recupera tras cada acción."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "No la modifica en achique ni en penalti córner."
+   }
+  },
+  "cuentas": [
+   [
+    "Tiene buena posición.",
+    "Antes de cada tiro del día 3 adoptó la posición básica con tronco y brazos adelantados; en el achique mantuvo la postura."
+   ],
+   [
+    "Está rígido.",
+    "Espera el tiro con las piernas casi rectas y el tronco erguido; su foco es flexionar rodillas y cadera e inclinar el tronco."
+   ]
+  ]
+ },
+ {
+  "n": 21,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · PARAR",
+  "ejedesc": "Qué hace cuando decide quedarse y parar el tiro.",
+  "nombre": "PERFIL",
+  "mira": "Si orienta el cuerpo, en especial los pies, hacia la bola en el momento del tiro, de forma que quede enfrentado al tiro desde cualquier ángulo.",
+  "donde": "Tiros con oposición desde distintos ángulos, centros, juego reducido, penalti córner y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Cuerpo y pies enfrentados a la bola, no a la portería ni al atacante.",
+   "Con la bola en el área, el perfil corporal siempre a la bola.",
+   "Ajusta el perfil cuando la bola cambia de posición o hay pase.",
+   "Orientado en función de quién puede meter gol y de si la bola está dentro o fuera del área."
+  ],
+  "confundir": [
+   "Colocación: dónde está colocado se observa allí; aquí, hacia dónde está orientado.",
+   "Posición básica: la postura se observa allí; aquí, la orientación."
+  ],
+  "nota": "En Sub-16 se trabaja con la bola en el área; en Sub-18 se añade el perfil según el peligro y la situación de la bola.",
+  "niv": [
+   "Queda de espaldas o de lado: pies orientados a la portería o al atacante, y gira el cuerpo en el último momento.",
+   "Se orienta bien cuando la bola está de frente. Con la bola en los lados o con pases cambia el perfil tarde.",
+   "Mantiene el perfil a la bola en la mayoría de situaciones, también con la bola en el área y con pases.",
+   "Ajusta el perfil antes que el atacante según quién puede meter gol y si la bola está dentro o fuera del área."
+  ],
+  "q": [
+   "¿cambia el perfil a tiempo cuando la bola se mueve o hay pase?",
+   "¿ajusta el perfil según quién puede meter gol y dónde está la bola?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Orienta pies y cuerpo a la bola de frente.",
+    "fortaleza": "También con la bola en los lados."
+   },
+   "sub16": {
+    "competente": "Mantiene el perfil con la bola en el área.",
+    "fortaleza": "Cambia de perfil con pases."
+   },
+   "sub18": {
+    "competente": "Orienta el perfil según el peligro y la situación de la bola.",
+    "fortaleza": "Lo ajusta durante todo el partido."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Su perfil se adelanta a la acción del atacante."
+   }
+  },
+  "cuentas": [
+   [
+    "Está enfocado.",
+    "Con el pase al segundo palo giró los pies hacia la nueva posición de la bola antes del tiro."
+   ],
+   [
+    "Se gira tarde.",
+    "Tras el pase cruzado gira el cuerpo cuando la bola ya está en el segundo palo; su foco es orientar los pies a la bola en el pase."
+   ]
+  ]
+ },
+ {
+  "n": 22,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · TAPAR",
+  "ejedesc": "Qué hace cuando decide salir y tapar el tiro.",
+  "nombre": "MIRAR AL TAPAR",
+  "mira": "Si, al salir a tapar, mantiene la mirada en la bola aunque lo importante sea cubrir el máximo de portería con el cuerpo: tapar no es cerrar los ojos ni mirar al atacante.",
+  "donde": "1c1, salidas a tapar, tiros de cerca, shootout, juego reducido y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Mira la bola durante la salida, el bloqueo y el impacto.",
+   "No cierra los ojos ni aparta la cara al llegar el tiro.",
+   "Mantiene la cabeza hacia la bola incluso cuando se lanza al suelo.",
+   "Localiza el rebote después del bloqueo."
+  ],
+  "confundir": [
+   "Mirar (Técnico General): el hábito visual general se observa allí; aquí, mirar mientras tapa.",
+   "Mirar al parar: identificar velocidad y dirección para parar se observa allí; aquí, mirar aunque no se identifique."
+  ],
+  "nota": "A diferencia de parar, tapar no exige identificar la velocidad exacta, pero sí no perder la bola de vista.",
+  "niv": [
+   "Cierra los ojos o gira la cara al llegar el tiro, o mira al atacante en lugar de a la bola. No sabe dónde está el rebote.",
+   "Mira la bola hasta casi el bloqueo en situaciones fáciles. Con tiros fuertes o de cerca aparta la cara o pierde el seguimiento en el último instante.",
+   "Mantiene la mirada en la bola mientras sale y se bloquea, también con tiros cercanos, y localiza el rebote.",
+   "Mantiene la mirada en todo el proceso con tiros muy cercanos y varios atacantes, y su siguiente acción parte del rebote que ve."
+  ],
+  "q": [
+   "¿sigue mirando la bola con tiros cercanos y fuertes cuando tapa?",
+   "¿mira en todo el proceso y su siguiente acción parte del rebote que ve?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Mira la bola al salir y tapar en situaciones previstas.",
+    "fortaleza": "Mantiene la mirada en tiros cercanos."
+   },
+   "sub16": {
+    "competente": "Mantiene la mirada con tiros fuertes de cerca.",
+    "fortaleza": "Localiza el rebote."
+   },
+   "sub18": {
+    "competente": "Lo mantiene durante todo el partido con atacantes cerca.",
+    "fortaleza": "Su siguiente acción parte del rebote que ve."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Mantiene la mirada con varios atacantes y tiros extremos."
+   }
+  },
+  "cuentas": [
+   [
+    "Mira al tapar.",
+    "En el bloqueo del día 3 mantuvo la mirada en la bola hasta el impacto y se incorporó hacia el rebote."
+   ],
+   [
+    "Cierra los ojos.",
+    "En el tiro cercano gira la cara en el último momento; su foco es mantener los ojos en la bola hasta el impacto."
+   ]
+  ]
+ },
+ {
+  "n": 23,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · TAPAR",
+  "ejedesc": "Qué hace cuando decide salir y tapar el tiro.",
+  "nombre": "CONTROL DEL CUERPO",
+  "mira": "Si controla y puede usar las distintas partes del cuerpo (brazos, tronco, piernas y stick) al tapar para cubrir el máximo de portería, tanto durante la carrera como en el bloqueo.",
+  "donde": "1c1, salidas a tapar, tiros de cerca, juego reducido y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Durante la carrera, brazos y tronco están controlados y listos para el bloqueo.",
+   "Adapta la posición del tronco según el bloqueo: vertical o inclinado.",
+   "Usa brazos, piernas, tronco y stick para ocupar el espacio.",
+   "No pierde el control del cuerpo al frenar o al lanzarse."
+  ],
+  "confundir": [
+   "Variación de técnicas: elegir el tipo de bloqueo se observa allí; aquí, el control de las partes del cuerpo al ejecutarlo.",
+   "Equilibrio (Parar): el reparto del peso en espera del tiro se observa allí; aquí, el control del cuerpo en la salida."
+  ],
+  "nota": "En Sub-16 se introduce el control de brazos y tronco en la carrera; en Sub-18 se exige con ángulos de tiro variables.",
+  "niv": [
+   "Sale con brazos sueltos y tronco descontrolado; en el bloqueo pierde partes del cuerpo (stick levantado, brazos pegados) y deja huecos.",
+   "Controla el cuerpo cuando sale con tiempo y con tiros previstos. Con salidas rápidas o tiros a un lado pierde el control del tronco o de los brazos.",
+   "Controla brazos, tronco y piernas en la carrera y en el bloqueo y ocupa el espacio de forma habitual.",
+   "Controla todo el cuerpo también en salidas rápidas, con ángulos cambiantes y varios atacantes, y adapta la posición del tronco según el bloqueo."
+  ],
+  "q": [
+   "¿mantiene el control de brazos y tronco con salidas rápidas y tiros a un lado?",
+   "¿adapta la posición del cuerpo al bloqueo con ángulos cambiantes?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Controla brazos y piernas en salidas previstas.",
+    "fortaleza": "Mantiene el stick abajo al bloquear."
+   },
+   "sub16": {
+    "competente": "Controla brazos y tronco en la carrera.",
+    "fortaleza": "Adapta el tronco según el bloqueo."
+   },
+   "sub18": {
+    "competente": "Lo hace con ángulos variables durante todo el partido.",
+    "fortaleza": "Ocupa el espacio con todo el cuerpo."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Su cuerpo ocupa el máximo de portería con varios atacantes."
+   }
+  },
+  "cuentas": [
+   [
+    "Se hace grande.",
+    "Sale con los brazos abiertos y el stick abajo y en el bloqueo ocupa el hueco con tronco y piernas."
+   ],
+   [
+    "Deja huecos.",
+    "En la salida rápida baja los brazos y deja el hueco al lado del stick; su foco es mantener brazos abiertos al lanzarse."
+   ]
+  ]
+ },
+ {
+  "n": 24,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · TAPAR",
+  "ejedesc": "Qué hace cuando decide salir y tapar el tiro.",
+  "nombre": "VARIACIÓN DE TÉCNICAS",
+  "mira": "Si varía la técnica de bloqueo según el contexto (tipo de tiro, altura y ángulo): deslizando para tiros rasos, vertical para tiros elevados o con poco ángulo, y rodilla al suelo como mezcla de ambos.",
+  "donde": "1c1, salidas a tapar, tiros de cerca desde distintos ángulos, juego reducido y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Elige bloqueo horizontal cuando el tiro es raso y vertical cuando es elevado o hay poco ángulo.",
+   "Usa el bloqueo con rodilla al suelo cuando le permite cubrir ambas alturas.",
+   "Cambia de técnica cuando cambia el contexto: ángulo, altura o distancia.",
+   "No usa siempre la misma técnica de bloqueo."
+  ],
+  "confundir": [
+   "Decisiones técnicas: elegir cualquier técnica según el contexto se observa allí; aquí, la variación entre bloqueos.",
+   "Bloqueo horizontal / Bloqueo vertical: la calidad de cada bloqueo se observa en sus fichas; aquí, que escoja el adecuado."
+  ],
+  "nota": "En Sub-15 se introducen ambos bloqueos; desde Sub-18 se espera que la elección dependa del ángulo de tiro.",
+  "niv": [
+   "Usa siempre el mismo bloqueo, aunque no encaje con el tiro (se desliza con tiros elevados o se queda erguido con tiros rasos).",
+   "Elige bien con tiros previstos y cuando sabe cuál usar. Con tiros cambiantes, ángulos pequeños o varios atacantes elige el bloqueo más cómodo.",
+   "Varía el bloqueo según el tipo de tiro y el ángulo en la mayoría de situaciones, con los dos lados.",
+   "Elige y combina bloqueos con precisión según ángulo, altura y plan; adapta la técnica en el último instante."
+  ],
+  "q": [
+   "¿elige el bloqueo adecuado con tiros cambiantes o ángulos pequeños?",
+   "¿combina bloqueos y cambia en el último instante?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Distingue deslizar de bloqueo vertical en tiros claros.",
+    "fortaleza": "Cambia según el tiro."
+   },
+   "sub16": {
+    "competente": "Elige el bloqueo según altura y ángulo.",
+    "fortaleza": "Combina con rodilla al suelo."
+   },
+   "sub18": {
+    "competente": "Elige el tipo de bloqueo según el ángulo de tiro durante todo el partido.",
+    "fortaleza": "Lo ajusta al contexto."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Elige y combina con precisión, también con varios atacantes."
+   }
+  },
+  "cuentas": [
+   [
+    "Bloquea bien.",
+    "Con el tiro raso se deslizó y con el elevado con poco ángulo se mantuvo vertical con brazos abiertos."
+   ],
+   [
+    "Siempre igual.",
+    "Se desliza en todos los tiros, también en los elevados, y la bola pasa por encima; su foco es el bloqueo vertical con tiros altos."
+   ]
+  ]
+ },
+ {
+  "n": 25,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · TAPAR",
+  "ejedesc": "Qué hace cuando decide salir y tapar el tiro.",
+  "nombre": "CERCA DE LA BOLA",
+  "mira": "Si, al elegir tapar, llega lo más cerca posible de la bola en el momento del tiro: cuanto más cerca, menor es el espacio que deja al atacante y más probable es el éxito.",
+  "donde": "1c1, salidas a tapar, tiros de cerca, shootout, juego reducido y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Llega con tiempo y a una distancia que le permite el bloqueo antes del tiro.",
+   "Controla la velocidad en la parte final de la carrera para adoptar la técnica elegida.",
+   "Elige la distancia según el ángulo de tiro: menos ángulo, más opciones de tapar.",
+   "No se queda a mitad de camino: o llega cerca o se queda."
+  ],
+  "confundir": [
+   "A por la bola: la intención y la decisión de ir a ella se observan allí; aquí, la distancia a la que llega.",
+   "Decisiones acertadas: elegir tapar en vez de parar se observa allí; aquí, la cercanía al tapar."
+  ],
+  "nota": "Cuanto menor es el ángulo de tiro, más cerca es posible llegar y más probable es el éxito.",
+  "niv": [
+   "Sale pero llega lejos, en tierra de nadie, sin cerrar el hueco. Frena demasiado pronto o demasiado tarde.",
+   "Llega cerca cuando el atacante está lejos o duda. Con atacantes rápidos, tiros fuertes o menos ángulo llega más lejos de lo posible.",
+   "Llega cerca de la bola en la mayoría de salidas de su categoría, con velocidad final controlada.",
+   "Llega muy cerca, también con atacantes rápidos, con velocidad controlada y adaptando la distancia al ángulo de tiro."
+  ],
+  "q": [
+   "¿llega cerca con atacantes rápidos o con poco ángulo?",
+   "¿ajusta la distancia al ángulo de tiro y controla la velocidad al final?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Llega cerca con tiros previstos.",
+    "fortaleza": "Controla la velocidad final."
+   },
+   "sub16": {
+    "competente": "Llega cerca con presión; distancia a la bola adecuada.",
+    "fortaleza": "Ajusta con atacantes más rápidos."
+   },
+   "sub18": {
+    "competente": "Percibe la distancia y adapta la velocidad de aproximación.",
+    "fortaleza": "Elige la técnica según la distancia."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Llega muy cerca con control, en situaciones complejas."
+   }
+  },
+  "cuentas": [
+   [
+    "Llega cerca.",
+    "Con el atacante en el área llegó a un paso de la bola y el tiro dio en su cuerpo."
+   ],
+   [
+    "Llega lejos.",
+    "Sale pero frena pronto y deja el hueco abierto; su foco es llegar cerca con velocidad controlada."
+   ]
+  ]
+ },
+ {
+  "n": 26,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · TAPAR",
+  "ejedesc": "Qué hace cuando decide salir y tapar el tiro.",
+  "nombre": "A POR LA BOLA",
+  "mira": "Si, al elegir tapar, sale con actitud de atacar: va hacia la bola con decisión y no se queda esperando; la intención y la iniciativa están en la salida.",
+  "donde": "1c1, salidas a tapar, tiros de cerca, shootout, juego reducido y partido.",
+  "gestos": [],
+  "fijarse": [
+   "Sale hacia la bola, no hacia la portería ni hacia el atacante.",
+   "Mantiene la actitud de atacar: si decide salir, sale con todo el cuerpo.",
+   "No recula por recular; si retrocede, es una decisión.",
+   "La carrera es en línea hacia la bola."
+  ],
+  "confundir": [
+   "Cerca de la bola: la distancia a la que llega se observa allí; aquí, la intención y la actitud de salida.",
+   "Expeditivo: la rapidez y la contundencia de la acción se observan allí; aquí, la dirección y la intención."
+  ],
+  "nota": "En Sub-15 se enseña la actitud de atacar la bola; en Sub-18 incluye elegir la mejor ventana para atacarla.",
+  "niv": [
+   "Sale sin intención de llegar a la bola; espera al atacante o recula.",
+   "Ataca la bola cuando el atacante está lejos o duda. Con atacantes rápidos o varios atacantes se frena, recula o sale sin decisión.",
+   "Va a por la bola con decisión en la mayoría de salidas, con los dos lados y con presión.",
+   "Va siempre a por la bola, con agresividad y peso del cuerpo, también con atacantes rápidos y en situaciones complejas."
+  ],
+  "q": [
+   "¿va a por la bola cuando el atacante es rápido o hay varios?",
+   "¿ataca con agresividad y peso del cuerpo y elige la ventana adecuada?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Sale a por la bola con decisión.",
+    "fortaleza": "Mantiene la actitud ante atacantes rápidos."
+   },
+   "sub16": {
+    "competente": "Ataca la ventana en 1c1.",
+    "fortaleza": "Mantiene la agresividad con presión."
+   },
+   "sub18": {
+    "competente": "Ataca la bola con todo el peso durante todo el partido.",
+    "fortaleza": "Elige la mejor ventana de ataque."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Su actitud de ataque marca el 1c1."
+   }
+  },
+  "cuentas": [
+   [
+    "Ataca.",
+    "En el 1c1 del día 3 salió directo a la bola con todo el cuerpo y no dio tiempo al atacante."
+   ],
+   [
+    "Recula.",
+    "Con el atacante conduciendo recula en lugar de salir; su foco es salir a la bola en línea."
+   ]
+  ]
+ },
+ {
+  "n": 27,
+  "eje": "TÁCTICO-DECISIONAL",
+  "bloque": "TÁCTICO-DECISIONAL · TAPAR",
+  "ejedesc": "Qué hace cuando decide salir y tapar el tiro.",
+  "nombre": "EXPEDITIVO",
+  "mira": "Si realiza la acción de tapar de manera clara, rápida y contundente: sin dudar, sin pasos de más y sin dejar el cuerpo a medias.",
+  "donde": "1c1, salidas a tapar, tiros de cerca, shootout, juego reducido y partido.",
+  "gestos": [],
+  "fijarse": [
+   "La salida es rápida y directa: pasos largos y rápidos al comienzo y pegados al suelo al acercarse.",
+   "La acción es contundente: ocupa el espacio y cierra el hueco sin titubeos.",
+   "No se frena ni cambia de decisión a mitad de la salida.",
+   "Completa la acción y se recompone para la siguiente."
+  ],
+  "confundir": [
+   "Decisiones completas: ejecutar cualquier decisión sin dudas se observa allí; aquí, la rapidez y contundencia de tapar.",
+   "A por la bola: la actitud de ir a ella se observa allí; aquí, que lo haga de forma clara y rápida."
+  ],
+  "nota": "En Sub-15 se valora que la salida sea clara y decidida; la velocidad del movimiento aumenta con la categoría.",
+  "niv": [
+   "Sale lento y titubeante, con pasos de más, y llega cuando el atacante ya ha tirado o ha pasado.",
+   "Sale con rapidez cuando está seguro. Con la bola cerca, tiros rápidos o varios atacantes titubea o da pasos de más y llega a medias.",
+   "Realiza la acción de tapar con claridad y rapidez en la mayoría de situaciones de su categoría, sin pasos de más.",
+   "Es contundente en todas las salidas, también con tiros rápidos, varios atacantes y a ritmo internacional, y se recompone de inmediato."
+  ],
+  "q": [
+   "¿mantiene la rapidez y la contundencia con tiros rápidos o varios atacantes?",
+   "¿es contundente en todas las salidas y se recompone de inmediato?"
+  ],
+  "cat": {
+   "sub15": {
+    "competente": "Sale de forma clara y decidida en tiros previstos.",
+    "fortaleza": "Lo mantiene con tiros cercanos."
+   },
+   "sub16": {
+    "competente": "Realiza la acción con rapidez en la mayoría de salidas.",
+    "fortaleza": "Se recompone para la siguiente acción."
+   },
+   "sub18": {
+    "competente": "Es expeditivo durante todo el partido.",
+    "fortaleza": "Lo mantiene con varios atacantes."
+   },
+   "sub21": {
+    "competente": "Lo mismo a ritmo internacional.",
+    "fortaleza": "Es contundente en todas las salidas y bloquea con claridad."
+   }
+  },
+  "cuentas": [
+   [
+    "Es rápido.",
+    "En la salida del día 4 cubrió el hueco en dos pasos y cerró con bloqueo vertical sin dudar."
+   ],
+   [
+    "Titubea.",
+    "Da pasos de más al salir y el atacante tira antes de que cierre el hueco; su foco es la salida directa, sin pasos de más."
+   ]
+  ]
+ }
+]

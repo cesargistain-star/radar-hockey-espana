@@ -84,6 +84,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* bloques */
 .seccion{margin-top:22px}
+.bloque-h{font-family:var(--font-fuerte);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave);padding:12px 14px 6px;border-top:1px solid var(--linea)}
+.bloque-h:first-child{border-top:0}
+.ejemplo{font-size:13px;line-height:1.4;color:var(--tinta-suave);background:var(--carta-2);border-radius:8px;padding:8px 10px;margin:6px 0 10px}
+.puesto-tag{display:inline-block;margin-left:8px;font-family:var(--font-fuerte);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);border:1px solid var(--linea);border-radius:99px;padding:1px 7px;vertical-align:middle}
 .seccion > h2{font-family:var(--font-fuerte);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
   color:var(--tinta-suave);margin-bottom:8px}
 .carta{background:var(--carta);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra)}
@@ -295,7 +299,17 @@ function rolNorm(r){ return r==="Seleccionador" ? "Seleccionador/a" : r==="Técn
 function esIdRFEH(s){ return /^HE-D-\d{5}$/i.test(String(s||"").trim()); }
 let tSalto = null;
 
-let ITEMS = [];
+let ITEMS = [];     // campo: ítems 1–20
+let ITEMS_P = [];   // portería: 27 ítems propios, numerados 101–127 (P01–P27). El eje Mindset (14–20) es común.
+let CUENTAS = {};   // ejemplos «dicho en corto / contado con un hecho» de los ítems de campo, por número
+const PORTERIA = "Portería";
+function esPorteria(d){ return !!d && d.puesto===PORTERIA && ITEMS_P.length>0; }
+function itemsPara(d){ return esPorteria(d) ? ITEMS_P.concat(ITEMS.filter(i=>i.eje==="MINDSET")) : ITEMS; }
+function etiquetaN(it){ return it.n>100 ? "P"+String(it.n-100).padStart(2,"0") : String(it.n).padStart(2,"0"); }
+function nombreBonito(it){ return it.kitman || (it.nombre.charAt(0)+it.nombre.slice(1).toLowerCase()); }
+function nombreBloque(b){ return /PARAR/.test(b) ? "Al parar" : /TAPAR/.test(b) ? "Al tapar" : "General"; }
+function depDe(depId){ const a = act(); return a ? a.deportistas.find(x=>x.id===depId) : null; }
+function cuentasDe(it){ return it.cuentas || CUENTAS[it.n] || null; }
 let S = cargar();
 let vista = {n:"grupo", dep:null, abierto:null};
 let idActividadPendiente = null;
@@ -318,7 +332,7 @@ function actividadEjemplo(){
   return {
     id:"EJEMPLO", nombre:"Ejemplo · Concentración de prueba", fecha:new Date().toISOString().slice(0,10),
     grupo:"Sub-16 Femenino", categoria:"sub16", genero:"Femenino", ejemplo:true,
-    deportistas:[1,2,3,4,5,6].map(i=>({id:"EJ-"+i, nombre:"Deportista de ejemplo "+i}))
+    deportistas:[1,2,3,4,5,6].map(i=>i===6 ? {id:"EJ-6", nombre:"Deportista de ejemplo 6 (portería)", puesto:PORTERIA} : {id:"EJ-"+i, nombre:"Deportista de ejemplo "+i})
   };
 }
 function asegurarEjemplo(){
@@ -338,16 +352,16 @@ function vdep(depId){
 function hechos(depId){
   const a = act(); if(!a) return 0;
   const v = (S.val[a.id]||{})[depId]; if(!v) return 0;
-  return Object.values(v.items).filter(x=>x>=1&&x<=4).length;
+  return itemsPara(depDe(depId)).filter(i=>v.items[i.n]>=1 && v.items[i.n]<=4).length;
 }
-function itemsDe(eje){ return ITEMS.filter(i=>i.eje===eje); }
+function itemsDe(eje, d){ return itemsPara(d).filter(i=>i.eje===eje); }
 function notasDe(a){ S.notas = S.notas || {}; if(!S.notas[a.id]) S.notas[a.id] = []; return S.notas[a.id]; }
 function irAItem(n){
   if(!n) return;
   const nd = document.querySelector('[data-art="'+n+'"]');
   if(nd) nd.scrollIntoView({block:"start", behavior:"smooth"});
 }
-function item(n){ return ITEMS.find(i=>i.n===n); }
+function item(n){ return ITEMS.find(i=>i.n===n) || ITEMS_P.find(i=>i.n===n); }
 
 /* ---------- utilidades ---------- */
 function el(tag, cls, txt){ const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
@@ -393,11 +407,13 @@ function vistaGrupo(app){
   a.deportistas.forEach(d=>{
     const b = el("button","dep"); b.type="button";
     b.append(el("span","dep-id", d.id));
-    b.append(el("span","dep-nom", d.nombre));
-    const n = hechos(d.id);
-    const pr = el("span","prog"+(n===20?" listo":""));
-    const barra = el("span","prog-barra"); const i = el("i"); i.style.width = (n/20*100)+"%"; barra.append(i);
-    pr.append(barra, el("span",null, n===20 ? "20/20" : n+"/20"));
+    const nom = el("span","dep-nom", d.nombre);
+    if(esPorteria(d)) nom.append(el("small","puesto-tag","Portería"));
+    b.append(nom);
+    const n = hechos(d.id), tot = itemsPara(d).length;
+    const pr = el("span","prog"+(n===tot?" listo":""));
+    const barra = el("span","prog-barra"); const i = el("i"); i.style.width = (n/tot*100)+"%"; barra.append(i);
+    pr.append(barra, el("span",null, n+"/"+tot));
     b.append(pr);
     b.addEventListener("click", ()=>{ vista={n:"ficha", dep:d.id, abierto:null}; pintar(); window.scrollTo(0,0); });
     lista.append(b);
@@ -514,11 +530,11 @@ function vistaFicha(app){
   const top = el("div","ficha-top");
   const t = el("h1",null,d.nombre); top.append(t);
   app.append(top);
-  const sub = el("p","nota", d.id + " · " + hechos(d.id) + " de 20 ítems situados · los que no hayas visto se quedan sin situar");
+  const sub = el("p","nota", d.id + (esPorteria(d) ? " · Radar de portería" : "") + " · " + hechos(d.id) + " de " + itemsPara(d).length + " ítems situados · los que no hayas visto se quedan sin situar");
   app.append(sub);
 
   EJES.forEach(eje=>{
-    const its = itemsDe(eje.id);
+    const its = itemsDe(eje.id, d);
     const eh = el("div","eje-h");
     eh.append(el("h2",null,eje.corto));
     const n = its.filter(i=>v.items[i.n]).length;
@@ -526,7 +542,12 @@ function vistaFicha(app){
     app.append(eh);
 
     const caja = el("div","carta");
-    its.forEach(it=> caja.append(filaItem(it, v, d)));
+    /* portería: el eje Táctico-decisional va en tres bloques (general, al parar, al tapar) */
+    const variosBloques = new Set(its.map(i=>i.bloque||"")).size>1; let bloque = null;
+    its.forEach(it=>{
+      if(variosBloques && (it.bloque||"")!==bloque){ bloque = it.bloque||""; caja.append(el("div","bloque-h", nombreBloque(bloque))); }
+      caja.append(filaItem(it, v, d));
+    });
     app.append(caja);
 
     const comActivo = vista.comentario===eje.id;
@@ -545,7 +566,7 @@ function vistaFicha(app){
     cc.append(ta);
     if(comActivo){
       /* el paso al eje siguiente lo da quien observa, cuando ha escrito (o decide no escribir) */
-      const sigEje = siguienteItem(its[its.length-1].n, v);
+      const sigEje = siguienteItem(its[its.length-1].n, v, d);
       const ejeSig = sigEje ? EJES.find(e=>e.id===item(sigEje).eje) : null;
       const fc = el("div","fila"); fc.style.marginTop="10px";
       const bs = el("button","btn", ejeSig && ejeSig.id!==eje.id ? "Seguir con "+ejeSig.corto+" ›" : sigEje ? "Seguir ›" : "Hecho"); bs.type="button";
@@ -565,6 +586,54 @@ function vistaFicha(app){
     sn.append(cajaNota(a, d.id));
     const ln = listaNotasDe(a, d.id); if(ln) sn.append(ln);
     app.append(sn);
+  }
+
+  /* apuntes para el mensaje del informe (criterio de redacción v2): quien observa aporta el qué, no el cómo */
+  {
+    const sa = el("section","seccion");
+    sa.append(el("h2",null,"Para el mensaje del informe"));
+    const ca = el("div","carta");
+    const a1 = el("div","campo");
+    const la = el("label",null,"Lo que hemos visto"); la.setAttribute("for","ap-visto"); a1.append(la);
+    a1.append(el("p","ayuda","Un hecho de esta actividad, no un adjetivo. Lo escribe quien dirige la selección; el resto puede dejarlo vacío."));
+    const conjA = itemsPara(d);
+    const mejor = conjA.filter(i=>v.items[i.n]>=3 && cuentasDe(i)).sort((x,y)=>v.items[y.n]-v.items[x.n])[0] || conjA.find(i=>cuentasDe(i));
+    if(mejor){
+      const par = cuentasDe(mejor)[0]; const ej = el("p","ejemplo");
+      ej.append(el("b",null,"Así se cuenta · "+nombreBonito(mejor)+": "), document.createTextNode("en vez de «"+String(par[0]).replace(/\.$/,"")+"», «"+par[1]+"»"));
+      a1.append(ej);
+    }
+    const tv = el("textarea"); tv.id="ap-visto"; tv.value = v.visto||"";
+    tv.placeholder = "Ej.: con presión cercana, su push llegó al stick y a un toque.";
+    tv.addEventListener("input", ()=>{ v.visto = tv.value; guardarYSync(d.id); });
+    a1.append(tv); ca.append(a1);
+
+    const a2 = el("div","campo"); a2.style.borderTop="1px solid var(--linea)";
+    a2.append(el("label",null,"Su foco de trabajo"));
+    const cand = conjA.filter(i=>v.items[i.n]>=1 && v.items[i.n]<=3).sort((x,y)=>(v.items[x.n]-v.items[y.n]) || (conjA.indexOf(x)-conjA.indexOf(y)));
+    v.foco = (v.foco||[]).filter(n=>cand.some(i=>i.n===n));
+    const ayF = el("p","ayuda","");
+    const pintarAyF = ()=>{ ayF.textContent = !cand.length ? "Sitúa antes algún ítem: aquí saldrán los que estén en «Prioridad de mejora», «A mejorar» o «Competente»."
+      : "Elige dos o tres ítems de los que has situado por debajo de «Fortaleza». Elegidos: "+v.foco.length+" de 3."; };
+    pintarAyF(); a2.append(ayF);
+    const chipsF = el("div","chips");
+    cand.forEach(i=>{
+      const bf = el("button","chip-sel", etiquetaN(i)+" · "+nombreBonito(i)+" · nivel "+v.items[i.n]); bf.type="button";
+      bf.setAttribute("data-foco", i.n);
+      bf.setAttribute("aria-pressed", v.foco.includes(i.n)?"true":"false");
+      bf.addEventListener("click", ()=>{
+        const k = v.foco.indexOf(i.n);
+        if(k>=0) v.foco.splice(k,1); else if(v.foco.length<3) v.foco.push(i.n); else return;
+        bf.setAttribute("aria-pressed", v.foco.includes(i.n)?"true":"false");
+        pintarAyF(); guardarYSync(d.id);
+      });
+      chipsF.append(bf);
+    });
+    a2.append(chipsF);
+    const lm = el("label",null,"Matiz (opcional)"); lm.setAttribute("for","ap-matiz"); lm.style.marginTop="12px"; a2.append(lm);
+    const im = el("input"); im.type="text"; im.id="ap-matiz"; im.value = v.matiz||""; im.placeholder = "Ej.: el golpeo largo, no el push";
+    im.addEventListener("input", ()=>{ v.matiz = im.value; guardarYSync(d.id); });
+    a2.append(im); ca.append(a2); sa.append(ca); app.append(sa);
   }
 
   /* rasgo diferencial + especialización */
@@ -620,7 +689,7 @@ function filaItem(it, v, d){
   art.setAttribute("data-art", it.n);
   const head = el("button","item-head"); head.type="button";
   head.setAttribute("aria-expanded", vista.abierto===it.n ? "true":"false");
-  head.append(el("span","item-n", String(it.n).padStart(2,"0")));
+  head.append(el("span","item-n", etiquetaN(it)));
   head.append(el("span","item-nom", it.nombre));
   head.append(chipNivel(v.items[it.n]));
   head.addEventListener("click", ()=>{
@@ -635,7 +704,8 @@ function filaItem(it, v, d){
 
   const body = el("div","item-body"); body.setAttribute("data-item", it.n);
   const ejeIt = EJES.find(e=>e.id===it.eje);
-  body.append(el("p","paso","Ítem "+it.n+" de "+ITEMS.length+" · "+(ejeIt?ejeIt.corto:it.eje)));
+  const conj = itemsPara(d);
+  body.append(el("p","paso","Ítem "+(conj.indexOf(it)+1)+" de "+conj.length+" · "+(ejeIt?ejeIt.corto:it.eje)+(it.bloque && /PARAR|TAPAR/.test(it.bloque) ? " · "+nombreBloque(it.bloque).toLowerCase() : "")));
   body.append(el("p","mira", it.mira));
 
   const dec = el("div","decide");
@@ -662,7 +732,7 @@ function filaItem(it, v, d){
       if(quita) return;
       const marcado = document.querySelector('[data-art="'+it.n+'"] .niv.v'+N.n);
       if(marcado) marcado.classList.add("elegido");
-      const sig = siguienteItem(it.n, v);
+      const sig = siguienteItem(it.n, v, d);
       tSalto = setTimeout(()=>{
         if(vista.n!=="ficha" || vista.dep!==d.id || vista.abierto!==it.n) return;
         /* si el siguiente ítem ya es de otro eje (o no queda ninguno), antes va el comentario de este eje */
@@ -695,9 +765,10 @@ function filaItem(it, v, d){
   art.append(body);
   return art;
 }
-function siguienteItem(n, v){
-  for(let k=n+1;k<=20;k++){ if(!v.items[k]) return k; }
-  for(let k=1;k<n;k++){ if(!v.items[k]) return k; }
+function siguienteItem(n, v, d){
+  const orden = itemsPara(d).map(i=>i.n), k = orden.indexOf(n);
+  for(let j=k+1;j<orden.length;j++){ if(!v.items[orden[j]]) return orden[j]; }
+  for(let j=0;j<k;j++){ if(!v.items[orden[j]]) return orden[j]; }
   return null;
 }
 
@@ -712,7 +783,7 @@ function abrirHoja(n, nivelActual){
 
   const top = el("div","hoja-top");
   const tit = el("div");
-  tit.append(el("span","eje-tag", it.eje + " · ítem " + it.n + " de 20"));
+  tit.append(el("span","eje-tag", it.eje + " · ítem " + (it.n>100 ? etiquetaN(it)+" de portería" : it.n+" de "+ITEMS.length)));
   tit.append(el("h2",null,it.nombre));
   top.append(tit);
   const x = el("button","icono","Cerrar"); x.type="button"; x.setAttribute("data-cerrar","");
@@ -731,6 +802,11 @@ function abrirHoja(n, nivelActual){
   caja.append(el("div","g-h","No lo confundas con"));
   const ul3 = el("ul"); it.confundir.forEach(g=>ul3.append(el("li",null,g))); caja.append(ul3);
 
+  const cu = cuentasDe(it);
+  if(cu && cu.length){
+    caja.append(el("div","g-h","Cómo se cuenta en el informe"));
+    cu.forEach(par=>{ const pc = el("p"); pc.append(el("b",null,"En vez de «"+String(par[0]).replace(/\.$/,"")+"»: "), document.createTextNode(par[1])); caja.append(pc); });
+  }
   caja.append(el("div","g-h","Cómo se ve en cada nivel"));
   NIVELES.forEach(N=>{
     const d = el("div","nivel-g e"+N.n+(nivelActual===N.n?" actual":""));
@@ -864,7 +940,7 @@ function vistaPreparar(app){
   c2.append(el("p","ayuda","Genera un código por rol: el de quien dirige la selección y el de su asistente son distintos, y así cada archivo llega con firma."));
 
   const l2 = el("label",null,"Deportistas"); l2.style.marginTop="14px"; l2.setAttribute("for","c-deps"); c2.append(l2);
-  c2.append(el("p","ayuda","Una por línea, separado por comas. Con la lista de deportistas: ID RFEH, usuario de Kitman, nombre y federación territorial. Sin ella, como hasta ahora: usuario de Kitman y nombre."));
+  c2.append(el("p","ayuda","Una por línea, separado por comas. Con la lista de deportistas: ID RFEH, usuario de Kitman, nombre y federación territorial; si es de portería, añade «Portería» al final de su línea. Sin la lista, como hasta ahora: usuario de Kitman y nombre."));
   const tad = el("textarea"); tad.id="c-deps"; tad.placeholder="HE-D-00001, nombreusuario, Nombre Apellido, Federación\nHE-D-00002, -, Nombre Apellido, Federación";
   c2.append(tad);
   if(spConfigurado()){
@@ -898,7 +974,11 @@ function vistaPreparar(app){
       if(esIdRFEH(p[0])){   // ID RFEH, usuario de Kitman (o un guion), nombre, federación territorial
         const d = {id:p[0].toUpperCase(), nombre:p[2]||""};
         if(p[1] && p[1]!=="-") d.kitman = p[1];
-        if(p[3]) d.fftt = p.slice(3).join(" ");
+        const resto = p.slice(3);
+        /* el puesto va al final y solo hace falta si es de portería: «Portería». Sin él, campo. */
+        if(resto.length && /^(porter[ií]a|gk)$/i.test(resto[resto.length-1])){ d.puesto = PORTERIA; resto.pop(); }
+        else if(resto.length && /^campo$/i.test(resto[resto.length-1])) resto.pop();
+        if(resto.length) d.fftt = resto.join(" ");
         return d;
       }
       if(p.length>=2) return {id:p[0], kitman:p[0], nombre:p.slice(1).join(" ")};
@@ -925,7 +1005,8 @@ function vistaPreparar(app){
     if(campos.plan.value.trim()) creada.plan = campos.plan.value.trim();
     salida.value = btoa(unescape(encodeURIComponent(JSON.stringify(creada))));
     salida.classList.remove("oculto"); f3.classList.remove("oculto");
-    msg2.textContent = deps.length+" deportistas · "+creada.rol+". Envía el código por el canal interno."; msg2.style.color="var(--tinta-suave)";
+    const nPort = deps.filter(x=>x.puesto===PORTERIA).length;
+    msg2.textContent = deps.length+" deportistas"+(nPort ? " ("+nPort+" de portería)" : "")+" · "+creada.rol+". Envía el código por el canal interno."; msg2.style.color="var(--tinta-suave)";
   });
   bCopiar.addEventListener("click", async ()=>{
     try{ await navigator.clipboard.writeText(salida.value); bCopiar.textContent="Copiado"; setTimeout(()=>bCopiar.textContent="Copiar código",1600); }
@@ -968,7 +1049,7 @@ function anioTemporada(fecha){
 }
 async function leerMaestra(){
   const ids = await resolverLista(CFG.listaDeportistas || "Deportistas");
-  const campos = ["Title","Nombre","Apellidos","AnioNacimiento","Genero","FederacionTerritorial","UsuarioKitman","Estado"];
+  const campos = ["Title","Nombre","Apellidos","AnioNacimiento","Genero","FederacionTerritorial","UsuarioKitman","Estado","Puesto"];
   let url = "/sites/"+ids.sitio+"/lists/"+ids.lista+"/items?$top=500&$expand=fields($select="+campos.join(",")+")";
   const out = []; let paginas = 0;
   while(url && paginas < 40){
@@ -978,7 +1059,7 @@ async function leerMaestra(){
       if(!f.Title) return;
       out.push({id:String(f.Title).trim().toUpperCase(), nombre:((f.Nombre||"")+" "+(f.Apellidos||"")).trim(),
                 anio:Number(f.AnioNacimiento)||0, genero:f.Genero||"", fftt:f.FederacionTerritorial||"",
-                kitman:(f.UsuarioKitman||"").trim(), estado:f.Estado||""});
+                kitman:(f.UsuarioKitman||"").trim(), estado:f.Estado||"", puesto:f.Puesto||""});
     });
     url = r["@odata.nextLink"] || null;
   }
@@ -1012,7 +1093,7 @@ async function panelMaestra(panel, destino, f){
     ch.addEventListener("change", ()=>{ marcas[i]=ch.checked; pintarCuenta(); });
     casillas.push(ch);
     const d = el("span"); d.append(el("b",null,x.nombre));
-    d.append(el("small",null,[x.id, x.anio, x.fftt, x.kitman ? "" : "sin usuario de Kitman"].filter(Boolean).join(" · ")));
+    d.append(el("small",null,[x.id, x.anio, x.fftt, x.puesto===PORTERIA ? "Portería" : "", x.kitman ? "" : "sin usuario de Kitman"].filter(Boolean).join(" · ")));
     lab.append(ch, d); caja.append(lab);
   });
   panel.append(caja);
@@ -1024,7 +1105,7 @@ async function panelMaestra(panel, destino, f){
     const limpio = t=>String(t).replace(/[,;\t]+/g," ").replace(/\s+/g," ").trim();
     const elegidas = lista.filter((x,i)=>marcas[i]);
     if(!elegidas.length) return;
-    destino.value = elegidas.map(x=>[x.id, x.kitman||"-", limpio(x.nombre), limpio(x.fftt)].filter(Boolean).join(", ")).join("\n");
+    destino.value = elegidas.map(x=>[x.id, x.kitman||"-", limpio(x.nombre), limpio(x.fftt), x.puesto===PORTERIA ? PORTERIA : ""].filter(Boolean).join(", ")).join("\n");
     panel.textContent = "";
     nota(elegidas.length+" deportistas en la lista de arriba. Ya puedes generar el código.");
   });
@@ -1336,16 +1417,17 @@ function filasCSV(){
   const a = act(); const out = [];
   const cab = ["actividad_id","actividad","fecha","grupo","categoria","deportista_id","deportista",
                "observador","eje","item_n","item","nivel","nivel_texto","comentario_eje","rasgo_diferencial","especializacion",
-               "usuario_kitman","federacion_territorial","genero","codigo_plan"];
+               "usuario_kitman","federacion_territorial","genero","codigo_plan","puesto","apunte_visto","foco_items","foco_matiz"];
   out.push(cab);
   a.deportistas.forEach(d=>{
     const v = (S.val[a.id]||{})[d.id]; if(!v) return;
-    ITEMS.forEach(it=>{
+    const foco = (v.foco||[]).map(x=>{ const i = item(x); return i ? etiquetaN(i) : ""; }).filter(Boolean).join(", ");
+    itemsPara(d).forEach(it=>{
       const n = v.items[it.n];
       out.push([a.id,a.nombre,a.fecha,a.grupo,a.categoria,d.id,d.nombre,S.observador||"",
-        it.eje,it.n,it.nombre, n||"", n?NIVELES[n-1].nombre:"Sin situar",
+        it.eje, it.n>100 ? etiquetaN(it) : it.n, it.nombre, n||"", n?NIVELES[n-1].nombre:"Sin situar",
         (v.com&&v.com[it.eje])||"", v.rasgo||"", (v.esp||[]).join(" | "),
-        d.kitman||"", d.fftt||"", a.genero||"", a.plan||""]);
+        d.kitman||"", d.fftt||"", a.genero||"", a.plan||"", esPorteria(d) ? PORTERIA : "Campo", v.visto||"", foco, v.matiz||""]);
     });
   });
   return out;
@@ -1366,9 +1448,10 @@ function paqueteJSON(){
     escala:NIVELES.map(n=>({n:n.n,nombre:n.nombre})),
     deportistas:a.deportistas.map(d=>{
       const v = (S.val[a.id]||{})[d.id] || {items:{},com:{},rasgo:"",esp:[]};
-      return {id:d.id, usuario_kitman:d.kitman||"", federacion_territorial:d.fftt||"", nombre:d.nombre, rasgo_diferencial:v.rasgo||"", especializacion:v.esp||[],
-        comentarios:v.com||{},
-        items:ITEMS.map(it=>({n:it.n, eje:it.eje, item:it.nombre,
+      return {id:d.id, usuario_kitman:d.kitman||"", federacion_territorial:d.fftt||"", nombre:d.nombre, puesto:esPorteria(d) ? PORTERIA : "Campo",
+        rasgo_diferencial:v.rasgo||"", especializacion:v.esp||[],
+        comentarios:v.com||{}, apunte_visto:v.visto||"", foco_items:(v.foco||[]).map(x=>{ const i = item(x); return i ? etiquetaN(i) : ""; }).filter(Boolean), foco_matiz:v.matiz||"",
+        items:itemsPara(d).map(it=>({n:it.n>100 ? etiquetaN(it) : it.n, eje:it.eje, item:it.nombre,
           nivel:v.items[it.n]||null, nivel_texto:v.items[it.n]?NIVELES[v.items[it.n]-1].nombre:null}))};
     })
   };
@@ -1408,7 +1491,7 @@ function mostrarTexto(nombre, datos){
 
 /* ---------- envío a SharePoint (opcional) ---------- */
 const CFG = window.RADAR_CONFIG || {};
-const VERSION_APP = "10";   // súbela junto con VERSION en sw.js
+const VERSION_APP = "11";   // súbela junto con VERSION en sw.js
 let msalApp = null, cuentaMS = null;
 /* Modo de pruebas: todo lo que se envía va a las listas de pruebas, nunca a las reales.
    Se enciende en Ajustes, o abriendo la app con ?pruebas=1 (y se apaga con ?pruebas=0). */
@@ -1528,11 +1611,23 @@ function filaSP(a, d, v){
     ComentarioTactico: (v.com && v.com["TÁCTICO-DECISIONAL"]) || "",
     ComentarioMindset: (v.com && v.com["MINDSET"]) || "",
     Actualizado: new Date().toISOString(),
-    Payload: JSON.stringify({items:v.items, com:v.com||{}, rasgo:v.rasgo||"", esp:v.esp||[]})
+    Payload: JSON.stringify({items:v.items, com:v.com||{}, rasgo:v.rasgo||"", esp:v.esp||[], visto:v.visto||"", foco:v.foco||[], matiz:v.matiz||"", puesto:d.puesto||""})
   });
+  /* puesto y apuntes para el mensaje del informe (criterio de redacción v2) */
+  f.Puesto = d.puesto===PORTERIA ? PORTERIA : "Campo";
+  f.ApunteVisto = v.visto || "";
+  f.FocoItems = (v.foco||[]).map(n=>{ const it = item(n); return it ? etiquetaN(it) : ""; }).filter(Boolean).join(", ");
+  f.FocoMatiz = v.matiz || "";
   /* con ID RFEH el nombre no viaja: está en la lista «Deportistas». Sin él, hace falta para saber quién es. */
   if(CFG.enviarNombres !== false && !esIdRFEH(d.id)) f.Deportista = d.nombre;
-  for(let n=1;n<=20;n++) f["Nivel"+String(n).padStart(2,"0")] = v.items[n] || null;
+  if(esPorteria(d)){
+    /* portería: sus 27 ítems van en NivelP01–NivelP27; Mindset es común y sigue en Nivel14–Nivel20 */
+    const comunes = new Set(ITEMS.filter(i=>i.eje==="MINDSET").map(i=>i.n));
+    for(let n=1;n<=20;n++) f["Nivel"+String(n).padStart(2,"0")] = comunes.has(n) ? (v.items[n] || null) : null;
+    ITEMS_P.forEach(it=>{ f["NivelP"+String(it.n-100).padStart(2,"0")] = v.items[it.n] || null; });
+  } else {
+    for(let n=1;n<=20;n++) f["Nivel"+String(n).padStart(2,"0")] = v.items[n] || null;
+  }
   return f;
 }
 async function enviarSharePoint(paso){
@@ -1693,7 +1788,7 @@ function registrosLocales(){
     a.deportistas.forEach(d=>{
       const v = (S.val[a.id]||{})[d.id];
       if(!v || !Object.keys(v.items).length) return;
-      out.push({actividadId:a.id, actividad:a.nombre, fecha:a.fecha, grupo:a.grupo, deportistaId:d.id, kitman:d.kitman||"",
+      out.push({actividadId:a.id, actividad:a.nombre, fecha:a.fecha, grupo:a.grupo, deportistaId:d.id, kitman:d.kitman||"", puesto:d.puesto||"",
                 observador:S.observador||"", rol:S.rol||"", quien:"este-dispositivo",
                 actualizado:new Date().toISOString(), niveles:Object.assign({}, v.items)});
     });
@@ -1702,7 +1797,7 @@ function registrosLocales(){
 }
 async function registrosLista(paso){
   const ids = await resolverLista();
-  const campos = ["ActividadId","Actividad","Fecha","Grupo","DeportistaId","UsuarioKitman","Observador","Rol","Actualizado"];
+  const campos = ["ActividadId","Actividad","Fecha","Grupo","DeportistaId","UsuarioKitman","Observador","Rol","Actualizado","Puesto"];
   for(let n=1;n<=20;n++) campos.push("Nivel"+String(n).padStart(2,"0"));
   let url = "/sites/"+ids.sitio+"/lists/"+ids.lista+"/items?$top=500&$expand=fields($select="+campos.join(",")+")";
   const out = []; let paginas = 0;
@@ -1715,7 +1810,7 @@ async function registrosLista(paso){
       for(let n=1;n<=20;n++){ const v = Number(f["Nivel"+String(n).padStart(2,"0")]); if(v>=1 && v<=4 && Number.isInteger(v)) niveles[n]=v; }
       const autor = x.createdBy && x.createdBy.user ? (x.createdBy.user.email || x.createdBy.user.id || "") : "";
       out.push({actividadId:String(f.ActividadId), actividad:f.Actividad||"", fecha:String(f.Fecha||"").slice(0,10), grupo:f.Grupo||"",
-                deportistaId:String(f.DeportistaId).trim(), kitman:String(f.UsuarioKitman||"").trim(), observador:f.Observador||"", rol:f.Rol||"",
+                deportistaId:String(f.DeportistaId).trim(), kitman:String(f.UsuarioKitman||"").trim(), puesto:f.Puesto||"", observador:f.Observador||"", rol:f.Rol||"",
                 quien:(autor || f.Observador || "sin-nombre").toLowerCase(),
                 actualizado:f.Actualizado || x.lastModifiedDateTime || "", niveles});
     });
@@ -1735,7 +1830,9 @@ function actividadesDe(regs){
 function archivoKitman(regs, actividadId){
   /* 1) de cada observador, su envío más reciente por deportista */
   const ultimo = new Map();
-  regs.filter(r=>r.actividadId===actividadId).forEach(r=>{
+  /* portería queda fuera: su Radar tiene ítems propios y no cabe en el archivo de importación de campo */
+  const porteria = new Set(regs.filter(r=>r.actividadId===actividadId && r.puesto===PORTERIA).map(r=>r.deportistaId));
+  regs.filter(r=>r.actividadId===actividadId && r.puesto!==PORTERIA).forEach(r=>{
     const k = r.deportistaId+"\u0001"+r.quien, p = ultimo.get(k);
     if(!p || String(r.actualizado) > String(p.actualizado)) ultimo.set(k, r);
   });
@@ -1773,7 +1870,7 @@ function archivoKitman(regs, actividadId){
     })));
   });
   const raros = claves.filter(id=>!/^[a-z0-9._-]+$/.test(id));
-  return {filas, deportistas:claves.length, dentro:observadores(dentro), fuera:observadores(fuera), medias, blancos, lejos, raros, sinKitman};
+  return {filas, deportistas:claves.length, dentro:observadores(dentro), fuera:observadores(fuera), medias, blancos, lejos, raros, sinKitman, porteria:porteria.size};
 }
 function csvKitman(filas){
   return filas.map(f=>f.map(c=>{
@@ -1840,6 +1937,7 @@ function vistaKitman(app){
   const linea = (txt, aviso)=>{ const p = el("p","nota",txt); p.style.marginTop="6px"; if(aviso) p.style.color="var(--aviso)"; c3.append(p); };
   const nombres = lista=>lista.map(o=>o.nombre+" ("+o.rol+", "+o.n+")").join(" · ");
   linea(r.deportistas+" deportistas, 20 ítems. Los ítems sin situar quedan en blanco: "+r.blancos+" casillas.");
+  if(r.porteria) linea(r.porteria+" de portería quedan fuera de este archivo: su Radar tiene ítems propios.", true);
   if(r.dentro.length) linea("Entran en la media: "+nombres(r.dentro)+".");
   else linea("Ningún envío de esta actividad viene de quien dirige la selección ni de su asistente: el archivo saldría vacío. Revisa el rol en Ajustes.", true);
   if(r.fuera.length) linea("No entran, por su rol: "+nombres(r.fuera)+".", true);
@@ -1888,6 +1986,9 @@ document.addEventListener("keydown", (ev)=>{ if(ev.key==="Escape") cerrarHoja();
     document.getElementById("app").append(el("div","aviso","No se han podido cargar los 20 ítems del Radar. Vuelve a abrir la página."));
     return;
   }
+  /* portería y ejemplos de redacción: si alguno no carga, la app sigue con los 20 ítems de campo */
+  try{ const rp = await fetch("items_porteria.json"); const crudo = await rp.json(); ITEMS_P = crudo.map(it=>Object.assign({}, it, {n:100+it.n})); }catch(e){ ITEMS_P = []; }
+  try{ const rc = await fetch("cuentas_campo.json"); CUENTAS = await rc.json(); }catch(e){ CUENTAS = {}; }
   asegurarEjemplo();
   pintar();
   if("serviceWorker" in navigator){

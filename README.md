@@ -38,6 +38,8 @@ Al subir una versión nueva, **sube `VERSION` en `sw.js`** (`radar-v1` → `rada
 | `index.html` | La app entera |
 | `foto.html` | La foto interna: expediente de cada deportista, solo lectura (versión 10) |
 | `items.json` | Los 20 ítems con su rúbrica completa. Fuente: Guía de Observación v5 |
+| `items_porteria.json` | Los 27 ítems propios del Radar de portería. Copia de la Guía de Observación · Portería v2 (Hub Técnico): si la guía cambia, se vuelve a copiar |
+| `cuentas_campo.json` | Ejemplos «dicho en corto / contado con un hecho» de los 20 ítems de campo. BORRADOR pendiente de validar |
 | `config.js` | Datos de Entra y SharePoint. Vacío = la app funciona sin envío |
 | `sw.js` | Caché sin conexión |
 | `manifest.webmanifest`, `icon-*.png` | Instalación en el móvil |
@@ -152,7 +154,7 @@ Pendiente: los textos de `items.json` (rúbrica de la Guía) no se han tocado.
 - **Reenviar ya no duplica.** La app recuerda qué fila de SharePoint creó para cada deportista y actividad; al reenviar, actualiza esa fila (queda el historial de versiones en SharePoint). Si la fila se borró, crea una nueva. Las notas rápidas siguen enviándose una sola vez.
 - Requiere que quien envía pueda editar sus propias filas: es lo que da el nivel de permiso «Radar · Enviar».
 
-## Versión 10 (01/01/2027) — sin publicar todavía
+## Versión 10 (01/01/2027)
 
 - **Foto interna** (`foto.html`): pantalla hermana de la app. Es el expediente de cada deportista calculado en el momento con lo que hay en el sitio de datos: Radar por actividad (20 ítems, capas por actividad), medias por eje, evolución con tendencia, comentarios y notas rápidas, y tests físicos con la media del grupo.
 - **Solo lectura y sin copia.** No escribe en ninguna lista y no guarda datos en el dispositivo: necesita cobertura. La abre quien tiene acceso al sitio de datos (lee «Deportistas»); quien solo tiene el nivel «Radar · Enviar» ve el mensaje «Sin acceso».
@@ -164,3 +166,20 @@ Pendiente: los textos de `items.json` (rúbrica de la Guía) no se han tocado.
 - «Sacar en PDF» usa la impresión del navegador (dos páginas A4).
 - SUPUESTO: el equipo se deduce del año de nacimiento con la misma regla de temporada que la app (cambia el 1 de septiembre).
 - En Ajustes: enlace «Abrir la foto interna» y número de versión de la app.
+
+## Versión 11 (01/01/2027)
+
+Aplica el Criterio de redacción v2 del Radar.
+
+- **Puesto: campo o portería.** Cada deportista lleva su puesto. Quien es de portería se observa con los 27 ítems propios de portería (Técnico 6; Táctico-decisional 21, en tres bloques: general, al parar y al tapar) más los 7 de Mindset, que son comunes: 34 en total. El resto, con los 20 de siempre.
+  - En la lista de deportistas de la actividad, la línea de portería acaba en «Portería»: `HE-D-00002, -, Nombre Apellido, Federación, Portería`. Sin esa palabra, campo.
+  - «Cargar desde la lista de deportistas» lo pone solo si la columna «Puesto» de «Deportistas» dice «Portería».
+  - Los ítems de portería se numeran P01–P27 en pantalla y en los archivos.
+- **SharePoint.** «Radar · Observación» (y la de pruebas) tiene columnas nuevas: `Puesto`, `NivelP01`–`NivelP27`, `ApunteVisto`, `FocoItems`, `FocoMatiz`. Una fila de portería lleva sus niveles en `NivelP01`–`NivelP27` y Mindset en `Nivel14`–`Nivel20`, igual que campo; `Nivel01`–`Nivel13` quedan vacías.
+- **Apuntes para el mensaje del informe.** En la ficha, sección «Para el mensaje del informe»: «Lo que hemos visto» (un hecho, con un ejemplo de cómo se cuenta) y «Su foco de trabajo» (dos o tres ítems elegidos entre los situados por debajo de «Fortaleza», con un matiz opcional). Sin mínimo de caracteres: el mensaje de 350–400 lo compone después el filtro.
+- **«Cómo se cuenta en el informe».** La guía de cada ítem enseña el par «en vez de… / contado con un hecho». Portería lo trae de su guía; campo usa `cuentas_campo.json`, que es un borrador.
+- **Archivo para Kitman.** Portería queda fuera del archivo de importación de campo, y la pantalla lo avisa.
+- **Foto interna.** Lee el puesto, pinta el radar y la evolución con los ítems que tocan (20 o 34), compara solo con personas del mismo puesto y enseña los apuntes en la línea de tiempo.
+- La descarga en CSV y JSON añade `puesto`, `apunte_visto`, `foco_items` y `foco_matiz`.
+
+Pendiente: histórico de portería de Cheste 2026 (se hizo con una versión anterior del Radar de portería y necesita tabla de equivalencias); estados de validación del mensaje.

@@ -1,7 +1,7 @@
 /* Radar · Observación — caché sin conexión de los archivos propios.
    Sube VERSION al publicar una versión nueva: fuerza la recarga en los móviles. */
-const VERSION = "radar-v10";
-const ARCHIVOS = ["./", "./index.html", "./foto.html", "./items.json", "./config.js",
+const VERSION = "radar-v11";
+const ARCHIVOS = ["./", "./index.html", "./foto.html", "./items.json", "./items_porteria.json", "./cuentas_campo.json", "./config.js",
                   "./manifest.webmanifest", "./icon-192.png", "./icon-512.png",
                   "./fonts/redstick.otf", "./fonts/configblack.ttf", "./fonts/configtext.ttf", "./fonts/crest.png", "./fonts/crest_white.png"];
 
