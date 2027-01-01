@@ -183,3 +183,7 @@ Aplica el Criterio de redacción v2 del Radar.
 - La descarga en CSV y JSON añade `puesto`, `apunte_visto`, `foco_items` y `foco_matiz`.
 
 Pendiente: histórico de portería de Cheste 2026 (se hizo con una versión anterior del Radar de portería y necesita tabla de equivalencias); estados de validación del mensaje.
+
+## Versión 11.1 (02/01/2027)
+
+- **Foto interna.** Una cuenta con acceso limitado al sitio (por ejemplo, «Técnicos Radar») recibía la lista de deportistas vacía, no un rechazo, y veía la pantalla sin nadie. Ahora ve el mensaje «Sin acceso». No había datos a la vista en ningún caso.

@@ -22,6 +22,7 @@
   --n4b:#1D4A45;--n4t:#9FE0D6;--n3b:#2F2B66;--n3t:#C9C3FF;--n2b:#5A1E2C;--n2t:#FFB3C0;--n1b:#E4002B;--n1t:#fff;--sinb:#22234A;--sint:#8F93B5;
   --s1:#FF4D6A;--s2:#C9C3FF;--s3:#8F93B5;--s4:#4A4C78;--sg:#6FD3C7;color-scheme:dark}}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}   /* sin esto, «display:grid» de .wrap gana al atributo hidden y la lista vacía asoma bajo los avisos */
 body{font-family:CText,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
 h1,h2,h3{font-family:Redstick,system-ui,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.1}
 small,.lab{font-family:CBlack,system-ui,sans-serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
@@ -493,6 +494,9 @@ async function abrir(){
     if(e.status===403 || e.status===404) return estado("SIN ACCESO","Tu cuenta no puede ver la foto interna. Es una vista del Área de Alto Rendimiento: solo la abre quien tiene acceso al sitio de datos.", [enlaceApp()]);
     return estado("NO SE HA PODIDO ABRIR","Comprueba la conexión y vuelve a intentarlo. La foto interna necesita cobertura: no guarda datos en el dispositivo.", [botonReintentar()]);
   }
+  /* Una cuenta con acceso limitado al sitio no recibe un «prohibido»: SharePoint le devuelve la lista vacía.
+     Sin deportistas no hay foto que enseñar, así que se trata igual que la falta de acceso. */
+  if(!deps.length) return estado("SIN ACCESO","Tu cuenta no puede ver la foto interna. Es una vista del Área de Alto Rendimiento: solo la abre quien tiene acceso al sitio de datos.", [enlaceApp()]);
   let obs, notas, tests;
   try{
     obs = await opcional("las observaciones del Radar", [CFG.listName || "RadarObservacion"]);
