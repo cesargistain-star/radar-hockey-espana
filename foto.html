@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0A0A23">
 <title>Foto interna · Hockey España</title>
 <link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="config.js"></script>
 <style>
 /* Hockey España · Foto interna del expediente.
@@ -119,7 +120,7 @@ td{padding:4px 6px;border-bottom:1px solid var(--ln)}td.c,th.c{text-align:center
 <script>
 "use strict";
 const CFG = window.RADAR_CONFIG || {};
-const VERSION_FOTO = "11.2";   // súbela junto con VERSION en sw.js: se ve en la cabecera para saber qué versión hay en pantalla
+const VERSION_FOTO = "11.3";   // súbela junto con VERSION en sw.js: se ve en la cabecera para saber qué versión hay en pantalla
 const $ = s=>document.querySelector(s);
 const el = (t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
 const esc = s=>String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

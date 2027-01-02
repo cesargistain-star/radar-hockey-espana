@@ -192,3 +192,9 @@ Pendiente: histórico de portería de Cheste 2026 (se hizo con una versión ante
 
 - **Foto interna.** «Sin acceso» también cuando llegan filas de deportistas sin ningún dato legible. La cabecera enseña la versión de la propia página (v11.2).
 - **Actualización en los móviles.** El service worker pide cada archivo al servidor sin pasar por la caché del navegador, al instalar una versión y en cada comprobación. Antes, una versión nueva podía quedarse con una copia antigua de un archivo abierto en los diez minutos anteriores.
+
+## Versión 11.3 (02/01/2027)
+
+- **Icono nuevo:** el polígono del Radar en rojo sobre azul marino, con el escudo RFEH en el centro. Archivos: `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` y `apple-touch-icon.png` (180 px, para iPhone).
+- **Nombre en la pantalla de inicio:** «Radar HE», que no se corta.
+- En un iPhone con la app ya instalada, el icono no cambia solo: hay que quitarla de la pantalla de inicio y volver a añadirla desde Safari.
