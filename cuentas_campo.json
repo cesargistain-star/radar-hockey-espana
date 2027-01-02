@@ -1,21 +1,199 @@
-{"_leeme":"BORRADOR 1 (01/01/2027), pendiente de validar por el Área de Alto Rendimiento. Para cada ítem de campo, dos pares «dicho en corto / contado con un hecho», con el mismo patrón que trae la Guía de Observación de portería. La app los enseña como ejemplo al escribir el apunte «Lo que hemos visto».",
-"1":[["Pasa bien.","En la salida de bola, con presión cercana, su push llegó al stick y a un toque cada vez que recibió de cara."],["Falla pases.","Sin presión el pase llega; con el rival encima prepara demasiado el gesto y la bola pierde velocidad. Su foco es pasar a un toque bajo presión."]],
-"2":[["Buen control.","Recibió en carrera pases fuertes al revés y dejó la bola orientada para la siguiente acción, sin frenar."],["Se le va la bola.","Controla cuando el pase es bueno; con pases fuertes o en carrera necesita un segundo toque. Su foco es el control orientado a la primera."]],
-"3":[["Regatea bien.","En el 3c3 en espacio reducido eliminó a su par con un cambio de ritmo y, acto seguido, a quien llegaba a la cobertura."],["Pierde la bola.","Con espacio escapa; con presión doble conduce con la cabeza baja y pierde la bola. Su foco es levantar la cabeza antes del cambio de dirección."]],
-"4":[["Tiene gol.","Dentro del área finalizó a un toque con una marca encima, desde la derecha y desde el revés, buscando el lado libre de la portería."],["No finaliza.","Finaliza cuando la bola le llega a su perfil bueno y con tiempo; con presión tarda un toque de más. Su foco es tirar con uno o dos toques."]],
-"5":[["Defiende bien.","En los duelos por banda mantuvo distancia, perfil y stick abajo, y robó con jab cuando su rival separó la bola."],["Se la pasan.","Aguanta a quien ataca recto; ante un cambio de ritmo se lanza y pierde la posición. Su foco es temporizar antes de ir al robo."]],
-"6":[["Se ofrece mucho.","Con presión alta se soltó de su marca con un desmarque corto-largo y dio línea de pase a quien sacaba la bola."],["Se esconde.","Se mueve tarde y en línea con su marca, así que no hay pase. Su foco es moverse antes de que quien lleva la bola levante la cabeza."]],
-"7":[["Mira antes.","Antes de recibir de espaldas giró la cabeza a ambos lados y jugó a un toque hacia el lado libre."],["No mira.","Mira antes de recibir cuando tiene tiempo; si el rival se acerca, fija la vista en la bola. Su foco es un giro de cabeza antes de cada recepción."]],
-"8":[["Reacciona rápido.","Tras la pérdida en campo rival presionó al instante y, al recuperar, aceleró con un pase que rompió línea."],["Tarda en reaccionar.","Reacciona cuando la pérdida le pilla cerca; lejos de la bola tarda en volver. Su foco es el primer paso tras cada pérdida."]],
-"9":[["Canaliza bien.","En la presión orientó a quien llevaba la bola hacia la banda, cerrando el pase interior, y el equipo recuperó en el lateral."],["Llega recto.","En tareas guiadas cierra el lado correcto; en transición llega de frente y le superan por dentro. Su foco es frenar y perfilarse antes de llegar."]],
-"10":[["Ataca el espacio.","Tras un robo vio la defensa descolocada y atacó el espacio a la espalda a máxima velocidad, antes de que el rival se reorganizara."],["No lo ve.","Ataca rápido si el espacio es evidente; en el juego da uno o dos pases de más y el rival se recoloca. Su foco es decidir en la primera acción."]],
-"11":[["Tiene paciencia.","Con el rival replegado cambió dos veces de orientación hasta que apareció el hueco, sin forzar la entrada."],["Se precipita.","Circula cuando la tarea lo pide; en el partido fuerza la entrada tras uno o dos pases. Su foco es un cambio de orientación antes de atacar."]],
-"12":[["Decide bien.","En el 2c1 fijó a quien defendía y soltó en el momento justo; en la jugada siguiente encontró a quien estaba libre en el lado lejano."],["Elige mal.","Resuelve el 2c1 con tiempo; con presión elige la opción más cercana y no la mejor. Su foco es fijar antes de soltar."]],
-"13":[["Va al segundo palo.","En cada entrada al área por la derecha llegó al segundo palo con el stick abajo y estuvo en el desvío."],["No llega.","Ocupa el segundo palo cuando la jugada es lenta; en el partido llega tarde o se queda mirando. Su foco es arrancar en cuanto la bola entra al área."]],
-"14":[["Escucha.","Tras la corrección sobre el perfil defensivo la aplicó en la repetición siguiente y la mantuvo en el partido de la tarde."],["No hace caso.","Acepta la corrección y la aplica justo después; en la tarea siguiente vuelve a lo anterior. Su foco es mantenerla sin que se la recuerden."]],
-"15":[["Es diferente.","Con la salida tapada resolvió con un pase aéreo corto por encima de la primera línea: nadie lo esperaba y tenía sentido."],["Juega a lo seguro.","Prueba recursos distintos en tareas sin presión; en el partido vuelve a lo seguro. Su foco es atreverse con una solución propia en cada parte."]],
-"16":[["Hace equipo.","Con el marcador en contra siguió dando la bola a quien estaba mejor y corrió las coberturas de su lado."],["Va a lo suyo.","Colabora cuando el juego va bien; con el marcador en contra busca la acción individual. Su foco es la cobertura y el pase a quien está libre."]],
-"17":[["Trabaja mucho.","En la última tarea del último día mantuvo la intensidad sin bola y terminó todas las acciones."],["Se deja ir.","Trabaja fuerte cuando la tarea le motiva; baja al final de la sesión y sin bola. Su foco es terminar cada acción, también lejos de la bola."]],
-"18":[["Tiene cabeza.","Tras un pase fallado que costó un gol pidió la bola en la jugada siguiente y mantuvo su nivel."],["Se viene abajo.","Se recupera de los errores pequeños; dos errores seguidos le sacan del partido varias jugadas. Su foco es una rutina para la acción siguiente."]],
-"19":[["Se conoce.","Al preguntarle explicó qué situación concreta le cuesta (recibir de espaldas con presión) y pidió verla en vídeo."],["No sabe qué mejorar.","Nombra lo que debe mejorar de forma general («el pase»). Su foco es concretarlo en una situación de juego y en un objetivo para la semana."]],
-"20":[["Muy responsable.","Llegó a cada sesión con el material preparado y la hidratación hecha, sin recordatorios, y recogió el espacio común."],["Hay que estar encima.","Cumple horarios y material cuando el staff se lo recuerda. Su foco es preparar su material y su día la noche anterior."]]}
+{
+"_leeme": "Aprobado por el Área de Alto Rendimiento el 02/01/2027. Para cada ítem de campo, ejemplos «dicho en corto / contado con un hecho», con el mismo patrón que trae la Guía de Observación de portería. Pasar queda con un solo ejemplo. La app los enseña en la guía de cada ítem y al escribir el apunte «Lo que hemos visto».",
+"1": [
+[
+"Falla pases.",
+"Sin presión el pase llega; con el rival encima prepara demasiado el gesto y la bola pierde velocidad. Su foco es pasar más rápido bajo presión."
+]
+],
+"2": [
+[
+"Buen control.",
+"Recibió en carrera pases fuertes al revés y dejó la bola orientada para la siguiente acción, sin frenar."
+],
+[
+"Se le va la bola.",
+"Controla cuando el pase es bueno; con pases fuertes o en carrera necesita un segundo toque. Su foco es el control orientado a la primera."
+]
+],
+"3": [
+[
+"Regatea bien.",
+"En el 3c3 en espacio reducido eliminó a su par con un cambio de ritmo y, acto seguido, a quien llegaba a la cobertura."
+],
+[
+"Pierde la bola.",
+"Con espacio escapa; con presión conduce con la cabeza baja y pierde la bola. Su foco es levantar la cabeza antes del cambio de dirección."
+]
+],
+"4": [
+[
+"Tiene gol.",
+"Dentro del área finalizó a un toque con una marca encima, desde la derecha y desde el revés, buscando el lado libre de la portería."
+],
+[
+"No finaliza.",
+"Finaliza cuando la bola le llega a su perfil bueno y con tiempo; con presión tarda un toque de más. Su foco es tirar con uno o dos toques."
+]
+],
+"5": [
+[
+"Defiende bien.",
+"En los duelos por banda mantuvo distancia, perfil y stick abajo, y robó con jab cuando su rival separó la bola."
+],
+[
+"Se la pasan.",
+"Aguanta a quien ataca recto; ante un cambio de ritmo se lanza y pierde la posición. Su foco es temporizar antes de ir al robo."
+]
+],
+"6": [
+[
+"Se ofrece mucho.",
+"Con presión alta se soltó de su marca con un desmarque corto-largo y dio línea de pase a quien sacaba la bola."
+],
+[
+"Se esconde.",
+"Se mueve tarde y en línea con su marca, así que no hay pase. Su foco es moverse antes de que quien lleva la bola levante la cabeza."
+]
+],
+"7": [
+[
+"Mira antes.",
+"Antes de recibir de espaldas giró la cabeza a ambos lados y jugó a un toque hacia el lado libre."
+],
+[
+"No mira.",
+"Mira antes de recibir cuando tiene tiempo; si el rival se acerca, fija la vista en la bola. Su foco es un giro de cabeza antes de cada recepción."
+]
+],
+"8": [
+[
+"Reacciona rápido.",
+"Tras la pérdida en campo rival presionó al instante y, al recuperar, aceleró con un pase que rompió línea."
+],
+[
+"Tarda en reaccionar.",
+"Reacciona cuando la pérdida le pilla cerca; lejos de la bola tarda en volver. Su foco es el primer paso tras cada pérdida."
+]
+],
+"9": [
+[
+"Canaliza bien.",
+"En la presión orientó a quien llevaba la bola hacia la banda, cerrando el pase interior, y el equipo recuperó en el lateral."
+],
+[
+"Llega recto.",
+"En tareas guiadas cierra el lado correcto; en transición llega de frente y le superan por dentro. Su foco es frenar y perfilarse antes de llegar."
+]
+],
+"10": [
+[
+"Ataca el espacio.",
+"Tras un robo vio la defensa descolocada y atacó el espacio a la espalda a máxima velocidad, antes de que el rival se reorganizara."
+],
+[
+"No lo ve.",
+"Ataca rápido si el espacio es evidente; en el juego da uno o dos pases de más y el rival se recoloca. Su foco es decidir en la primera acción."
+]
+],
+"11": [
+[
+"Tiene paciencia.",
+"Con el rival replegado cambió dos veces de orientación hasta que apareció el hueco, sin forzar la entrada."
+],
+[
+"Se precipita.",
+"Circula cuando la tarea lo pide; en el partido fuerza la entrada tras uno o dos pases. Su foco es un cambio de orientación antes de atacar."
+]
+],
+"12": [
+[
+"Decide bien.",
+"En el 2c1 fijó a quien defendía y soltó en el momento justo; en la jugada siguiente encontró a quien estaba libre en el lado lejano."
+],
+[
+"Elige mal.",
+"Resuelve el 2c1 con tiempo; con presión elige la opción más cercana y no la mejor. Su foco es fijar antes de soltar."
+]
+],
+"13": [
+[
+"Va al segundo palo.",
+"En cada entrada al área por la derecha llegó al segundo palo con el stick abajo y estuvo en el desvío."
+],
+[
+"No llega.",
+"Ocupa el segundo palo cuando la jugada es lenta; en el partido llega tarde o se queda mirando. Su foco es arrancar en cuanto la bola entra al área."
+]
+],
+"14": [
+[
+"Escucha.",
+"Tras la corrección sobre el perfil defensivo la aplicó en la repetición siguiente y la mantuvo en el partido de la tarde."
+],
+[
+"No hace caso.",
+"Acepta la corrección y la aplica justo después; en la tarea siguiente vuelve a lo anterior. Su foco es mantenerla sin que se la recuerden."
+]
+],
+"15": [
+[
+"Es diferente.",
+"Con la salida tapada resolvió con un pase aéreo corto por encima de la primera línea: nadie lo esperaba y tenía sentido."
+],
+[
+"Juega a lo seguro.",
+"Prueba recursos distintos en tareas sin presión; en el partido vuelve a lo seguro. Su foco es atreverse con una solución propia en cada parte."
+]
+],
+"16": [
+[
+"Hace equipo.",
+"Con el marcador en contra siguió dando la bola a quien estaba mejor y corrió las coberturas de su lado."
+],
+[
+"Va a lo suyo.",
+"Colabora cuando el juego va bien; con el marcador en contra busca la acción individual. Su foco es la cobertura y el pase a quien está libre."
+]
+],
+"17": [
+[
+"Trabaja mucho.",
+"En la última tarea del último día mantuvo la intensidad sin bola y terminó todas las acciones."
+],
+[
+"Se deja ir.",
+"Trabaja fuerte cuando la tarea le motiva; baja al final de la sesión y sin bola. Su foco es terminar cada acción, también lejos de la bola."
+]
+],
+"18": [
+[
+"Tiene cabeza.",
+"Tras un pase fallado que costó un gol pidió la bola en la jugada siguiente y mantuvo su nivel."
+],
+[
+"Se viene abajo.",
+"Se recupera de los errores pequeños; dos errores seguidos le sacan del partido varias jugadas. Su foco es una rutina para la acción siguiente."
+]
+],
+"19": [
+[
+"Se conoce.",
+"Al preguntarle explicó qué situación concreta le cuesta (recibir de espaldas con presión) y pidió verla en vídeo."
+],
+[
+"No sabe qué mejorar.",
+"Nombra lo que debe mejorar de forma general («el pase»). Su foco es concretarlo en una situación de juego y en un objetivo para la semana."
+]
+],
+"20": [
+[
+"Muy responsable.",
+"Llegó a cada sesión con el material preparado y la hidratación hecha, sin recordatorios, y recogió el espacio común."
+],
+[
+"Hay que estar encima.",
+"Cumple horarios y material cuando el staff se lo recuerda. Su foco es preparar su material y su día la noche anterior."
+]
+]
+}

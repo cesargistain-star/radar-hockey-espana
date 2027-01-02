@@ -310,6 +310,8 @@ function nombreBonito(it){ return it.kitman || (it.nombre.charAt(0)+it.nombre.sl
 function nombreBloque(b){ return /PARAR/.test(b) ? "Al parar" : /TAPAR/.test(b) ? "Al tapar" : "General"; }
 function depDe(depId){ const a = act(); return a ? a.deportistas.find(x=>x.id===depId) : null; }
 function cuentasDe(it){ return it.cuentas || CUENTAS[it.n] || null; }
+/* el ejemplo en positivo de un ítem: el par que no habla de «su foco». Puede no haberlo. */
+function cuentaPositiva(it){ return (cuentasDe(it)||[]).find(par=>!/\bfoco\b/i.test(par[1])) || null; }
 let S = cargar();
 let vista = {n:"grupo", dep:null, abierto:null};
 let idActividadPendiente = null;
@@ -597,9 +599,9 @@ function vistaFicha(app){
     const la = el("label",null,"Lo que hemos visto"); la.setAttribute("for","ap-visto"); a1.append(la);
     a1.append(el("p","ayuda","Un hecho de esta actividad, no un adjetivo. Lo escribe quien dirige la selección; el resto puede dejarlo vacío."));
     const conjA = itemsPara(d);
-    const mejor = conjA.filter(i=>v.items[i.n]>=3 && cuentasDe(i)).sort((x,y)=>v.items[y.n]-v.items[x.n])[0] || conjA.find(i=>cuentasDe(i));
+    const mejor = conjA.filter(i=>v.items[i.n]>=3 && cuentaPositiva(i)).sort((x,y)=>v.items[y.n]-v.items[x.n])[0] || conjA.find(i=>cuentaPositiva(i));
     if(mejor){
-      const par = cuentasDe(mejor)[0]; const ej = el("p","ejemplo");
+      const par = cuentaPositiva(mejor); const ej = el("p","ejemplo");
       ej.append(el("b",null,"Así se cuenta · "+nombreBonito(mejor)+": "), document.createTextNode("en vez de «"+String(par[0]).replace(/\.$/,"")+"», «"+par[1]+"»"));
       a1.append(ej);
     }
@@ -1491,7 +1493,7 @@ function mostrarTexto(nombre, datos){
 
 /* ---------- envío a SharePoint (opcional) ---------- */
 const CFG = window.RADAR_CONFIG || {};
-const VERSION_APP = "11.3";   // súbela junto con VERSION en sw.js
+const VERSION_APP = "11.4";   // súbela junto con VERSION en sw.js
 let msalApp = null, cuentaMS = null;
 /* Modo de pruebas: todo lo que se envía va a las listas de pruebas, nunca a las reales.
    Se enciende en Ajustes, o abriendo la app con ?pruebas=1 (y se apaga con ?pruebas=0). */

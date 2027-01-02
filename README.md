@@ -39,7 +39,7 @@ Al subir una versión nueva, **sube `VERSION` en `sw.js`** (`radar-v1` → `rada
 | `foto.html` | La foto interna: expediente de cada deportista, solo lectura (versión 10) |
 | `items.json` | Los 20 ítems con su rúbrica completa. Fuente: Guía de Observación v5 |
 | `items_porteria.json` | Los 27 ítems propios del Radar de portería. Copia de la Guía de Observación · Portería v2 (Hub Técnico): si la guía cambia, se vuelve a copiar |
-| `cuentas_campo.json` | Ejemplos «dicho en corto / contado con un hecho» de los 20 ítems de campo. BORRADOR pendiente de validar |
+| `cuentas_campo.json` | Ejemplos «dicho en corto / contado con un hecho» de los 20 ítems de campo. Aprobados el 02/01/2027 |
 | `config.js` | Datos de Entra y SharePoint. Vacío = la app funciona sin envío |
 | `sw.js` | Caché sin conexión |
 | `manifest.webmanifest`, `icon-*.png` | Instalación en el móvil |
@@ -198,3 +198,8 @@ Pendiente: histórico de portería de Cheste 2026 (se hizo con una versión ante
 - **Icono nuevo:** el polígono del Radar en rojo sobre azul marino, con el escudo RFEH en el centro. Archivos: `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` y `apple-touch-icon.png` (180 px, para iPhone).
 - **Nombre en la pantalla de inicio:** «Radar HE», que no se corta.
 - En un iPhone con la app ya instalada, el icono no cambia solo: hay que quitarla de la pantalla de inicio y volver a añadirla desde Safari.
+
+## Versión 11.4 (02/01/2027)
+
+- **Ejemplos de campo aprobados** por el Área de Alto Rendimiento: 39 (sale el ejemplo en positivo de Pasar y se retocan dos). Dejan de ser borrador.
+- El ejemplo «Así se cuenta» del apunte elige siempre un ejemplo en positivo; si el ítem no tiene, toma el de otro ítem.
